@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import FlipButton from "../ui/flip-button";
 import DesktopBackground from "./desktop-background";
-import InstructionAnimation from "./instruction-animation";
 import { useState } from "react";
 
 const Greeting = ({ target }: { target: TargetType }) => {
@@ -12,14 +11,14 @@ const Greeting = ({ target }: { target: TargetType }) => {
 
 	let buttonTitle = "";
 
-	if (target === "/login") buttonTitle = "Yes! Let's begin!";
+	if (target === "/login") buttonTitle = "Login";
 	if (target === "/onboarding") buttonTitle = "Finish onboarding";
-	if (target === "/dashboard") buttonTitle = "Continue to dashboard";
+	if (target === "/dashboard") buttonTitle = "Dashboard";
 
 	return (
 		<div className='relative h-screen w-screen flex justify-center items-center overflow-clip'>
 			{/* content */}
-			<div className='xl:max-h-[480px] max-h-[520px] h-full z-10 justify-between flex flex-col items-center px pointer-events-none'>
+			<div className='xl:max-h-[320px] max-h-[520px] h-full z-10 justify-between flex flex-col items-center px pointer-events-none'>
 				<div className='flex flex-col justify-center items-center'>
 					<p className='xl:mt-6 heading font-branch text-white text-center'>
 						Modern
@@ -28,9 +27,7 @@ const Greeting = ({ target }: { target: TargetType }) => {
 				</div>
 
 				<div className='flex justify-center'>
-					<div className='flex flex-col'>
-						<InstructionAnimation />
-					</div>
+					<p className='b-text text-white'>Admin Dashboard</p>
 				</div>
 
 				<div className='pointer-events-auto flex flex-col justify-center items-center lg:mt-4'>
@@ -47,7 +44,6 @@ const Greeting = ({ target }: { target: TargetType }) => {
 							/>
 						</Link>
 					</div>
-					<p className='b-text mt-6 text-white'>your new bestie :)</p>
 				</div>
 			</div>
 
