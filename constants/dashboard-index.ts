@@ -1,20 +1,22 @@
 import { ImageProps, StaticImageData } from "next/image";
 import images from "./images";
+import icons from "./icons";
 
 export const DASHBOARDPAGE_URL = "/dashboard";
 export const PROFILEPAGE_URL = "/profile";
 export const CREATEPAGE_URL = "/create";
 
-export const DashboardTabs: { title: string; value: DashActiveTab }[] = [
-	{ title: "Mantra", value: "mantra" },
-	{ title: "Learnings", value: "learnings" },
-	{ title: "Appointments", value: "appointments" },
-];
-
-export const ProfilePersonalFilters: ProfilePersonalFilter[] = [
-	"Your mantras",
-	"Your learnings",
-	"Memories made",
+export const DashboardTabs: {
+	title: string;
+	icon: StaticImageData;
+	href: string;
+}[] = [
+	{ title: "Dashboard", icon: icons.dashboard, href: "/dashboard" },
+	{ title: "Schedule", icon: icons.calendar, href: "/schedule" },
+	{ title: "Clients", icon: icons.clients, href: "/clients" },
+	{ title: "Revenue", icon: icons.revenue, href: "/revenue" },
+	{ title: "Team", icon: icons.team, href: "/team" },
+	{ title: "Settings", icon: icons.settings, href: "/settings" },
 ];
 
 export const ProfileDataFilters: ProfileDataFilters[] = [

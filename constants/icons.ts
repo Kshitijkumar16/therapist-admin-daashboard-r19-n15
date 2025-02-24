@@ -7,6 +7,13 @@ import addFilled from "@/public/icons/addFilled.svg";
 import github from "@/public/icons/github-mark-white.svg";
 import blueTick from "@/public/icons/bluetick.svg";
 
+import dashboard from "@/public/icons/dashboard.svg";
+import calendar from "@/public/icons/schedule.svg";
+import clients from "@/public/icons/clients.svg";
+import revenue from "@/public/icons/revenue.svg";
+import team from "@/public/icons/team.svg";
+import settings from "@/public/icons/settings.svg";
+
 export default {
 	google,
 	instagram,
@@ -16,4 +23,10 @@ export default {
 	addFilled,
 	github,
 	blueTick,
+	dashboard,
+	calendar,
+	clients,
+	revenue,
+	team,
+	settings,
 };

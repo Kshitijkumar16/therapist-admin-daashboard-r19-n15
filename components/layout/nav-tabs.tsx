@@ -1,0 +1,57 @@
+"use client";
+import { DashboardTabs } from "@/constants/dashboard-index";
+import { cn } from "@/lib/utils";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import React from "react";
+
+const NavTabs = () => {
+	const pathName = usePathname();
+
+	return ( 
+		<div className='h-full flex flex-col justify-start items-start gap-y-[20px] flex-grow border-y border-y-white/10 py-[44px] px-6'>
+			{DashboardTabs.map((tab) => (
+				<Link
+					key={tab.title}
+					href={tab.href}
+					className={cn(
+						"flex items-center group w-[240px]",
+						"transition-all duration-200 ease-in-out",
+						"h-[60px] border rounded-[16px] px-5",
+						pathName === tab.href
+							? "border-white/90"
+							: "border-white/10 hover:border-white/90"
+					)}
+				>
+					<div className='flex items-center gap-6'>
+						<Image
+							src={tab.icon}
+							alt=''
+							className={cn(
+								"object-cover object-center size-[20px]",
+								"transition-all duration-200 ease-in-out",
+								pathName === tab.href
+									? "opacity-100"
+									: "opacity-20 group-hover:opacity-100"
+							)}
+						/>
+						<p
+							className={cn(
+								"b-text",
+								"transition-all duration-200 ease-in-out",
+								pathName === tab.href
+									? "text-white"
+									: "text-white/30 group-hover:text-white"
+							)}
+						>
+							{tab.title}
+						</p>
+					</div>
+				</Link>
+			))}
+		</div>
+	);
+};
+
+export default NavTabs;
