@@ -4,10 +4,9 @@ type Props = {};
 
 const SettingsPage = (props: Props) => {
 	return (
-		<div>
-			<div className='flex justify-center items-center'>
-				<p className='text-7xl text-white'>Settings Page</p>
-			</div>
+		<div className='flex flex-col space-y-[20px]'>
+			<p className='text-white text-2xl'>1. Frontend settings</p>
+			<p className='text-white text-2xl'>2. Special offer</p>
 		</div>
 	);
 };

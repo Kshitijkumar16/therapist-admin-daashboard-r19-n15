@@ -4,10 +4,11 @@ type Props = {};
 
 const TeamPage = (props: Props) => {
 	return (
-		<div>
-			<div className='flex justify-center items-center'>
-				<p className='text-7xl text-white'>Team Page</p>
-			</div>
+		<div className='flex flex-col space-y-[20px]'>
+			<p className='text-white text-2xl'>1. See team members</p>
+			<p className='text-white text-2xl'>
+				2. Change team member access & management
+			</p>
 		</div>
 	);
 };

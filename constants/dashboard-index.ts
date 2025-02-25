@@ -16,6 +16,7 @@ export const DashboardTabs: {
 	{ title: "Clients", icon: icons.clients, href: "/clients" },
 	{ title: "Revenue", icon: icons.revenue, href: "/revenue" },
 	{ title: "Team", icon: icons.team, href: "/team" },
+	{ title: "Events", icon: icons.events, href: "/events" },
 	{ title: "Settings", icon: icons.settings, href: "/settings" },
 ];
 

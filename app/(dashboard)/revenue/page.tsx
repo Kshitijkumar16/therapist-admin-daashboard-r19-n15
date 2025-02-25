@@ -1,13 +1,10 @@
-import React from "react";
-
-type Props = {};
-
-const RevenuePage = (props: Props) => {
+const RevenuePage = () => {
 	return (
-		<div>
-			<div className='flex justify-center items-center'>
-				<p className='text-7xl text-white'>Revenue Page</p>
-			</div>
+		<div className='flex flex-col space-y-[20px]'>
+			<p className='text-white text-2xl'>
+				1. Stats (revenue) [week, month, quarter, year]
+			</p>
+			<p className='text-white text-2xl'>2. Chart " " " "</p>
 		</div>
 	);
 };
