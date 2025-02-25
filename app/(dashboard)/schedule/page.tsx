@@ -1,13 +1,7 @@
 import React from "react";
 
-const CalendarPage = () => {
-	return (
-		<div>
-			<div className='flex justify-center items-center'>
-				<p className='text-7xl text-white'>Calendar Page</p>
-			</div>
-		</div>
-	);
+const SchedulePage = () => {
+	return <div></div>;
 };
 
-export default CalendarPage;
+export default SchedulePage;

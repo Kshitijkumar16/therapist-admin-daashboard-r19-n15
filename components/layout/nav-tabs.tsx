@@ -10,7 +10,7 @@ const NavTabs = () => {
 	const pathName = usePathname();
 
 	return ( 
-		<div className='h-full flex flex-col justify-start items-start gap-y-[20px] flex-grow border-b border-b-white/10 py-[44px] px-6'>
+		<div className='h-full flex flex-col justify-start items-start gap-y-[16px] flex-grow border-b border-b-white/10 py-[44px] px-6'>
 			{DashboardTabs.map((tab) => (
 				<Link
 					key={tab.title}
@@ -18,7 +18,7 @@ const NavTabs = () => {
 					className={cn(
 						"flex items-center group w-[240px]",
 						"transition-all duration-200 ease-in-out",
-						"h-[60px] border rounded-[16px] px-5",
+						"h-[56px] border rounded-[16px] px-5",
 						pathName === tab.href
 							? "border-white/90"
 							: "border-white/10 hover:border-white/90"
@@ -29,7 +29,7 @@ const NavTabs = () => {
 							src={tab.icon}
 							alt=''
 							className={cn(
-								"object-cover object-center size-[20px]",
+								"object-cover object-center size-[16px]",
 								"transition-all duration-200 ease-in-out",
 								pathName === tab.href
 									? "opacity-100"

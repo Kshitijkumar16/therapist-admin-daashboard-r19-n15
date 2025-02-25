@@ -32,11 +32,15 @@ const DesktopSidebar = async () => {
 			<NavTabs />
 
 			{/* account */}
-			<div className='pt-[44px] pb-[32px] px-6'>
+			<div>
 				{/* acc info */}
 				<Link
 					href={"/profile"}
-					className='flex items-center gap-[24px]'
+					className={cn(
+						"flex items-center gap-[24px]",
+						"transition-colors duration-300 ease-in-out",
+						"pt-[44px] pb-[32px] hover:bg-white/[0.03] px-6"
+					)}
 				>
 					<div className='flex items-center gap-[16px]'>
 						<div className=''>
