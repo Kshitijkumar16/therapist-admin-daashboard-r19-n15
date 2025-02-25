@@ -12,9 +12,9 @@ const DesktopSidebar = async () => {
 	const user = await getCurrent();
 
 	return (
-		<div className='min-h-screen flex flex-col justify-between border-r border-r-white/10 min-w-[360px]'>
+		<div className='min-h-screen flex flex-col justify-between border-r border-r-white/10 min-w-[320px]'>
 			{/* logo */}
-			<div className='pt-[32px] pb-[28px] flex items-center px-6 gap-[16px]'>
+			<div className='pt-[32px] pb-[28px] flex items-center px-6 gap-[16px] h-[88px] border-b border-b-white/10'>
 				<div className='select-none border-[0.5px] border-white h-[44px] w-[44px] rounded-full flex justify-center items-center'>
 					<p className='text-white font-branch'>Mt.</p>
 				</div>
@@ -61,9 +61,6 @@ const DesktopSidebar = async () => {
 								{user?.email}
 							</p>
 						</div>
-					</div>
-					<div className=''>
-						<ChevronRight className='text-white/40 size-[24px]' />
 					</div>
 				</Link>
 			</div>

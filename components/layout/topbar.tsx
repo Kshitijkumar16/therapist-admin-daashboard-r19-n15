@@ -28,7 +28,7 @@ const Topbar = ({ data }: TopbarProps) => {
 	}, []);
 
 	return (
-		<div className='h-[108px] flex justify-between items-center'>
+		<div className='h-[88px] border-b border-b-white/10 flex justify-between items-center pl-[32px] pr-[52px]'>
 			{/* left */}
 			<div className='w-full'>
 				<div className='flex items-center gap-[20px]'>
@@ -36,7 +36,7 @@ const Topbar = ({ data }: TopbarProps) => {
 						<Image
 							src={images.kshitij}
 							alt=''
-							className='h-[52px] w-[52px] object-cover object-center rounded-full'
+							className='h-[44px] w-[44px] object-cover object-center rounded-full'
 						/>
 					</div>
 					<div className=''>
@@ -44,7 +44,7 @@ const Topbar = ({ data }: TopbarProps) => {
 							<p className='text-white b-text capitalize'>Hi, {data.name}!</p>
 						</div>
 						<p className=' b-text text-white/30'>
-							Welcome back to Modern Therapist 👋🏻
+							Welcome back to Modern Therapist <span className='text-white/50'>👋🏻</span>
 						</p>
 					</div>
 				</div>

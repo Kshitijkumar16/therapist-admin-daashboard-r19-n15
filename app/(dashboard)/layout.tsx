@@ -10,14 +10,16 @@ const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
 	if (!user) redirect("/login");
 
 	return (
-		<div className='flex'>
+		<div className='flex h-screen'>
 			<div className=''>
 				<DesktopSidebar />
 			</div>
 
-			<div className='w-full pl-[40px] pr-[52px]'>
+			<div className='max-h-screen overflow-hidden w-full '>
 				<Topbar data={{ name: user?.name }} />
-				{children}
+				<div className='overflow-y-scroll max-h-[calc(100vh-104px)] py-[40px] overflow-hidden hide-scrollbar pl-[32px] pr-[52px]'>
+					{children}
+				</div>
 			</div>
 		</div>
 	);
