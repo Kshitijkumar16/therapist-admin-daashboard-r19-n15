@@ -51,7 +51,7 @@ const SignUpForm = () => {
 			{/* left side */}
 			<div className='max-w-[640px] max-xl:hidden w-[37%] py xl:pl max-xl:px h-[100svh] sticky top-0'>
 				<div className='relative h-full w-full'>
-					<div className='absolute z-0 h-full w-full top-0 left-0 border border-white/20 rounded-[24px] overflow-hidden'>
+					<div className='absolute z-0 h-full w-full top-0 left-0 border border-zinc-900 rounded-[24px] overflow-hidden'>
 						<Image
 							src={images.mg3}
 							alt=''
@@ -133,7 +133,7 @@ const SignUpForm = () => {
 
 			{/* form side */}
 			<div className='w-[100%] xl:pr max-xl:px py '>
-				<div className='h-full w-full md:border md:border-white/20 rounded-[24px] flex flex-col justify-center items-center py-10'>
+				<div className='h-full w-full md:border md:border-zinc-900 rounded-[24px] flex flex-col justify-center items-center py-10'>
 					<div className='min-w-[320px]'>
 						<div className='flex justify-center items-center flex-col'>
 							<p className='text-white subheading font-branch'>
@@ -144,7 +144,7 @@ const SignUpForm = () => {
 									Already have an account?&nbsp;
 								</p>
 								<Link href={LOGINPAGE_URL}>
-									<p className='b-text underline decoration-white/20 text-white/40 mt-2 underline-offset-4'>
+									<p className='b-text underline decoration-zinc-900 text-white/40 mt-2 underline-offset-4'>
 										Login
 									</p>
 								</Link>
@@ -153,7 +153,7 @@ const SignUpForm = () => {
 
 						<div className='flex md:flex-row flex-col gap-6 mt-16'>
 							<div
-								className='border border-white/20 flex items-center md:px-14
+								className='border border-zinc-900 flex items-center md:px-14
 								 py-3.5 rounded-full gap-4 justify-center'
 							>
 								<Image
@@ -164,7 +164,7 @@ const SignUpForm = () => {
 								<p className='text-white b-text'>Google</p>
 							</div>
 							<div
-								className='border border-white/20 flex items-center md:px-14
+								className='border border-zinc-900 flex items-center md:px-14
 								 py-3.5 rounded-full gap-4 justify-center'
 							>
 								<Image
@@ -177,11 +177,11 @@ const SignUpForm = () => {
 						</div>
 
 						<div className='my-10 flex items-center gap-6'>
-							<div className='h-[1px] bg-white/20 w-full' />
+							<div className='h-[1px] bg-zinc-900 w-full' />
 							<div className=''>
 								<p className='text-white b-text'>Or</p>
 							</div>
-							<div className='h-[1px] bg-white/20 w-full' />
+							<div className='h-[1px] bg-zinc-900 w-full' />
 						</div>
 						<Form {...signUpForm}>
 							<form>

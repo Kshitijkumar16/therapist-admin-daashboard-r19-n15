@@ -6,7 +6,7 @@ export const useUpcomingAppoi = () => {
 	const query = useQuery({
 		queryKey: ["latestappointment"],
 		queryFn: async () => {
-			const response = await client.api.booking.getlatestupcomingappointment.$get();
+			const response = await client.api.getlatestupcomingappointment.$get();
 
 			if (!response.ok) {
 				throw new Error("Failed to get latest appointment");

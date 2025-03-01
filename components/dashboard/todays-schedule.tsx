@@ -3,7 +3,7 @@ import React from "react";
 
 const TodaysSchedule = () => {
 	return (
-		<div className='dc-container flex flex-grow group dc-px bg-black items-start h-[480px]'>
+		<div className='dc-container flex flex-grow group bg-black items-start h-[480px]'>
 			<div className='dc-header w-full'>
 				<div className='dc-icon-div'>
 					<Clock className='dc-icon' />

@@ -10,7 +10,7 @@ const DashboardPage = () => {
 				<TimeTracker />
 			</div>
 			<div className='flex flex-wrap gap-[40px]'>
-				<div className='flex flex-grow group h-[420px] dc-container dc-px bg-black'>
+				<div className='flex flex-grow group h-[420px] dc-container bg-black'>
 					<div className='dc-header w-full'>
 						<div className='dc-icon-div'>
 							<List className='dc-icon' />

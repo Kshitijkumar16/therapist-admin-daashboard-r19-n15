@@ -9,8 +9,8 @@ import React from "react";
 const NavTabs = () => {
 	const pathName = usePathname();
 
-	return ( 
-		<div className='h-full flex flex-col justify-start items-start gap-y-[16px] flex-grow border-b border-b-white/10 py-[44px] px-6'>
+	return (
+		<div className='h-full flex flex-col justify-start items-start gap-y-[16px] flex-grow border-b border-b-zinc-900 py-[44px] px-6 overflow-y-scroll hide-scrollbar'>
 			{DashboardTabs.map((tab) => (
 				<Link
 					key={tab.title}
@@ -21,7 +21,7 @@ const NavTabs = () => {
 						"h-[56px] border rounded-[16px] px-5",
 						pathName === tab.href
 							? "border-white/90"
-							: "border-white/10 hover:border-white/90"
+							: "border-zinc-900 hover:border-white/90"
 					)}
 				>
 					<div className='flex items-center gap-6'>
@@ -42,7 +42,7 @@ const NavTabs = () => {
 								"transition-all duration-200 ease-in-out",
 								pathName === tab.href
 									? "text-white"
-									: "text-white/30 group-hover:text-white"
+									: "text-zinc-500 group-hover:text-white"
 							)}
 						>
 							{tab.title}

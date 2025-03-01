@@ -224,7 +224,7 @@ const OnboardingForm = () => {
 			{/* left side */}
 			<div className='max-w-[640px] max-xl:hidden w-[37%] py xl:pl max-xl:px h-[100svh] sticky top-0'>
 				<div className='relative h-full w-full'>
-					<div className='absolute z-0 h-full w-full top-0 left-0 border border-white/20 rounded-[24px] overflow-hidden'>
+					<div className='absolute z-0 h-full w-full top-0 left-0 border border-zinc-900 rounded-[24px] overflow-hidden'>
 						<Image
 							src={images.mg3}
 							alt=''
@@ -446,7 +446,7 @@ const OnboardingForm = () => {
 																		className={cn(
 																			"w-full h-[60px] md:text-[24px] text-[20px] text-white justify-between font-mona font-light bg-zinc-900 rounded-full px-5",
 																			"mt-2",
-																			"border border-transparent hover:border-white/20",
+																			"border border-transparent hover:border-zinc-900",
 																			!field.value && "text-white/25"
 																		)}
 																	>
@@ -658,7 +658,7 @@ const OnboardingForm = () => {
 																placeholder='Phone number'
 																className={cn(
 																	"font-branch rounded-full tracking-widest",
-																	"border border-transparent hover:border-white/20",
+																	"border border-transparent hover:border-zinc-900",
 																	"h-[60px]"
 																)}
 															/>

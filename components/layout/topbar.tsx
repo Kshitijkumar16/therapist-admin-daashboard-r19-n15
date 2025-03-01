@@ -1,6 +1,6 @@
 "use client";
 import { images } from "@/constants";
-import { getDateString, getSeconds, getTimeString } from "@/lib/utils";
+import { getDateString, getTimeString } from "@/lib/utils";
 import { Info } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,7 +28,7 @@ const Topbar = ({ data }: TopbarProps) => {
 	}, []);
 
 	return (
-		<div className='h-[88px] border-b border-b-white/10 flex justify-between items-center pl-[32px] pr-[52px]'>
+		<div className='h-[88px] border-b border-b-zinc-900 flex justify-between items-center pl-[32px] pr-[52px]'>
 			{/* left */}
 			<div className='w-full'>
 				<div className='flex items-center gap-[20px]'>
@@ -43,8 +43,9 @@ const Topbar = ({ data }: TopbarProps) => {
 						<div className='flex items-center'>
 							<p className='text-white b-text capitalize'>Hi, {data.name}!</p>
 						</div>
-						<p className=' b-text text-white/30'>
-							Welcome back to Modern Therapist <span className='text-white/50'>👋🏻</span>
+						<p className=' b-text text-zinc-500'>
+							Welcome back to Modern Therapist{" "}
+							<span className='text-white/50'>👋🏻</span>
 						</p>
 					</div>
 				</div>
@@ -59,9 +60,9 @@ const Topbar = ({ data }: TopbarProps) => {
 
 				<Link
 					href={"/"}
-					className='bg-white h-[44px] flex justify-center items-center w-[112px] rounded-[8px]'
+					className='border border-zinc-700 bg-black h-[44px] flex justify-center items-center w-[112px] rounded-[8px]'
 				>
-					<p className='leading-none text-black font-mona font-medium text-[16px]'>
+					<p className='leading-none text-white font-mona font-medium text-[16px]'>
 						Support
 					</p>
 				</Link>
