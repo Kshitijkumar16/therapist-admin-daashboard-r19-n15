@@ -28,7 +28,7 @@ const Topbar = ({ data }: TopbarProps) => {
 	}, []);
 
 	return (
-		<div className='h-[88px] border-b border-b-zinc-900 flex justify-between items-center pl-[32px] pr-[52px]'>
+		<div className='h-[88px] border-b border-b-zinc-800 flex justify-between items-center pl-[32px] pr-[52px]'>
 			{/* left */}
 			<div className='w-full'>
 				<div className='flex items-center gap-[20px]'>

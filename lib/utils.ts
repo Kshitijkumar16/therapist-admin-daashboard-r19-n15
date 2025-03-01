@@ -11,6 +11,8 @@ export const twoDigitDate = (dayNumber: number): string => {
 	var stringDayNumber: string = "";
 	if (dayNumber < 10) {
 		stringDayNumber = "0" + String(dayNumber);
+	} else {
+		stringDayNumber = String(dayNumber);
 	}
 
 	return stringDayNumber;

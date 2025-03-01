@@ -12,30 +12,37 @@ const WeekScheduleData = ({
 	workDaysArr,
 	workDates,
 }: WeekScheduleDataProps) => {
-	const { data: schedule } = useGetSchedule({
+	console.log(`work days arr: ` + workDaysArr);
+	console.log(`workdates: ` + workDates);
+
+	const {
+		data: schedule,
+		isPending,
+		isError,
+		error,
+	} = useGetSchedule({
 		workDates,
 	});
 
-	console.log(extractAppTime(new Date()));
-
 	return (
 		<div className=''>
-			{workDaysArr.map((date, index) => {
-				return (
-					<div
-						key={index}
-						className='flex justify-between'
-					>
-						<div className={cn("flex flex-col items-center")}>
-							<p className='b-text text-white/50 capitalize'>{date.day}</p>
-							<p className={cn("subheading text-white mt-5")}>
-								{date.dayNumber}
-							</p>
-							<p className='b-text text-white mt-2'>{date.month}</p>
+			{workDaysArr.length > 0 &&
+				workDaysArr.map((date, index) => {
+					return (
+						<div
+							key={index}
+							className='flex justify-between'
+						>
+							<div className={cn("flex flex-col items-center")}>
+								<p className='b-text text-white/50 capitalize'>{date.day}</p>
+								<p className={cn("subheading text-white mt-5")}>
+									{date.dayNumber}
+								</p>
+								<p className='b-text text-white mt-2'>{date.month}</p>
+							</div>
 						</div>
-					</div>
-				);
-			})}
+					);
+				})}
 		</div>
 	);
 };

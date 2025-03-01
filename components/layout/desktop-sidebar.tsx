@@ -12,9 +12,9 @@ const DesktopSidebar = async () => {
 	const user = await getCurrent();
 
 	return (
-		<div className='min-h-screen flex flex-col justify-between border-r border-r-zinc-900 min-w-[320px]'>
+		<div className='min-h-screen flex flex-col justify-between border-r border-r-zinc-800 min-w-[320px]'>
 			{/* logo */}
-			<div className='pt-[32px] pb-[28px] flex items-center px-6 gap-[16px] h-[88px] border-b border-b-zinc-900'>
+			<div className='pt-[32px] pb-[28px] flex items-center px-6 gap-[16px] h-[88px] border-b border-b-zinc-800'>
 				<div className='select-none border-[0.5px] border-white h-[44px] w-[44px] rounded-full flex justify-center items-center'>
 					<p className='text-white font-branch'>Mt.</p>
 				</div>

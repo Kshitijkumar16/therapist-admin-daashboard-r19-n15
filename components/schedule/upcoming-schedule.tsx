@@ -20,7 +20,7 @@ import WeekScheduleData from "./week-schedule-data";
 import SkeletonSchedule from "./skeleton-schedule";
 
 const UpcomingSchedule = () => {
-	const { weekOffset, incOffset, decOffset } = useWeekOffset();
+	const [weekOffset, setWeekOffset] = useState<number>(1);
 	const [weekArr, setWeekArr] = useState<Date[]>([]);
 	const [workDaysArr, setWorkDaysArr] = useState<WorkDayType[]>([]);
 	const [workDates, setWorkDates] = useState<string[]>([]);
@@ -32,6 +32,7 @@ const UpcomingSchedule = () => {
 	useEffect(() => {
 		const days = generateWeekDays(weekOffset);
 		setWeekArr(days);
+		console.log("Week offset useffect ran");
 	}, [weekOffset]);
 
 	// filling off-days in Set
@@ -60,7 +61,16 @@ const UpcomingSchedule = () => {
 
 		setWorkDaysArr(tempArr);
 		setWorkDates(tempDates);
-	}, [weekOffset, offDaysApiPending, fetchedOffdaysArr]);
+		console.log("work days useffect ran");
+	}, [weekArr, offDaysApiPending, fetchedOffdaysArr]);
+
+	const goToNextWeek = () => {
+		setWeekOffset((prev) => prev + 1);
+	};
+
+	const goToPreviousWeek = () => {
+		setWeekOffset((prev) => prev - 1);
+	};
 
 	return (
 		<div className='dc-container group pb-8'>
@@ -73,7 +83,7 @@ const UpcomingSchedule = () => {
 				{/* week navigation */}
 				<div className='flex gap-3'>
 					<button
-						onClick={decOffset}
+						onClick={goToPreviousWeek}
 						disabled={weekOffset === 1}
 						className={cn(
 							"py-2 pr-4 pl-2 border rounded-[8px] ",
@@ -88,7 +98,7 @@ const UpcomingSchedule = () => {
 						<p className='b-text text-white font-light'>Prev week</p>
 					</button>
 					<button
-						onClick={incOffset}
+						onClick={goToNextWeek}
 						className={cn(
 							"py-2 pl-4 pr-2 border rounded-[8px] ",
 							"transition-colors duration-300 ease-in-out",

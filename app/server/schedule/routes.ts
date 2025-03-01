@@ -9,7 +9,7 @@ import {
 import { DATABASE_ID, OFFDAYS_CID, SCHEDULE_CID } from "@/config";
 import { z } from "zod";
 import { GetSchedulesResponse, ScheduleType, WorkDayType } from "@/types";
-import { extractAppTime } from "@/lib/utils";
+import { appFormatDate, extractAppTime } from "@/lib/utils";
 
 const app = new Hono()
 	.get("/getoffdays", sessionMiddleware, async (c) => {
@@ -101,7 +101,7 @@ const app = new Hono()
 
 						return response.documents.map(
 							(doc: any): ScheduleType => ({
-								date: doc.schedule_date,
+								date: appFormatDate(doc.schedule_date),
 								slot_number: doc.slot_number,
 								slot_start_time: extractAppTime(doc.slot_start_time),
 								slot_end_time: extractAppTime(doc.slot_end_time),
