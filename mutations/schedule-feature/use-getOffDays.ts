@@ -16,7 +16,7 @@ export const useGetOffdays = () => {
 
 			return data;
 		},
-		retry: 5,
+		retry: 3,
 	});
 
 	return query;

@@ -137,30 +137,17 @@ export const extractAppTime = (date: Date): string => {
 	return `${hours}:${minutes}:${seconds}`;
 };
 
-// idk - delete later
-export const formatDay = (
-	date: Date
-): {
-	dayName: DayType;
-	stringDayNumber: string;
-	monthName: MonthType;
-	isToday: boolean;
-} => {
-	const today = new Date();
+// used in off day setter
+export const getLongDayName = (shortDay: string): string => {
+	const dayMap: { [key: string]: string } = {
+		sun: "Sunday",
+		mon: "Monday",
+		tue: "Tuesday",
+		wed: "Wednesday",
+		thu: "Thursday",
+		fri: "Friday",
+		sat: "Saturday",
+	};
 
-	const isToday =
-		date.getDate() === today.getDate() &&
-		date.getDay() === today.getDay() &&
-		date.getMonth() === today.getMonth();
-
-	const dayName = getDayType(date.getDay());
-	const dayNumber = date.getDate();
-	var stringDayNumber = "";
-	const monthName = getMonthType(date.getMonth());
-
-	if (dayNumber < 10) {
-		stringDayNumber = "0" + String(dayNumber);
-	}
-
-	return { dayName, stringDayNumber, monthName, isToday };
+	return dayMap[shortDay.toLowerCase()] || "Invalid day";
 };

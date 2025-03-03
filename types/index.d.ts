@@ -49,3 +49,9 @@ export interface GetSchedulesRequest {
 export interface GetSchedulesResponse {
 	data: ScheduleType[];
 }
+
+declare type UpcomingScheduleSubTab =
+	| "Stats & info"
+	| "Quick actions"
+	| "Rest days"
+	| null;

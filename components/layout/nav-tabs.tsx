@@ -10,7 +10,7 @@ const NavTabs = () => {
 	const pathName = usePathname();
 
 	return (
-		<div className='h-full flex flex-col justify-start items-start gap-y-[16px] flex-grow border-b border-b-zinc-800 py-[44px] px-6 overflow-y-scroll hide-scrollbar'>
+		<div className='h-full flex flex-col justify-start items-start gap-y-[16px] flex-grow border-b border-b-zinc-800 py-[40px] px-6 overflow-y-scroll hide-scrollbar'>
 			{DashboardTabs.map((tab) => (
 				<Link
 					key={tab.title}

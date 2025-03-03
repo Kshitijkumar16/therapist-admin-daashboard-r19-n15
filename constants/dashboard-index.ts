@@ -1,6 +1,7 @@
 import { ImageProps, StaticImageData } from "next/image";
 import images from "./images";
 import icons from "./icons";
+import { DayType, UpcomingScheduleSubTab } from "@/types";
 
 export const DASHBOARDPAGE_URL = "/dashboard";
 export const PROFILEPAGE_URL = "/profile";
@@ -18,11 +19,6 @@ export const DashboardTabs: {
 	{ title: "Team", icon: icons.team, href: "/team" },
 	{ title: "Events", icon: icons.events, href: "/events" },
 	{ title: "Settings", icon: icons.settings, href: "/settings" },
-];
-
-export const ProfileDataFilters: ProfileDataFilters[] = [
-	"Appointments",
-	"Purchases",
 ];
 
 interface ProfileDataInterface {
@@ -165,4 +161,23 @@ export const monthNames = [
 	"october",
 	"november",
 	"december",
+];
+
+export const UpcomingScheduleTabs: {
+	title: string;
+	value: UpcomingScheduleSubTab;
+}[] = [
+	{ title: "Stats & info", value: "Stats & info" },
+	{ title: "Rest days", value: "Rest days" },
+	{ title: "Quick actions", value: "Quick actions" },
+];
+
+export const ScheduleWeek: DayType[] = [
+	"mon",
+	"tue",
+	"wed",
+	"thu",
+	"fri",
+	"sat",
+	"sun",
 ];
