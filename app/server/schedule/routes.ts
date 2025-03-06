@@ -229,5 +229,30 @@ const app = new Hono()
 				);
 			}
 		}
-	);
+	)
+	.get("/getuserbyid", sessionMiddleware, async (c) => {
+		const account = c.get("account");
+
+		try {
+			const user = await account.get();
+
+			return c.json({ data: user });
+		} catch (error: any) {
+			console.error("Set off-days details:", {
+				message: error.message,
+				code: error.code,
+				type: error.type,
+				stack: error.stack,
+			});
+
+			return c.json(
+				{
+					error: error.message || "Failed to update off days",
+					code: error.code,
+					type: error.type,
+				},
+				500
+			);
+		}
+	});
 export default app;

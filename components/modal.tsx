@@ -2,8 +2,17 @@
 
 import { useRouter } from "next/navigation";
 import { Dialog, DialogContent, DialogOverlay, DialogTitle } from "./ui/dialog";
+import { cn } from "@/lib/utils";
 
-const modal = ({ children }: { children: React.ReactNode }) => {
+const modal = ({
+	children,
+	title,
+	titleClasses,
+}: {
+	children: React.ReactNode;
+	title: string;
+	titleClasses?: string;
+}) => {
 	const router = useRouter();
 
 	const onOpenChange = () => {
@@ -16,10 +25,10 @@ const modal = ({ children }: { children: React.ReactNode }) => {
 			open={true}
 			onOpenChange={onOpenChange}
 		>
-			<DialogOverlay>
-				<DialogContent>
-					<DialogTitle className='text-white'>
-						Modify schedule modal
+			<DialogOverlay className='opacity-50'>
+				<DialogContent className='border-zinc-800 rounded-[24px]'>
+					<DialogTitle className={cn("text-white", titleClasses)}>
+						{title}
 					</DialogTitle>
 					{children}
 				</DialogContent>

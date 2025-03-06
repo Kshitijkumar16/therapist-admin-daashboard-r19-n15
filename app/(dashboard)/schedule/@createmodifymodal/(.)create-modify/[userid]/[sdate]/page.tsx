@@ -1,7 +1,6 @@
 import { getCurrent } from "@/app/actions";
 import ModifyScheduleModal from "@/components/schedule/modify-schedule-modal";
 import { redirect } from "next/navigation";
-import React from "react";
 import Modal from "@/components/modal";
 
 const CreateModifySchedulePage = async ({
@@ -9,14 +8,17 @@ const CreateModifySchedulePage = async ({
 }: {
 	params: Promise<{ userid: string; sdate: string }>;
 }) => {
-	// const { userid } = await params;
+	const { userid } = await params;
+	const user = await getCurrent();
 
-	// const user = await getCurrent();
-	// if (!user || userid !== user?.$id) redirect("/");
+	if (!user || userid !== user?.$id) {
+		redirect("/");
+	}
 
+	// Suspense boundary for the user data fetching
 	return (
-		<div className=''>
-			<Modal >
+		<div>
+			<Modal title='Schedule'>
 				<ModifyScheduleModal />
 			</Modal>
 		</div>

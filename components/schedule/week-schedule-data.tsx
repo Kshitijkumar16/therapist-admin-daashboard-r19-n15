@@ -7,6 +7,7 @@ import { Skeleton } from "../ui/skeleton";
 import { GhostIcon, MoreHorizontal, Plus } from "lucide-react";
 import Link from "next/link";
 import { useCurrent } from "@/mutations/auth-feature/use-current-user";
+import PrefetchingLink from "../prefetching-link";
 
 interface WeekScheduleDataProps {
 	workDaysArr: WorkDayType[];
@@ -112,18 +113,13 @@ const WeekScheduleData = ({
 									{userPending === true ||
 									isPending === true ||
 									schedule === undefined ? (
-										<Skeleton className='' />
+										<Skeleton className='h-[] mb-3' />
 									) : schedule !== undefined && schedule?.slots.length === 0 ? (
-										<Link
+										<PrefetchingLink
 											href={`/schedule/create-modify/${user?.$id}/${schedule.date}`}
-											className={cn(
-												"flex items-center gap-2 border border-zinc-800 hover:border-zinc-300 py-2 pl-3 pr-4 rounded-[8px]",
-												"transition-colors duration-200 ease-in-out"
-											)}
 										>
-											<Plus className='inline stroke-1 dc-icon' />
 											<p className='text-white b-text'>Create schedule</p>
-										</Link>
+										</PrefetchingLink>
 									) : (
 										schedule !== undefined &&
 										schedule?.slots.length > 0 && (
@@ -133,19 +129,11 @@ const WeekScheduleData = ({
 													"transition-all duration-300 ease-in-out"
 												)}
 											>
-												<Link
-													href={"/"}
-													className={cn(
-														"flex items-center gap-2 py-2 pl-3 pr-4 rounded-[8px]"
-													)}
+												<PrefetchingLink
+													href={`/schedule/create-modify/${user?.$id}/${schedule.date}`}
 												>
-													<Plus className='inline stroke-1 dc-icon' />
-													<p
-														className={cn("text-white b-text hover:text-black")}
-													>
-														Modify schedule
-													</p>
-												</Link>
+													<p className='text-white b-text'>Modify schedule</p>
+												</PrefetchingLink>
 											</div>
 										)
 									)}

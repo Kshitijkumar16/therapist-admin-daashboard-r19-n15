@@ -1,14 +1,14 @@
 import { ImageProps, StaticImageData } from "next/image";
 import images from "./images";
 import icons from "./icons";
-import { ShortDayType, UpcomingScheduleSubTab } from "@/types";
+import { NavTabsTitles, ShortDayType, UpcomingScheduleSubTab } from "@/types";
 
 export const DASHBOARDPAGE_URL = "/dashboard";
 export const PROFILEPAGE_URL = "/profile";
 export const CREATEPAGE_URL = "/create";
 
 export const DashboardTabs: {
-	title: string;
+	title: NavTabsTitles;
 	icon: StaticImageData;
 	href: string;
 }[] = [

@@ -93,3 +93,13 @@ declare type UpcomingScheduleSubTab =
 	| "Quick actions"
 	| "Rest days"
 	| null;
+
+declare type NavTabsTitles =
+	| "Dashboard"
+	| "Appointments"
+	| "Schedule"
+	| "Clients"
+	| "Revenue"
+	| "Team"
+	| "Events"
+	| "Settings";

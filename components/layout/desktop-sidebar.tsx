@@ -55,11 +55,11 @@ const DesktopSidebar = async () => {
 								<p className='text-white leading-none font-mona text-sm tracking-wide font-light capitalize'>
 									{user?.name} Pantawane
 								</p>
-								<Image
+								{<Image
 									src={icons.blueTick}
 									alt=''
 									className='object-cover object-center size-[20px]'
-								/>
+								/>}
 							</div>
 							<p className='leading-none font-mona text-sm tracking-wide font-light text-zinc-500 mt-1'>
 								{user?.email}
