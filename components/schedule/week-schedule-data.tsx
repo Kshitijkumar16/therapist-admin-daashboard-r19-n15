@@ -3,16 +3,10 @@ import { cn } from "@/lib/utils";
 import { useGetSchedule } from "@/mutations/schedule-feature/use-getSchedule";
 import { ScheduleType, WorkDayType } from "@/types";
 import { motion, AnimatePresence } from "framer-motion";
-
-import {
-	Table,
-	TableBody,
-	TableCell,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from "@/components/ui/table";
 import { Skeleton } from "../ui/skeleton";
+import { GhostIcon, MoreHorizontal, Plus } from "lucide-react";
+import Link from "next/link";
+import { useCurrent } from "@/mutations/auth-feature/use-current-user";
 
 interface WeekScheduleDataProps {
 	workDaysArr: WorkDayType[];
@@ -27,14 +21,19 @@ const WeekScheduleData = ({
 		workDates,
 	});
 
+	const { data: user, isPending: userPending } = useCurrent();
+
 	return (
 		<div className='border border-zinc-800 rounded-[8px]'>
-			<div className='flex justify-between gap-10 border-b border-b-zinc-800 px-7 py-3'>
+			<div className='flex justify-between gap-8 border-b border-b-zinc-800 px-7 py-3'>
 				<p className='s-text min-w-[168px]'>Date & status</p>
-				<div className='flex justify-between w-full max-w-[800px] gap-10'>
-					<p className='s-text'>Schedule</p>
-					<p className='s-text'>Status</p>
-					<p className='s-text'>Patient</p>
+				<div className='flex justify-between w-full max-w-[800px]'>
+					<div className='flex justify-between w-full'>
+						<p className='s-text'>Schedule</p>
+						<p className='s-text'>Slot status</p>
+						<p className='s-text'>Patient</p>
+					</div>
+					<div className='w-[100px]' />
 				</div>
 			</div>
 
@@ -50,7 +49,7 @@ const WeekScheduleData = ({
 					return (
 						<div
 							key={date.day + date.dayNumber + index}
-							className='first:border-t-transparent flex justify-between gap-10 border-t border-t-zinc-800 min-h-[100px] px-7 py-6'
+							className='first:border-t-transparent flex justify-between gap-8 border-t border-t-zinc-800 min-h-[100px] px-7 py-6'
 						>
 							<div className='min-w-[172px]'>
 								{/* status */}
@@ -91,7 +90,9 @@ const WeekScheduleData = ({
 										</div>
 									)}
 								</div>
-								<div className={cn("my-7 flex items-end gap-3")}>
+
+								{/* date */}
+								<div className={cn("my-5 mb-10 flex items-end gap-3")}>
 									<p
 										className={cn(
 											"font-mona text-[52px] leading-none text-white"
@@ -106,9 +107,52 @@ const WeekScheduleData = ({
 										<p className='s-text capitalize'>{date.month}</p>
 									</div>
 								</div>
+
+								<div className='flex'>
+									{userPending === true ||
+									isPending === true ||
+									schedule === undefined ? (
+										<Skeleton className='' />
+									) : schedule !== undefined && schedule?.slots.length === 0 ? (
+										<Link
+											href={`/schedule/create-modify/${user?.$id}/${schedule.date}`}
+											className={cn(
+												"flex items-center gap-2 border border-zinc-800 hover:border-zinc-300 py-2 pl-3 pr-4 rounded-[8px]",
+												"transition-colors duration-200 ease-in-out"
+											)}
+										>
+											<Plus className='inline stroke-1 dc-icon' />
+											<p className='text-white b-text'>Create schedule</p>
+										</Link>
+									) : (
+										schedule !== undefined &&
+										schedule?.slots.length > 0 && (
+											<div
+												className={cn(
+													"border border-zinc-800 hover:border-zinc-300",
+													"transition-all duration-300 ease-in-out"
+												)}
+											>
+												<Link
+													href={"/"}
+													className={cn(
+														"flex items-center gap-2 py-2 pl-3 pr-4 rounded-[8px]"
+													)}
+												>
+													<Plus className='inline stroke-1 dc-icon' />
+													<p
+														className={cn("text-white b-text hover:text-black")}
+													>
+														Modify schedule
+													</p>
+												</Link>
+											</div>
+										)
+									)}
+								</div>
 							</div>
 
-							{/* schedule */}
+							{/* schedule entire data */}
 							<AnimatePresence>
 								<motion.div
 									initial={{ height: 0 }}
@@ -116,23 +160,41 @@ const WeekScheduleData = ({
 									exit={{ height: 0 }}
 									className='w-full max-w-[800px]'
 								>
-									{isPending === true ? (
-										<div className=''></div>
-									) : (
-										<div className='flex justify-between'>
-											{isPending === false && schedule?.slots.length === 0 ? (
-												<div className='border border-white'>
-													<p className='text-white'>hewl</p>
+									{isPending === true || schedule === undefined ? (
+										Array(3)
+											.fill(null)
+											.map((_, index) => (
+												<div
+													key={index}
+													className='flex justify-between'
+												>
+													{/* todo: create skeleton after making the data filled version */}
 												</div>
-											) : (
-												isPending === false &&
-												schedule?.slots.map((slot) => (
-													<div
-														key={slot.slot_number}
-														className=''
-													></div>
-												))
-											)}
+											))
+									) : (
+										<div className='flex flex-col justify-cneter items-center h-full'>
+											<div className='flex justify-center items-center h-full -translate-y-3 -translate-x-10'>
+												{isPending === false && schedule?.slots.length === 0 ? (
+													<div className=''>
+														<p className='s-text'>
+															It's all empty in here{" "}
+															<GhostIcon className='inline stroke-1' />
+														</p>
+													</div>
+												) : (
+													isPending === false &&
+													schedule?.slots.map((slot) => (
+														<div
+															key={slot.slot_number}
+															className=''
+														>
+															<div className='w-[100px] flex justify-end'>
+																<MoreHorizontal className='text-white' />
+															</div>
+														</div>
+													))
+												)}
+											</div>
 										</div>
 									)}
 								</motion.div>
