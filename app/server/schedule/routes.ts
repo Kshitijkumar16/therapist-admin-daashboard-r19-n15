@@ -6,10 +6,26 @@ import {
 	getSchedulesRequestSchema,
 	updateOffdaysSchema,
 } from "@/validators/schedule-schemas";
-import { DATABASE_ID, OFFDAYS_CID, SCHEDULE_CID } from "@/config";
+import {
+	APPOINTMENT_CID,
+	DATABASE_ID,
+	OFFDAYS_CID,
+	SCHEDULE_CID,
+} from "@/config";
 import { z } from "zod";
-import { GetSchedulesResponse, ScheduleType, WorkDayType } from "@/types";
-import { appFormatDate, extractAppTime } from "@/lib/utils";
+import {
+	GetSchedulesResponse,
+	ScheduleType,
+	SlotType,
+	WorkDayType,
+} from "@/types";
+import {
+	appFormatDate,
+	extractAppTime,
+	getTextDate,
+	getTotalSlotsInfo,
+} from "@/lib/utils";
+import { LucideArrowsUpFromLine } from "lucide-react";
 
 const app = new Hono()
 	.get("/getoffdays", sessionMiddleware, async (c) => {
@@ -88,33 +104,123 @@ const app = new Hono()
 		async (c) => {
 			try {
 				const databases = c.get("databases");
-
+				const users = c.get("users");
 				const workDayDates: string[] = c.req.valid("json");
 
-				const schedulesPromises: Promise<ScheduleType[]>[] = workDayDates.map(
-					async (date) => {
-						const response = await databases.listDocuments(
+				console.log("\nGet schedule api\nWorkdays:");
+				console.log(workDayDates);
+
+				const weekLive: { value: boolean | undefined } = { value: undefined };
+				const weekMadeLiveOn: { value: string | undefined } = {
+					value: undefined,
+				};
+
+				const lastUpdated: {
+					userName: string | undefined;
+					userId: string | undefined;
+					time: string | undefined;
+				} = { userName: undefined, userId: undefined, time: undefined };
+
+				const schedules = await Promise.all(
+					workDayDates.map(async (date) => {
+						const slotGroupDay = await databases.listDocuments(
 							DATABASE_ID,
 							SCHEDULE_CID,
-							[Query.equal("schedule_date", date)]
+							[
+								Query.equal("schedule_date", date),
+								Query.orderAsc("slot_number"),
+							]
 						);
 
-						return response.documents.map(
-							(doc: any): ScheduleType => ({
-								date: appFormatDate(doc.schedule_date),
-								slot_number: doc.slot_number,
-								slot_start_time: extractAppTime(doc.slot_start_time),
-								slot_end_time: extractAppTime(doc.slot_end_time),
-							})
-						);
-					}
+						const slots: SlotType[] = [];
+						var dayLive: boolean | undefined = undefined;
+
+						// return empty slots for if no schedule found
+						if (slotGroupDay.documents.length === 0) {
+							return {
+								date: date,
+								dayLive: undefined,
+								slots: [],
+							};
+						}
+
+						for (const slot of slotGroupDay.documents) {
+							// Track last update
+							if (
+								lastUpdated.time === undefined ||
+								slot.$updatedAt > lastUpdated.time
+							) {
+								lastUpdated.time = slot.$updatedAt;
+								lastUpdated.userId = slot.last_updated_userId;
+							}
+
+							// Get user name
+							let bookedByUserName = "";
+							if (slot.status === "booked") {
+								const user = await users.get(slot.booked_userId);
+								bookedByUserName = user.name;
+							}
+
+							slots.push({
+								slotLive: slot.isLive,
+								slot_number: slot.slot_number,
+								slot_start_time: extractAppTime(slot.start_time),
+								slot_end_time: extractAppTime(slot.end_time),
+								slot_status: slot.status,
+								appointmentId: slot.appointment_id,
+								slotMadeLiveOn: appFormatDate(slot.madeLiveOn),
+								bookedByUserName,
+							});
+
+							if (slot.isLive === true && dayLive === undefined) {
+								dayLive = true;
+							} else {
+								dayLive = false;
+							}
+
+							if (
+								slot.isLive === true &&
+								(weekLive.value === undefined || weekLive.value === false)
+							) {
+								weekLive.value = true;
+							}
+
+							if (
+								slot.madeLiveOn !== null &&
+								(weekMadeLiveOn.value === undefined ||
+									weekMadeLiveOn.value > slot.madeLiveOn)
+							) {
+								weekMadeLiveOn.value = slot.madeLiveOn;
+							}
+						}
+
+						return {
+							date: appFormatDate(slotGroupDay.documents[0].schedule_date),
+							dayLive,
+							slots,
+						};
+					})
 				);
 
-				const schedulesNestedArray = await Promise.all(schedulesPromises);
+				// Get last updated user name
+				if (lastUpdated.userId) {
+					const user = await users.get(lastUpdated.userId);
+					lastUpdated.userName = user?.name;
+				}
 
-				const schedules: ScheduleType[] = schedulesNestedArray.flat();
+				if (weekMadeLiveOn.value !== undefined) {
+					getTextDate(weekMadeLiveOn.value);
+				}
 
-				return c.json({ data: schedules });
+				const slotNumbers = getTotalSlotsInfo(schedules);
+
+				return c.json({
+					data: schedules,
+					weekLive,
+					lastUpdated,
+					weekMadeLiveOn,
+					slotNumbers,
+				});
 			} catch (error: any) {
 				console.error("Error fetching schedule:", error);
 				return c.json(

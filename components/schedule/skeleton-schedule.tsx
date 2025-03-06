@@ -3,7 +3,7 @@ import { Skeleton } from "../ui/skeleton";
 
 const SkeletonSchedule = () => {
 	return (
-		<div className=''>
+		<div className='dc-container'>
 			<div className='flex flex-col gap-5'>
 				{Array(5)
 					.fill(null)

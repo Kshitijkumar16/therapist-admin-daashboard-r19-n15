@@ -12,27 +12,65 @@ declare type ProfileDataFilters = "Appointments" | "Purchases";
 
 declare type RelativeToToday = "past" | "today" | "future";
 
-declare type DayType = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
+declare type ShortDayType =
+	| "mon"
+	| "tue"
+	| "wed"
+	| "thu"
+	| "fri"
+	| "sat"
+	| "sun";
+declare type LongDayType =
+	| "monday"
+	| "tuesday"
+	| "wednesday"
+	| "thursday"
+	| "friday"
+	| "saturday"
+	| "sunday";
 
-declare type MonthType =
-	| "January"
-	| "February"
-	| "March"
-	| "April"
-	| "May"
-	| "June"
-	| "July"
-	| "August"
-	| "September"
-	| "October"
-	| "November"
-	| "December";
+declare type ShortMonthType =
+	| "jan"
+	| "feb"
+	| "mar"
+	| "apr"
+	| "may"
+	| "jun"
+	| "jul"
+	| "aug"
+	| "sep"
+	| "oct"
+	| "nov"
+	| "dec";
+declare type LongMonthType =
+	| "january"
+	| "february"
+	| "march"
+	| "april"
+	| "may"
+	| "june"
+	| "july"
+	| "august"
+	| "september"
+	| "october"
+	| "november"
+	| "december";
 
-declare interface ScheduleType {
-	date: string;
+declare interface SlotType {
+	slotLive: boolean;
 	slot_number: number;
 	slot_start_time: string;
 	slot_end_time: string;
+	slot_status: "booked" | "available";
+	bookedByUserName: string;
+	appointmentId: string;
+	slotMadeLiveOn: string;
+}
+
+declare interface ScheduleType {
+	date: string;
+	dayLive: boolean | undefined;
+	slots: SlotType[];
 }
 
 declare interface WorkDayType {

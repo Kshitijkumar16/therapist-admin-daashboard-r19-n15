@@ -27,7 +27,7 @@ export default {
 				whiteGlowBig: "0 0px 80px rgba(255,255,255,0.8)",
 			},
 			colors: {
-				white: "#FEFFFE",
+				white: "#FBFBFB",
 				black: "#010001",
 				chart: {
 					"1": "hsl(var(--chart-1))",

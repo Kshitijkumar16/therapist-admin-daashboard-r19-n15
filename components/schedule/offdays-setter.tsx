@@ -3,14 +3,14 @@
 import { useGetOffdays } from "@/mutations/schedule-feature/use-getOffDays";
 import { Skeleton } from "../ui/skeleton";
 import { PlusCircle } from "lucide-react";
-import { cn, getLongDayName } from "@/lib/utils";
+import { cn, getLongDayFromShort, getLongDayName } from "@/lib/utils";
 import { ScheduleWeek } from "@/constants/dashboard-index";
-import { DayType } from "@/types";
+import { LongDayType, ShortDayType } from "@/types";
 
 const OffdaysSetter = () => {
 	const { data: offDaysData, isPending } = useGetOffdays();
 
-	const isDayOff = (day: DayType) => {
+	const isDayOff = (day: ShortDayType) => {
 		// Make sure offDaysData and documents exist before checking
 		if (
 			!offDaysData ||
@@ -88,7 +88,7 @@ const OffdaysSetter = () => {
 									)}
 								>
 									<p className={cn("capitalize b-text")}>
-										{getLongDayName(day)}
+										{getLongDayFromShort(day)}
 									</p>
 								</div>
 						  ))}

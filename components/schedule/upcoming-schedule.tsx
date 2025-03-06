@@ -5,8 +5,10 @@ import {
 	checkRelativity,
 	cn,
 	generateWeekDays,
-	getDayType,
-	getMonthType,
+	getLongDayName,
+	getLongMonthName,
+	getShortDayName,
+	getShortMonthName,
 	twoDigitDate,
 } from "@/lib/utils";
 import {
@@ -60,12 +62,13 @@ const UpcomingSchedule = () => {
 		const tempArr: WorkDayType[] = [];
 		const tempDates: string[] = [];
 		weekArr.forEach((date) => {
-			const day = getDayType(date.getDay());
+			const day = getShortDayName(date.getDay());
+			const longDay = getLongDayName(date.getDay());
 			if (!offDays.has(day)) {
 				tempArr.push({
-					day: day,
+					day: longDay,
 					dayNumber: twoDigitDate(date.getDate()),
-					month: getMonthType(date.getMonth()),
+					month: getLongMonthName(date.getMonth()),
 					relativity: checkRelativity(date.getDate()),
 				});
 				tempDates.push(appFormatDate(date));
@@ -87,6 +90,7 @@ const UpcomingSchedule = () => {
 
 	return (
 		<div className='dc-container group pb-8'>
+			{/* top line */}
 			<div className='dc-header w-full'>
 				<div className='dc-icon-div'>
 					<CalendarCheck2 className='dc-icon' />
@@ -126,6 +130,7 @@ const UpcomingSchedule = () => {
 				</div>
 			</div>
 
+			{/* is live? */}
 			<div className='dc-content-div'>
 				<div className='flex'>
 					{workDaysArr.length > 0 ? (
@@ -139,8 +144,8 @@ const UpcomingSchedule = () => {
 				<div className='mt-3'>
 					{workDates.length > 0 ? (
 						<div className='flex flex-col'>
-							<p className='text-[40px] text-white font-mona'>
-								{getMonthType(Number(workDates[0].split("-")[1]))}
+							<p className='text-[40px] text-white font-mona capitalize'>
+								{getLongMonthName(Number(workDates[0].split("-")[1]))}
 								&nbsp;
 								{twoDigitDate(
 									Number(appFormatDate(weekArr[0]).split("-")[2])
@@ -169,6 +174,7 @@ const UpcomingSchedule = () => {
 					)}
 				</div>
 
+				{/* tab selector */}
 				<div className='mt-12 pb-3 flex items-center justify-between border-b border-b-zinc-800 w-full'>
 					<div className='w-full flex'>
 						{UpcomingScheduleTabs.map((tab, index) => (
@@ -227,6 +233,7 @@ const UpcomingSchedule = () => {
 					</div>
 				</div>
 
+				{/* tab data */}
 				<AnimatePresence>
 					{showTab && (
 						<motion.div
@@ -241,11 +248,8 @@ const UpcomingSchedule = () => {
 					)}
 				</AnimatePresence>
 
-				{/*  */}
-				<div className=''></div>
-
 				{/* schedule data */}
-				<div className='mt-16'>
+				<div className='mt-10'>
 					{workDaysArr.length > 0 ? (
 						<WeekScheduleData
 							workDaysArr={workDaysArr}

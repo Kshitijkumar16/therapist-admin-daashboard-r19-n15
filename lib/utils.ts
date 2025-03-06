@@ -1,4 +1,11 @@
-import { DayType, MonthType, RelativeToToday } from "@/types";
+import {
+	ShortDayType,
+	ShortMonthType,
+	RelativeToToday,
+	LongMonthType,
+	LongDayType,
+	ScheduleType,
+} from "@/types";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -19,27 +26,45 @@ export const twoDigitDate = (dayNumber: number): string => {
 };
 
 // used in schedule generation
-export const getMonthType = (monthNumber: number): MonthType => {
-	const monthMap: Record<number, MonthType> = {
-		0: "January",
-		1: "February",
-		2: "March",
-		3: "April",
-		4: "May",
-		5: "June",
-		6: "July",
-		7: "August",
-		8: "September",
-		9: "October",
-		10: "November",
-		11: "December",
+export const getShortMonthName = (monthNumber: number): ShortMonthType => {
+	const monthMap: Record<number, ShortMonthType> = {
+		0: "jan",
+		1: "feb",
+		2: "mar",
+		3: "apr",
+		4: "may",
+		5: "jun",
+		6: "jul",
+		7: "aug",
+		8: "sep",
+		9: "oct",
+		10: "nov",
+		11: "dec",
+	};
+	return monthMap[monthNumber];
+};
+
+export const getLongMonthName = (monthNumber: number): LongMonthType => {
+	const monthMap: Record<number, LongMonthType> = {
+		0: "january",
+		1: "february",
+		2: "march",
+		3: "april",
+		4: "may",
+		5: "june",
+		6: "july",
+		7: "august",
+		8: "september",
+		9: "october",
+		10: "november",
+		11: "december",
 	};
 	return monthMap[monthNumber];
 };
 
 // used in schedule generation
-export const getDayType = (dayNumber: number): DayType => {
-	const dayMap: Record<number, DayType> = {
+export const getShortDayName = (dayNumber: number): ShortDayType => {
+	const dayMap: Record<number, ShortDayType> = {
 		0: "sun",
 		1: "mon",
 		2: "tue",
@@ -49,6 +74,32 @@ export const getDayType = (dayNumber: number): DayType => {
 		6: "sat",
 	};
 	return dayMap[dayNumber];
+};
+export const getLongDayName = (dayNumber: number): LongDayType => {
+	const dayMap: Record<number, LongDayType> = {
+		0: "sunday",
+		1: "monday",
+		2: "tuesday",
+		3: "wednesday",
+		4: "thursday",
+		5: "friday",
+		6: "saturday",
+	};
+
+	return dayMap[dayNumber] || "Invalid day number";
+};
+export const getLongDayFromShort = (day: ShortDayType): LongDayType => {
+	const dayMap: Record<ShortDayType, LongDayType> = {
+		sun: "sunday",
+		mon: "monday",
+		tue: "tuesday",
+		wed: "wednesday",
+		thu: "thursday",
+		fri: "friday",
+		sat: "saturday",
+	};
+
+	return dayMap[day] || "Invalid day number";
 };
 
 // used in topbar
@@ -62,32 +113,57 @@ export const getTimeString = (date: Date): string => {
 // used in topbar
 export const getDateString = (date: Date): string => {
 	const daysOfWeek = [
-		"Sunday",
-		"Monday",
-		"Tuesday",
-		"Wednesday",
-		"Thursday",
-		"Friday",
-		"Saturday",
+		"sunday",
+		"monday",
+		"tuesday",
+		"wednesday",
+		"thursday",
+		"friday",
+		"saturday",
 	];
 	const months = [
-		"Jan",
-		"Feb",
-		"Mar",
-		"Apr",
-		"May",
-		"Jun",
-		"Jul",
-		"Aug",
-		"Sep",
-		"Oct",
-		"Nov",
-		"Dec",
+		"jan",
+		"feb",
+		"mar",
+		"apr",
+		"may",
+		"jun",
+		"jul",
+		"aug",
+		"sep",
+		"oct",
+		"nov",
+		"dec",
 	];
 	const dayName = daysOfWeek[date.getDay()];
 	const day = date.getDate().toString().padStart(2, "0");
 	const month = months[date.getMonth()];
 	return `${dayName}, ${day} ${month}`;
+};
+
+//
+export const getTextDate = (date: string): string => {
+	const months = [
+		"January",
+		"February",
+		"March",
+		"April",
+		"May",
+		"June",
+		"July",
+		"August",
+		"September",
+		"October",
+		"November",
+		"December",
+	];
+
+	const appwriteDate = new Date(date);
+	const month = months[appwriteDate.getMonth()];
+	const day = String(appwriteDate.getDate()).padStart(2, "0");
+	const year = appwriteDate.getFullYear();
+
+	return `${month} ${day}, ${year}`;
 };
 
 // used in schedule generation
@@ -137,17 +213,188 @@ export const extractAppTime = (date: Date): string => {
 	return `${hours}:${minutes}:${seconds}`;
 };
 
-// used in off day setter
-export const getLongDayName = (shortDay: string): string => {
-	const dayMap: { [key: string]: string } = {
-		sun: "Sunday",
-		mon: "Monday",
-		tue: "Tuesday",
-		wed: "Wednesday",
-		thu: "Thursday",
-		fri: "Friday",
-		sat: "Saturday",
+export const timeAgoString = (dateTimeString: string | Date): string => {
+	// Convert input to Date object
+	const date =
+		typeof dateTimeString === "string"
+			? new Date(dateTimeString)
+			: dateTimeString;
+	const now = new Date();
+
+	// Format the time part (HH:MM)
+	const hours = date.getHours().toString().padStart(2, "0");
+	const minutes = date.getMinutes().toString().padStart(2, "0");
+	const timeString = `${hours}:${minutes}`;
+
+	// Calculate time difference in seconds
+	const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
+
+	// Convert to appropriate unit
+	if (diffInSeconds < 60) {
+		return `${diffInSeconds} second${
+			diffInSeconds !== 1 ? "s" : ""
+		} ago at ${timeString}`;
+	}
+
+	const diffInMinutes = Math.floor(diffInSeconds / 60);
+	if (diffInMinutes < 60) {
+		return `${diffInMinutes} minute${
+			diffInMinutes !== 1 ? "s" : ""
+		} ago at ${timeString}`;
+	}
+
+	const diffInHours = Math.floor(diffInMinutes / 60);
+	if (diffInHours < 24) {
+		return `${diffInHours} hour${
+			diffInHours !== 1 ? "s" : ""
+		} ago at ${timeString}`;
+	}
+
+	const diffInDays = Math.floor(diffInHours / 24);
+	if (diffInDays < 30) {
+		return `${diffInDays} day${
+			diffInDays !== 1 ? "s" : ""
+		} ago at ${timeString}`;
+	}
+
+	const diffInMonths = Math.floor(diffInDays / 30);
+	if (diffInMonths < 12) {
+		return `${diffInMonths} month${
+			diffInMonths !== 1 ? "s" : ""
+		} ago at ${timeString}`;
+	}
+
+	const diffInYears = Math.floor(diffInMonths / 12);
+	return `${diffInYears} year${
+		diffInYears !== 1 ? "s" : ""
+	} ago at ${timeString}`;
+};
+
+function getOptimalUpdateInterval(timestamp: Date): number {
+	const now = new Date();
+	const diffInSeconds = Math.floor(
+		(now.getTime() - timestamp.getTime()) / 1000
+	);
+
+	// Adaptive intervals based on current time difference
+	if (diffInSeconds < 60) {
+		// Under a minute: Update every second for real-time feel
+		return 1000;
+	} else if (diffInSeconds < 3600) {
+		// Under an hour: Update every minute
+		return 60 * 1000;
+	} else if (diffInSeconds < 86400) {
+		// Under a day: Update every 10 minutes
+		return 10 * 60 * 1000;
+	} else {
+		// Over a day: Update once per hour
+		return 60 * 60 * 1000;
+	}
+}
+
+/**
+ * Sets up efficient time-ago updates for the page
+ * Dynamically adjusts update frequency based on each timestamp's age
+ * @returns Cleanup function
+ */
+export function setupEfficientTimeAgoUpdates(): () => void {
+	const timers: { [key: string]: NodeJS.Timeout } = {};
+
+	// Update a specific element
+	const updateElement = (element: Element) => {
+		const elementId = element.getAttribute("data-time-id");
+		const dateTimeString = element.getAttribute("data-time-ago");
+
+		if (!elementId || !dateTimeString) return;
+
+		// Clear existing timer if any
+		if (timers[elementId]) {
+			clearTimeout(timers[elementId]);
+		}
+
+		// Update the text
+		const timestamp = new Date(dateTimeString);
+		element.textContent = timeAgoString(timestamp);
+
+		// Schedule next update with optimal interval
+		const nextUpdateTime = getOptimalUpdateInterval(timestamp);
+		timers[elementId] = setTimeout(
+			() => updateElement(element),
+			nextUpdateTime
+		);
 	};
 
-	return dayMap[shortDay.toLowerCase()] || "Invalid day";
+	// Initial setup for all elements
+	const setupAllElements = () => {
+		const timeElements = document.querySelectorAll("[data-time-ago]");
+
+		timeElements.forEach((element, index) => {
+			// Ensure each element has a unique ID
+			if (!element.getAttribute("data-time-id")) {
+				element.setAttribute("data-time-id", `time-ago-${index}`);
+			}
+			updateElement(element);
+		});
+	};
+
+	// Set up mutation observer to handle dynamically added elements
+	const observer = new MutationObserver((mutations) => {
+		mutations.forEach((mutation) => {
+			if (mutation.type === "childList") {
+				mutation.addedNodes.forEach((node) => {
+					if (node.nodeType === 1) {
+						// Element node
+						const element = node as Element;
+						// Check if it's a time-ago element
+						if (element.hasAttribute("data-time-ago")) {
+							updateElement(element);
+						}
+						// Check children too
+						element.querySelectorAll("[data-time-ago]").forEach((child) => {
+							updateElement(child);
+						});
+					}
+				});
+			}
+		});
+	});
+
+	// Start observation
+	observer.observe(document.body, { childList: true, subtree: true });
+
+	// Initial setup
+	setupAllElements();
+
+	// Return cleanup function
+	return () => {
+		observer.disconnect();
+		// Clear all timers
+		Object.values(timers).forEach((timer) => clearTimeout(timer));
+	};
+}
+
+export const getTotalSlotsInfo = (
+	scheduleArr: ScheduleType[]
+): { total: number; booked: number; available: number } => {
+	const slotNumbers: { total: number; booked: number; available: number } = {
+		total: 0,
+		booked: 0,
+		available: 0,
+	};
+
+	console.log(scheduleArr.length);
+
+	for (const day of scheduleArr) {
+		if (day.slots.length > 0) {
+			slotNumbers.total += day.slots.length;
+			slotNumbers.booked += day.slots.filter(
+				(slot) => slot.slot_status === "booked"
+			).length;
+			slotNumbers.available += day.slots.filter(
+				(slot) => slot.slot_status === "available"
+			).length;
+		}
+	}
+
+	return slotNumbers;
 };

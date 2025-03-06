@@ -1,7 +1,7 @@
 import { ImageProps, StaticImageData } from "next/image";
 import images from "./images";
 import icons from "./icons";
-import { DayType, UpcomingScheduleSubTab } from "@/types";
+import { ShortDayType, UpcomingScheduleSubTab } from "@/types";
 
 export const DASHBOARDPAGE_URL = "/dashboard";
 export const PROFILEPAGE_URL = "/profile";
@@ -13,6 +13,7 @@ export const DashboardTabs: {
 	href: string;
 }[] = [
 	{ title: "Dashboard", icon: icons.dashboard, href: "/dashboard" },
+	{ title: "Appointments", icon: icons.bookmark, href: "/appointments" },
 	{ title: "Schedule", icon: icons.calendar, href: "/schedule" },
 	{ title: "Clients", icon: icons.clients, href: "/clients" },
 	{ title: "Revenue", icon: icons.revenue, href: "/revenue" },
@@ -172,7 +173,7 @@ export const UpcomingScheduleTabs: {
 	{ title: "Quick actions", value: "Quick actions" },
 ];
 
-export const ScheduleWeek: DayType[] = [
+export const ScheduleWeek: ShortDayType[] = [
 	"mon",
 	"tue",
 	"wed",

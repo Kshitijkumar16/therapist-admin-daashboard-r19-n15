@@ -17,8 +17,13 @@ export const useGetSchedule = ({ workDates }: GetScheduleParams) => {
 				throw new Error("Failed to fetch schedule");
 			}
 
-			const { data } = await response.json();
-			return data;
+			const {
+				data: scheduleArr,
+				weekLive,
+				lastUpdated,
+				slotNumbers, weekMadeLiveOn
+			} = await response.json();
+			return { scheduleArr, weekLive, lastUpdated, slotNumbers, weekMadeLiveOn };
 		},
 		retry: 3,
 		enabled: workDates && workDates.length > 0,

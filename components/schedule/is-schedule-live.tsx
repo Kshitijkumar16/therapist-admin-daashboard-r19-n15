@@ -2,6 +2,9 @@
 
 import { useGetSchedule } from "@/mutations/schedule-feature/use-getSchedule";
 import { ScheduleType } from "@/types";
+import { useEffect, useState } from "react";
+import { Skeleton } from "../ui/skeleton";
+import { cn } from "@/lib/utils";
 
 interface IsScheduleLiveProps {
 	workDates: string[];
@@ -12,10 +15,25 @@ const IsScheduleLive = ({ workDates }: IsScheduleLiveProps) => {
 
 	return (
 		<div className=''>
-			<div className='sub-container flex items-center gap-3 px-4 py-1.5 rounded-[8px]'>
-				<div className='bg-red-600 animate-pulse rounded-full h-2 aspect-square translate-y-[1px]' />
-				<p className='s-text'>This schedule is live</p>
-			</div>
+			{isPending === false ? (
+				<div className='sub-container flex items-center gap-3 px-4 py-1.5 rounded-[8px]'>
+					<div
+						className={cn(
+							"rounded-full h-2 aspect-square translate-y-[1px]",
+							data?.weekLive === true
+								? "bg-red-600 animate-pulse"
+								: "bg-zinc-500"
+						)}
+					/>
+					{data?.weekLive === true ? (
+						<p className='s-text'>Schedule is live</p>
+					) : (
+						<p className='s-text'>No live schedule</p>
+					)}
+				</div>
+			) : (
+				<Skeleton className='h-[34px] mb-1 w-[160px] rounded-[8px]' />
+			)}
 		</div>
 	);
 };

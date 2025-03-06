@@ -14,6 +14,8 @@ import revenue from "@/public/icons/revenue.svg";
 import team from "@/public/icons/team.svg";
 import settings from "@/public/icons/settings.svg";
 import events from "@/public/icons/events.svg";
+import sofa from "@/public/icons/sofa.svg";
+import bookmark from "@/public/icons/bookmark.svg";
 
 export default {
 	google,
@@ -29,5 +31,7 @@ export default {
 	clients,
 	revenue,
 	team,
-	settings,events
+	settings,
+	events,
+	sofa,bookmark
 };

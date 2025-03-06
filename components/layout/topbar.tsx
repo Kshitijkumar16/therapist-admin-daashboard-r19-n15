@@ -55,7 +55,9 @@ const Topbar = ({ data }: TopbarProps) => {
 			<div className='flex items-center gap-10'>
 				<div className='flex flex-col justify-end items-end'>
 					<p className='b-text text-white whitespace-nowrap'>{timeString}</p>
-					<p className='b-text text-white/40 whitespace-nowrap'>{dateString}</p>
+					<p className='b-text text-white/40 whitespace-nowrap capitalize'>
+						{dateString}
+					</p>
 				</div>
 
 				<Link
