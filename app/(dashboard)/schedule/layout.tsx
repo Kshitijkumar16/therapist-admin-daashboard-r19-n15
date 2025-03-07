@@ -7,8 +7,8 @@ const schedulePageLayout = ({
 }) => {
 	return (
 		<div>
-			{createmodifymodal}
 			{children}
+			<div className='absolute'>{createmodifymodal}</div>
 		</div>
 	);
 };

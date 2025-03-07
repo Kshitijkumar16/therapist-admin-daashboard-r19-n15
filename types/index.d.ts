@@ -103,3 +103,5 @@ declare type NavTabsTitles =
 	| "Team"
 	| "Events"
 	| "Settings";
+
+declare type ScheduleModalType = "create" | "modify";

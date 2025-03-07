@@ -7,7 +7,7 @@ import { Skeleton } from "../ui/skeleton";
 import { GhostIcon, MoreHorizontal, Plus } from "lucide-react";
 import Link from "next/link";
 import { useCurrent } from "@/mutations/auth-feature/use-current-user";
-import PrefetchingLink from "../prefetching-link";
+import CustomLink from "../ui/custom-link";
 
 interface WeekScheduleDataProps {
 	workDaysArr: WorkDayType[];
@@ -113,13 +113,16 @@ const WeekScheduleData = ({
 									{userPending === true ||
 									isPending === true ||
 									schedule === undefined ? (
-										<Skeleton className='h-[] mb-3' />
+										<Skeleton className='h-[42px] w-[182px] rounded-[8px] mb-3' />
 									) : schedule !== undefined && schedule?.slots.length === 0 ? (
-										<PrefetchingLink
+										<CustomLink
 											href={`/schedule/create-modify/${user?.$id}/${schedule.date}`}
+											scheduleModalType='create'
 										>
-											<p className='text-white b-text'>Create schedule</p>
-										</PrefetchingLink>
+											<p className='text-white b-text whitespace-nowrap'>
+												Create schedule
+											</p>
+										</CustomLink>
 									) : (
 										schedule !== undefined &&
 										schedule?.slots.length > 0 && (
@@ -129,11 +132,14 @@ const WeekScheduleData = ({
 													"transition-all duration-300 ease-in-out"
 												)}
 											>
-												<PrefetchingLink
+												<CustomLink
 													href={`/schedule/create-modify/${user?.$id}/${schedule.date}`}
+													scheduleModalType='modify'
 												>
-													<p className='text-white b-text'>Modify schedule</p>
-												</PrefetchingLink>
+													<p className='text-white b-text whitespace-nowrap'>
+														Modify schedule
+													</p>
+												</CustomLink>
 											</div>
 										)
 									)}

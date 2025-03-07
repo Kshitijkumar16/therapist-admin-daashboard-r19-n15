@@ -170,4 +170,8 @@ body {
   .table-index-text {
     @apply font-mona text-[16px] text-zinc-800 font-light tracking-wide whitespace-nowrap capitalize
   }
+
+  .dc-outline-button-p {
+    @apply b-text text-zinc-500 flex justify-normal items-center group-hover:text-white transition-colors duration-200 ease-in-out
+  }
 }

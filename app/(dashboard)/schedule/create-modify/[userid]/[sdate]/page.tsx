@@ -1,7 +1,7 @@
 import { getCurrent } from "@/app/actions";
 import ModifyScheduleModal from "@/components/schedule/modify-schedule-modal";
 import { redirect } from "next/navigation";
-import Modal from "@/components/modal";
+import ModifyScheduleModalProvider from "@/components/schedule/modify-schedule-modal-provider";
 
 const CreateModifySchedulePage = async ({
 	params,
@@ -17,9 +17,9 @@ const CreateModifySchedulePage = async ({
 
 	return (
 		<div>
-			<Modal title='Schedule'>
+			<ModifyScheduleModalProvider>
 				<ModifyScheduleModal />
-			</Modal>
+			</ModifyScheduleModalProvider>
 		</div>
 	);
 };

@@ -16,8 +16,10 @@ const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
 			</div>
 
 			<div className='max-h-screen overflow-hidden w-full '>
-				<Topbar data={{ name: user?.name }} />
-				<div className='overflow-y-scroll max-h-[calc(100vh-84px)] py-[40px] hide-scrollbar pl-[32px] pr-[52px]'>
+				<div className='min-h-[88px] h-[88px]'>
+					<Topbar data={{ name: user?.name }} />
+				</div>
+				<div className='overflow-y-scroll max-h-[calc(100vh-88px)] py-[40px] hide-scrollbar pl-[32px] pr-[52px]'>
 					{children}
 				</div>
 			</div>

@@ -28,7 +28,7 @@ const Topbar = ({ data }: TopbarProps) => {
 	}, []);
 
 	return (
-		<div className='h-[88px] border-b border-b-zinc-800 flex justify-between items-center pl-[32px] pr-[52px]'>
+		<div className='min-h-[88px] h-[88px] border-b border-b-zinc-800 flex justify-between items-center pl-[32px] pr-[52px]'>
 			{/* left */}
 			<div className='w-full'>
 				<div className='flex items-center gap-[20px]'>
@@ -62,7 +62,7 @@ const Topbar = ({ data }: TopbarProps) => {
 
 				<Link
 					href={"/"}
-					className='border border-zinc-700 bg-black h-[44px] flex justify-center items-center w-[112px] rounded-[8px]'
+					className='border border-zinc-800 hover:border-zinc-300 bg-black h-[44px] flex justify-center items-center w-[112px] rounded-[8px] transition-colors duration-200 ease-in-out'
 				>
 					<p className='leading-none text-white font-mona font-medium text-[16px]'>
 						Support

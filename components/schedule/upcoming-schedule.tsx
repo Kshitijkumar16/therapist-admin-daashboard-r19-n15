@@ -29,6 +29,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import UpcomingScheduleStats from "./upcoming-schedule-stats";
 import { useScheduleTabs } from "@/hooks/schedule/use-schedule-tabs";
 import IsScheduleLive from "./is-schedule-live";
+import { Button } from "../ui/button";
 
 const UpcomingSchedule = () => {
 	const [weekOffset, setWeekOffset] = useState<number>(1);
@@ -99,34 +100,17 @@ const UpcomingSchedule = () => {
 
 				{/* week navigation */}
 				<div className='flex gap-3'>
-					<button
+					<Button
 						onClick={goToPreviousWeek}
 						disabled={weekOffset === 1}
-						className={cn(
-							"py-2 pr-4 pl-2 border rounded-[8px] ",
-							"transition-colors duration-300 ease-in-out",
-							"active:border-zinc-900",
-							"disabled:pointer-events-none disabled:opacity-30",
-							"border-zinc-900 hover:border-zinc-700",
-							"flex items-center gap-2"
-						)}
 					>
 						<ChevronLeft className='dc-icon' />
 						<p className='b-text text-white font-light'>Prev week</p>
-					</button>
-					<button
-						onClick={goToNextWeek}
-						className={cn(
-							"py-2 pl-4 pr-2 border rounded-[8px] ",
-							"transition-colors duration-300 ease-in-out",
-							"active:border-zinc-900",
-							"border-zinc-900 hover:border-zinc-700",
-							"flex items-center gap-2"
-						)}
-					>
+					</Button>
+					<Button onClick={goToNextWeek}>
 						<p className='b-text text-white font-light'>Next week</p>
 						<ChevronRight className='dc-icon' />
-					</button>
+					</Button>
 				</div>
 			</div>
 
