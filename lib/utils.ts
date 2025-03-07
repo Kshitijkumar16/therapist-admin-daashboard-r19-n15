@@ -382,8 +382,6 @@ export const getTotalSlotsInfo = (
 		available: 0,
 	};
 
-	console.log(scheduleArr.length);
-
 	for (const day of scheduleArr) {
 		if (day.slots.length > 0) {
 			slotNumbers.total += day.slots.length;

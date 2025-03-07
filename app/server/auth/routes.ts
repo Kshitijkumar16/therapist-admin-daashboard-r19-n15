@@ -25,7 +25,6 @@ const app = new Hono()
 
 			// Create email session directly
 			const session = await account.createEmailPasswordSession(email, password);
-			console.log("Session created successfully");
 
 			setCookie(c, AUTH_COOKIE, session.secret, {
 				path: "/",
@@ -57,17 +56,13 @@ const app = new Hono()
 	.post("/signup", zValidator("json", signUpformSchema), async (c) => {
 		try {
 			const { email, password } = c.req.valid("json");
-			console.log("Received signup request for:", { email });
 
 			const { account } = await createAdminClient();
-			console.log("Admin client created successfully");
 
 			const user = await account.create(ID.unique(), email, password);
-			console.log("User created successfully:", user.$id);
 
 			// Create email session directly
 			const session = await account.createEmailPasswordSession(email, password);
-			console.log("Session created successfully");
 
 			setCookie(c, AUTH_COOKIE, session.secret, {
 				path: "/",
@@ -112,12 +107,10 @@ const app = new Hono()
 
 			const account = c.get("account");
 
-			console.log("Phone:" + phoneNumber + " Password:" + password);
 			await account.updatePhone(phoneNumber, password);
 
 			const res = await account.createPhoneVerification();
 
-			console.log("Success: \n" + res);
 			return c.json({ json: res.userId });
 		}
 	)
@@ -126,18 +119,12 @@ const app = new Hono()
 		sessionMiddleware,
 		zValidator("json", onboardingFormSchema),
 		async (c) => {
-			console.log("running api verifyotp");
 			const { userId, secret } = c.req.valid("json");
 
 			const account = c.get("account");
 
-			console.log("/verifyotp => UserId: " + userId + "Secret: " + secret);
-
 			try {
 				const res = await account.updatePhoneVerification(userId, secret);
-
-				console.log(res);
-				console.log("running - verify otp done");
 
 				return c.json({ success: "ok" });
 			} catch (error: any) {

@@ -38,13 +38,9 @@ const CustomLink = ({
 		scheduleModalType,
 	}: generateLinkProps): string => {
 		var link: string = href;
-		console.log("Before: " + link);
-		console.log("param: " + scheduleModalType);
 
 		if (scheduleModalType !== undefined) {
 			link = `${href}?type=${scheduleModalType}`;
-
-			console.log("After: " + link);
 		}
 
 		return link;

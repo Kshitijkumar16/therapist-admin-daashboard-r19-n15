@@ -52,7 +52,6 @@ const LoginForm = () => {
 
 	const handleSubmit = async (values: z.infer<typeof loginFormSchema>) => {
 		setProcessing(true);
-		console.log(values);
 		callLoginAPI({ json: values });
 		setProcessing(false);
 	};

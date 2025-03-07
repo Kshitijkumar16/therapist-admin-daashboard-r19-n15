@@ -114,9 +114,7 @@ const OnboardingForm = () => {
 			{ json: { phoneNumber, password } },
 			{
 				onSuccess: (res) => {
-					console.log("Res: " + res);
 					const userId = res.json;
-					console.log("onSuccess => UserId: " + userId);
 					onboardingForm.setValue("userId", userId);
 					toast({
 						title: "OTP sent!",
@@ -146,7 +144,6 @@ const OnboardingForm = () => {
 		const ph = onboardingForm.getValues("phoneNumber");
 
 		const errors = onboardingForm.formState.errors;
-		// console.log("error exists" + JSON.stringify(errors));
 
 		if (ph === "" || !ph || ph.length <= 3 || !isValidPhoneNumber(ph)) {
 			ref = "phoneNumber";
@@ -161,11 +158,7 @@ const OnboardingForm = () => {
 		}
 
 		if (errors && Object.keys(errors).length > 0) {
-			console.log(Object.keys(errors).length);
-			console.log(errors);
 			ref = Object.keys(errors)[0];
-
-			console.log("element: " + ref);
 
 			gsap.registerPlugin(ScrollToPlugin);
 			gsap.to(window, {
@@ -191,10 +184,6 @@ const OnboardingForm = () => {
 			return;
 		}
 
-		console.log("In form userId: " + onboardingForm.getValues("userId"));
-
-		console.log("step before");
-
 		callAPIverifyOTP(
 			{ json: values },
 			{
@@ -215,7 +204,6 @@ const OnboardingForm = () => {
 			}
 		);
 
-		console.log("step after");
 		setProcessing(false);
 	};
 

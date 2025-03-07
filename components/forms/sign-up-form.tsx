@@ -41,7 +41,6 @@ const SignUpForm = () => {
 
 	const handleSubmit = async (values: z.infer<typeof signUpformSchema>) => {
 		setProcessing(true);
-		console.log(values);
 		callsignUpAPI({ json: values });
 		setProcessing(false);
 	};

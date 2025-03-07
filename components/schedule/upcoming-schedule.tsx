@@ -48,7 +48,6 @@ const UpcomingSchedule = () => {
 	useEffect(() => {
 		const days = generateWeekDays(weekOffset);
 		setWeekArr(days);
-		console.log("Week offset useffect ran");
 	}, [weekOffset]);
 
 	// filling off-days in Set
@@ -78,7 +77,6 @@ const UpcomingSchedule = () => {
 
 		setWorkDaysArr(tempArr);
 		setWorkDates(tempDates);
-		console.log("work days useffect ran");
 	}, [weekArr, offDaysApiPending, fetchedOffdaysArr]);
 
 	const goToNextWeek = () => {

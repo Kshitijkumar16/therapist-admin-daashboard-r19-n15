@@ -75,8 +75,6 @@ const app = new Hono()
 
 				await Promise.all(updatePromises);
 
-				console.log("updated days: ", daysArray.length);
-
 				return c.json({ success: "ok" });
 			} catch (error: any) {
 				console.error("Set off-days details:", {
@@ -106,9 +104,6 @@ const app = new Hono()
 				const databases = c.get("databases");
 				const users = c.get("users");
 				const workDayDates: string[] = c.req.valid("json");
-
-				console.log("\nGet schedule api\nWorkdays:");
-				console.log(workDayDates);
 
 				const weekLive: { value: boolean | undefined } = { value: undefined };
 				const weekMadeLiveOn: { value: string | undefined } = {
