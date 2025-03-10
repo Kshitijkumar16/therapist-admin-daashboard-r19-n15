@@ -9,18 +9,15 @@ const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
-				dcOutlineIcon:
-					"py-2 pl-4 pr-2 border rounded-[8px] transition-colors duration-200 ease-in-out active:border-white border-zinc-900 hover:border-white flex items-center gap-2",
 				dcOutline:
-					"py-2 px-4 border rounded-[8px] transition-colors duration-200 ease-in-out active:border-zinc-900 border-zinc-900 hover:border-white flex items-center gap-2",
-				whiteIcon: "",
+					"py-2 border rounded-[8px] transition-colors duration-200 ease-in-out active:border-white border-zinc-900 hover:border-white flex items-center gap-2",
 				white:
 					"py-2 px-4 border rounded-[8px] transition-colors duration-200 ease-in-out active:border-white border-transparent hover:border-white bg-white hover:bg-black flex items-center gap-2",
 				link: "text-primary underline-offset-4 hover:underline",
 			},
 		},
 		defaultVariants: {
-			variant: "dcOutlineIcon",
+			variant: "dcOutline",
 		},
 	}
 );

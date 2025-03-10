@@ -101,11 +101,15 @@ const UpcomingSchedule = () => {
 					<Button
 						onClick={goToPreviousWeek}
 						disabled={weekOffset === 1}
+						className='pr-4 pl-2'
 					>
 						<ChevronLeft className='dc-icon' />
 						<p className='b-text text-white font-light'>Prev week</p>
 					</Button>
-					<Button onClick={goToNextWeek}>
+					<Button
+						onClick={goToNextWeek}
+						className='pr-2 pl-4'
+					>
 						<p className='b-text text-white font-light'>Next week</p>
 						<ChevronRight className='dc-icon' />
 					</Button>

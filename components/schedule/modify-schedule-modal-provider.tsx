@@ -1,63 +1,67 @@
 "use client";
-
-import { useRouter, useSearchParams } from "next/navigation";
-import {
-	Dialog,
-	DialogContent,
-	DialogHeader,
-	DialogOverlay,
-	DialogTitle,
-} from "../ui/dialog";
 import { cn } from "@/lib/utils";
-import { Button } from "../ui/button";
-import { CircleMinusIcon } from "lucide-react";
-import { ScheduleModalType } from "@/types";
+import { AnimatePresence, motion } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
-const ModifyScheduleModalProvider = ({
-	children,
-}: {
-	children: React.ReactNode;
-}) => {
+const EXIT_DURATION = 300; // in milliseconds
+
+const ModifyScheduleDrawer = ({ children }: { children: React.ReactNode }) => {
+	const [open, setOpen] = useState<boolean>(true);
+
 	const router = useRouter();
-	const searchParams = useSearchParams();
 
-	const onOpenChange = () => {
-		router.back();
+	const exit = () => {
+		setOpen(false);
+		setTimeout(() => {
+			router.back();
+		}, EXIT_DURATION);
 	};
 
-	const modalType = searchParams.get("type");
-
-	var title: string = "Schedule";
-	if (modalType === "modify") {
-		title = "Modify schedule";
-	} else if (modalType === "create") {
-		title = "Create schedule";
-	}
-
 	return (
-		<Dialog
-			defaultOpen={true}
-			open={true}
-			onOpenChange={onOpenChange}
-		>
-			<DialogOverlay className='bg-black/70'>
-				<DialogContent className='bg-black max-w-[720px] dc-container'>
-					<DialogHeader className='dc-header'>
-						<DialogTitle className={cn("dc-title")}>{title}</DialogTitle>
-						<Button
-							variant={"dcOutlineIcon"}
-							className='group'
-						>
-							<p className='dc-outline-button-p'>close</p>
-							<CircleMinusIcon className='group-hover:text-white text-zinc-600 h-[20px] w-[20px] translate-y-[1px]' />
-							<span className='sr-only'>Close</span>
-						</Button>
-					</DialogHeader>
-					<div className='dc-px'>{children}</div>
-				</DialogContent>
-			</DialogOverlay>
-		</Dialog>
+		<div className=''>
+			{/* overlay */}
+			<AnimatePresence>
+				{open && (
+					<motion.div
+						onClick={() => {
+							exit();
+						}}
+						initial={{ opacity: 0 }}
+						animate={{
+							opacity: 1,
+							transition: { duration: 0.2, ease: "easeInOut" },
+						}}
+						exit={{ opacity: 0 }}
+						className='fixed z-40 inset-0 h-full w-full bg-black/80'
+					/>
+				)}
+			</AnimatePresence>
+
+			{/* content */}
+			<AnimatePresence>
+				{open && (
+					<motion.div
+						initial={{ width: 0 }}
+						animate={{
+							width: "auto",
+							transition: { duration: 0.3, ease: "easeInOut" },
+						}}
+						exit={{ width: 0 }}
+						className={cn(
+							"fixed z-50 top-0 right-0 min-h-screen",
+							"bg-black",
+							"overflow-y-scroll hide-scrollbar",
+							"rounded-l-[24px]",
+							"border border-y-zinc-800 border-l-zinc-800 border-r-transparent"
+						)}
+					>
+						<div className='dc-px'>{children}</div>
+					</motion.div>
+				)}
+			</AnimatePresence>
+		</div>
 	);
 };
 
-export default ModifyScheduleModalProvider;
+export default ModifyScheduleDrawer;

@@ -1,7 +1,7 @@
 import { getCurrent } from "@/app/actions";
 import ModifyScheduleModal from "@/components/schedule/modify-schedule-modal";
+import ModifyScheduleDrawer from "@/components/schedule/modify-schedule-modal-provider";
 import { redirect } from "next/navigation";
-import ModifyScheduleModalProvider from "@/components/schedule/modify-schedule-modal-provider";
 
 const CreateModifySchedulePage = async ({
 	params,
@@ -18,9 +18,9 @@ const CreateModifySchedulePage = async ({
 	// Suspense boundary for the user data fetching
 	return (
 		<div>
-			<ModifyScheduleModalProvider title='Schedule'>
+			<ModifyScheduleDrawer>
 				<ModifyScheduleModal />
-			</ModifyScheduleModalProvider>
+			</ModifyScheduleDrawer>
 		</div>
 	);
 };
