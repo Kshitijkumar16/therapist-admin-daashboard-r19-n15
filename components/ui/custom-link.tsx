@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import { ScheduleModalType } from "@/types";
 
 interface LinkProps {
-	scheduleModalType?: ScheduleModalType;
+	scheduleDrawerType?: ScheduleModalType;
 	href: string;
 	children: React.ReactNode;
 	className?: string;
@@ -16,14 +16,14 @@ interface LinkProps {
 
 interface generateLinkProps {
 	href: string;
-	scheduleModalType: ScheduleModalType | undefined;
+	scheduleDrawerType: ScheduleModalType | undefined;
 }
 
 const CustomLink = ({
 	href,
 	children,
 	className,
-	scheduleModalType,
+	scheduleDrawerType,
 }: LinkProps) => {
 	const [isClicked, setIsClicked] = useState(false);
 
@@ -35,12 +35,12 @@ const CustomLink = ({
 
 	const generateLink = ({
 		href,
-		scheduleModalType,
+		scheduleDrawerType,
 	}: generateLinkProps): string => {
 		var link: string = href;
 
-		if (scheduleModalType !== undefined) {
-			link = `${href}?type=${scheduleModalType}`;
+		if (scheduleDrawerType !== undefined) {
+			link = `${href}?type=${scheduleDrawerType}`;
 		}
 
 		return link;
@@ -48,7 +48,7 @@ const CustomLink = ({
 
 	return (
 		<Link
-			href={generateLink({ href, scheduleModalType })}
+			href={generateLink({ href, scheduleDrawerType })}
 			onClick={() => setIsClicked(true)}
 			className={cn(
 				"flex items-center gap-2 border border-zinc-800 hover:border-zinc-300 py-2 pl-3 pr-4 rounded-[8px]",

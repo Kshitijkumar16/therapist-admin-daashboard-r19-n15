@@ -1,6 +1,6 @@
 import { getCurrent } from "@/app/actions";
-import ModifyScheduleModal from "@/components/schedule/modify-schedule-modal";
-import ModifyScheduleDrawer from "@/components/schedule/modify-schedule-modal-provider";
+import ModifySchedule from "@/components/schedule/modify-schedule";
+import ModifyScheduleDrawer from "@/components/schedule/modify-schedule-drawer";
 import { redirect } from "next/navigation";
 
 const CreateModifySchedulePage = async ({
@@ -8,8 +8,11 @@ const CreateModifySchedulePage = async ({
 }: {
 	params: Promise<{ userid: string; sdate: string }>;
 }) => {
-	const { userid } = await params;
+	const { userid, sdate } = await params;
 	const user = await getCurrent();
+
+	console.log("userid: " + userid);
+	console.log("Date: " + sdate);
 
 	if (!user || userid !== user?.$id) {
 		redirect("/");
@@ -19,7 +22,7 @@ const CreateModifySchedulePage = async ({
 	return (
 		<div>
 			<ModifyScheduleDrawer>
-				<ModifyScheduleModal />
+				<ModifySchedule params={{ userid, sdate }} />
 			</ModifyScheduleDrawer>
 		</div>
 	);

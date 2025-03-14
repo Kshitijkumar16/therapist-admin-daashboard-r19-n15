@@ -1,14 +1,14 @@
 const schedulePageLayout = ({
 	children,
-	createmodifymodal,
+	createmodifydrawer,
 }: {
 	children: React.ReactNode;
-	createmodifymodal: React.ReactNode;
+	createmodifydrawer: React.ReactNode;
 }) => {
 	return (
 		<div>
 			{children}
-			<div className='absolute'>{createmodifymodal}</div>
+			<div className='absolute'>{createmodifydrawer}</div>
 		</div>
 	);
 };

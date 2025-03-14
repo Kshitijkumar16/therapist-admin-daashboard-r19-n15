@@ -117,7 +117,7 @@ const WeekScheduleData = ({
 									) : schedule !== undefined && schedule?.slots.length === 0 ? (
 										<CustomLink
 											href={`/schedule/create-modify/${user?.$id}/${schedule.date}`}
-											scheduleModalType='create'
+											scheduleDrawerType='create'
 										>
 											<p className='text-white b-text whitespace-nowrap'>
 												Create schedule
@@ -134,7 +134,7 @@ const WeekScheduleData = ({
 											>
 												<CustomLink
 													href={`/schedule/create-modify/${user?.$id}/${schedule.date}`}
-													scheduleModalType='modify'
+													scheduleDrawerType='modify'
 												>
 													<p className='text-white b-text whitespace-nowrap'>
 														Modify schedule
