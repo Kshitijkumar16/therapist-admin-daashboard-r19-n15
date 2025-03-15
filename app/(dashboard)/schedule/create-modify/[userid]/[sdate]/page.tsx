@@ -9,6 +9,7 @@ const CreateModifySchedulePage = async ({
 	params: Promise<{ userid: string; sdate: string }>;
 }) => {
 	const { userid, sdate } = await params;
+
 	const user = await getCurrent();
 
 	if (!user || userid !== user?.$id) {

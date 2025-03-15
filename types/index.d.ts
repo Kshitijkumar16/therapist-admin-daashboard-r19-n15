@@ -67,7 +67,7 @@ declare interface SlotType {
 	slotMadeLiveOn: string;
 }
 
-declare interface ScheduleType {
+declare interface ScheduleArrayType {
 	date: string;
 	dayLive: boolean | undefined;
 	slots: SlotType[];
@@ -85,7 +85,7 @@ export interface GetSchedulesRequest {
 }
 
 export interface GetSchedulesResponse {
-	data: ScheduleType[];
+	data: ScheduleArrayType[];
 }
 
 declare type UpcomingScheduleSubTab =
@@ -104,4 +104,4 @@ declare type NavTabsTitles =
 	| "Events"
 	| "Settings";
 
-declare type ScheduleModalType = "create" | "modify";
+declare type ScheduleDrawerType = "create" | "modify";

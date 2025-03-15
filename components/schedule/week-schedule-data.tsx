@@ -1,13 +1,14 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { useGetSchedule } from "@/mutations/schedule-feature/use-getSchedule";
-import { ScheduleType, WorkDayType } from "@/types";
+import { ScheduleArrayType, WorkDayType } from "@/types";
 import { motion, AnimatePresence } from "framer-motion";
 import { Skeleton } from "../ui/skeleton";
 import { GhostIcon, MoreHorizontal, Plus } from "lucide-react";
 import Link from "next/link";
 import { useCurrent } from "@/mutations/auth-feature/use-current-user";
 import CustomLink from "../ui/custom-link";
+import { useEffect } from "react";
 
 interface WeekScheduleDataProps {
 	workDaysArr: WorkDayType[];
@@ -40,10 +41,10 @@ const WeekScheduleData = ({
 
 			<div className=''>
 				{workDaysArr.map((date, index) => {
-					var schedule: ScheduleType | undefined = undefined;
+					var schedule: ScheduleArrayType | undefined = undefined;
 					if (data && isPending === false) {
 						const sch = data.scheduleArr.find(
-							(s) => s.date.split("-")[2] === date.dayNumber
+							(s) => s.date.split("-")[2] === String(Number(date.dayNumber))
 						);
 						schedule = sch;
 					}

@@ -4,7 +4,7 @@ import {
 	RelativeToToday,
 	LongMonthType,
 	LongDayType,
-	ScheduleType,
+	ScheduleArrayType,
 } from "@/types";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -200,7 +200,8 @@ export const checkRelativity = (dateNumber: number): RelativeToToday => {
 // used everywhere
 export const appFormatDate = (date: Date): string => {
 	const year = date.getFullYear();
-	const month = date.getMonth();
+	// to adjust 0 value for January, make it 1
+	const month = 1 + date.getMonth();
 	const day = date.getDate();
 	return `${year}-${month}-${day}`;
 };
@@ -374,7 +375,7 @@ export function setupEfficientTimeAgoUpdates(): () => void {
 }
 
 export const getTotalSlotsInfo = (
-	scheduleArr: ScheduleType[]
+	scheduleArr: ScheduleArrayType[]
 ): { total: number; booked: number; available: number } => {
 	const slotNumbers: { total: number; booked: number; available: number } = {
 		total: 0,
@@ -395,4 +396,35 @@ export const getTotalSlotsInfo = (
 	}
 
 	return slotNumbers;
+};
+
+export const scheduleHeaderString = (workDates: string[]): string => {
+	if (!workDates || workDates.length === 0) {
+		return "";
+	}
+
+	const firstDay = workDates[0];
+	const lastDay = workDates[workDates.length - 1];
+
+	const firstDate = firstDay.split("-")[2];
+	const lastDate = lastDay.split("-")[2];
+
+	const firstMonth = firstDay.split("-")[1];
+	const lastMonth = lastDay.split("-")[1];
+
+	if (firstMonth === lastMonth) {
+		return `${getLongMonthName(Number(firstMonth) - 1)} ${twoDigitDate(
+			Number(firstDate)
+		)} - ${twoDigitDate(Number(lastDate))}`;
+	} else {
+		return `${getLongMonthName(Number(firstMonth) - 1)} ${twoDigitDate(
+			Number(firstDate)
+		)} - ${getLongMonthName(Number(lastMonth) - 1)} ${twoDigitDate(
+			Number(lastDate)
+		)}`;
+	}
+};
+
+export const removeLeadingZero = (number: string) => {
+	
 };

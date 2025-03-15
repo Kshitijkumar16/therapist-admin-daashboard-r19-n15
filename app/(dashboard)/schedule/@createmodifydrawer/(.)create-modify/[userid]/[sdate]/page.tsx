@@ -11,14 +11,10 @@ const CreateModifySchedulePage = async ({
 	const { userid, sdate } = await params;
 	const user = await getCurrent();
 
-	console.log("userid: " + userid);
-	console.log("Date: " + sdate);
-
 	if (!user || userid !== user?.$id) {
 		redirect("/");
 	}
 
-	// Suspense boundary for the user data fetching
 	return (
 		<div>
 			<ModifyScheduleDrawer>

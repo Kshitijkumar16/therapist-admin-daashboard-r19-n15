@@ -1,4 +1,5 @@
 "use client";
+import { useModifyScheduleDrawer } from "@/hooks/schedule/use-modify-schedule-drawer";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
@@ -7,12 +8,16 @@ import { useEffect, useState } from "react";
 const EXIT_DURATION = 300; // in milliseconds
 
 const ModifyScheduleDrawer = ({ children }: { children: React.ReactNode }) => {
-	const [open, setOpen] = useState<boolean>(true);
+	const { drawer, setDrawer } = useModifyScheduleDrawer();
 
 	const router = useRouter();
 
+	useEffect(() => {
+		setDrawer(true);
+	}, []);
+
 	const exit = () => {
-		setOpen(false);
+		setDrawer(false);
 		setTimeout(() => {
 			router.back();
 		}, EXIT_DURATION);
@@ -22,7 +27,7 @@ const ModifyScheduleDrawer = ({ children }: { children: React.ReactNode }) => {
 		<div className=''>
 			{/* overlay */}
 			<AnimatePresence>
-				{open && (
+				{drawer === true && (
 					<motion.div
 						onClick={() => {
 							exit();
@@ -40,7 +45,7 @@ const ModifyScheduleDrawer = ({ children }: { children: React.ReactNode }) => {
 
 			{/* content */}
 			<AnimatePresence>
-				{open && (
+				{drawer === true && (
 					<motion.div
 						initial={{ width: 0 }}
 						animate={{
@@ -49,14 +54,14 @@ const ModifyScheduleDrawer = ({ children }: { children: React.ReactNode }) => {
 						}}
 						exit={{ width: 0 }}
 						className={cn(
-							"fixed z-50 top-0 right-0 min-h-screen",
+							"fixed origin-right z-50 top-0 right-0 min-h-screen",
 							"bg-black",
 							"overflow-y-scroll hide-scrollbar",
 							"rounded-l-[24px]",
 							"border border-y-zinc-800 border-l-zinc-800 border-r-transparent"
 						)}
 					>
-						<div className='dc-px'>{children}</div>
+						<div>{children}</div>
 					</motion.div>
 				)}
 			</AnimatePresence>

@@ -9,6 +9,7 @@ import {
 	getLongMonthName,
 	getShortDayName,
 	getShortMonthName,
+	scheduleHeaderString,
 	twoDigitDate,
 } from "@/lib/utils";
 import {
@@ -32,19 +33,23 @@ import IsScheduleLive from "./is-schedule-live";
 import { Button } from "../ui/button";
 
 const UpcomingSchedule = () => {
+	// contains a week offset number
 	const [weekOffset, setWeekOffset] = useState<number>(1);
+	// contains raw dates
 	const [weekArr, setWeekArr] = useState<Date[]>([]);
+	// contains workDay[] format days
 	const [workDaysArr, setWorkDaysArr] = useState<WorkDayType[]>([]);
+	// contains only dates (adjusted to appwrite +1)
 	const [workDates, setWorkDates] = useState<string[]>([]);
 
 	const { activeTab, setTab } = useScheduleTabs();
-
 	const [showTab, setShowTab] = useState<boolean>(true);
 
 	// Fetching off-days
 	const { data: fetchedOffdaysArr, isPending: offDaysApiPending } =
 		useGetOffdays();
 
+	// generate week per offset value
 	useEffect(() => {
 		const days = generateWeekDays(weekOffset);
 		setWeekArr(days);
@@ -79,10 +84,12 @@ const UpcomingSchedule = () => {
 		setWorkDates(tempDates);
 	}, [weekArr, offDaysApiPending, fetchedOffdaysArr]);
 
+	// change week offset
 	const goToNextWeek = () => {
 		setWeekOffset((prev) => prev + 1);
 	};
 
+	// change week offset
 	const goToPreviousWeek = () => {
 		setWeekOffset((prev) => prev - 1);
 	};
@@ -131,17 +138,7 @@ const UpcomingSchedule = () => {
 					{workDates.length > 0 ? (
 						<div className='flex flex-col'>
 							<p className='text-[40px] text-white font-mona capitalize'>
-								{getLongMonthName(Number(workDates[0].split("-")[1]))}
-								&nbsp;
-								{twoDigitDate(
-									Number(appFormatDate(weekArr[0]).split("-")[2])
-								)}{" "}
-								-{" "}
-								{twoDigitDate(
-									Number(
-										appFormatDate(weekArr[weekArr.length - 1]).split("-")[2]
-									)
-								)}
+								{scheduleHeaderString(workDates)}
 							</p>
 							<p className='s-text'>
 								Here you can set available slots for the mentioned week.

@@ -15,7 +15,7 @@ import {
 import { z } from "zod";
 import {
 	GetSchedulesResponse,
-	ScheduleType,
+	ScheduleArrayType,
 	SlotType,
 	WorkDayType,
 } from "@/types";
@@ -132,6 +132,7 @@ const app = new Hono()
 
 						// return empty slots for if no schedule found
 						if (slotGroupDay.documents.length === 0) {
+							console.log("no slots for " + date);
 							return {
 								date: date,
 								dayLive: undefined,

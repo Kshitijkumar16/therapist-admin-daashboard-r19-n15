@@ -1,7 +1,7 @@
 "use client";
 
 import { useGetSchedule } from "@/mutations/schedule-feature/use-getSchedule";
-import { ScheduleType } from "@/types";
+import { ScheduleArrayType } from "@/types";
 import { useEffect, useState } from "react";
 import { Skeleton } from "../ui/skeleton";
 import { cn } from "@/lib/utils";
