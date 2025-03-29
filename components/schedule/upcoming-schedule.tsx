@@ -8,7 +8,6 @@ import {
 	getLongDayName,
 	getLongMonthName,
 	getShortDayName,
-	getShortMonthName,
 	scheduleHeaderString,
 	twoDigitDate,
 } from "@/lib/utils";
@@ -19,9 +18,7 @@ import {
 	ChevronRight,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useGetOffdays } from "@/mutations/schedule-feature/use-getOffDays";
 import { WorkDayType } from "@/types";
-import OffdaysSetter from "./offdays-setter";
 import WeekScheduleData from "./week-schedule-data-table";
 import SkeletonSchedule from "./skeleton-schedule";
 import { Skeleton } from "../ui/skeleton";
@@ -31,6 +28,8 @@ import UpcomingScheduleStats from "./upcoming-schedule-stats";
 import { useScheduleTabs } from "@/hooks/schedule/use-schedule-tabs";
 import IsScheduleLive from "./is-schedule-live";
 import { Button } from "../ui/button";
+import RestDays from "./rest-days";
+import { useGetOnlyOffdays } from "@/mutations/schedule-feature/use-getOnlyOffDays";
 
 const UpcomingSchedule = () => {
 	// contains a week offset number
@@ -47,7 +46,7 @@ const UpcomingSchedule = () => {
 
 	// Fetching off-days
 	const { data: fetchedOffdaysArr, isPending: offDaysApiPending } =
-		useGetOffdays();
+		useGetOnlyOffdays();
 
 	// generate week per offset value
 	useEffect(() => {
@@ -310,7 +309,7 @@ const Tabs = ({ workDates }: { workDates: string[] }) => {
 							}}
 							className='h-[148px]'
 						>
-							<OffdaysSetter />
+							<RestDays />
 						</motion.div>
 					)}
 					{activeTab === "Quick actions" && (

@@ -1,13 +1,12 @@
 import { z } from "zod";
 
-export const updateOffdaysSchema = z.object({
-	daysArray: z.array(
-		z.object({
-			day: z.enum(["mon", "tue", "wed", "thu", "fri", "sat", "sun"]),
-			offDay: z.boolean(),
-		})
-	),
-});
+export const updateOffdaysSchema = z.object({offDays: z.array(
+	z.object({
+		day: z.enum(["mon", "tue", "wed", "thu", "fri", "sat", "sun"]),
+		offday: z.boolean(),
+		id: z.string(),
+	})
+)});
 
 export const workDaySchema = z.object({
 	day: z.enum(["mon", "tue", "wed", "thu", "fri", "sat", "sun"]),

@@ -116,7 +116,7 @@ body {
   }
 
   .dc-header {
-    @apply border-b border-zinc-800 h-[72px] pt-1 flex justify-between items-center transition-colors duration-300 ease-in-out dc-px
+    @apply border-b border-zinc-800 h-[72px] pt-1 flex justify-between items-center transition-colors duration-300 ease-in-out dc-px relative
   }
 
   .dc-title {
@@ -140,7 +140,15 @@ body {
   }
 
   .dc-content-div {
-    @apply mt-[42px] dc-px
+    @apply pt-[42px] dc-px overflow-y-scroll hide-scrollbar relative pb-10
+  }
+
+  .dc-shadow-top {
+    @apply absolute top-[calc(100%+1px)] w-full left-0 bg-gradient-to-b from-black to-transparent h-10 z-10
+  }
+
+  .dc-shadow-bottom {
+    @apply absolute bottom-0 w-full left-0 bg-gradient-to-b from-transparent to-black h-14 z-10
   }
 
   .sub-container {

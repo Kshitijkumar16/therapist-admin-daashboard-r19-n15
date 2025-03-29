@@ -1,7 +1,7 @@
-import OffdaysSetter from "@/components/schedule/offdays-setter";
+import OffdaysSetter from "@/components/schedule/rest-days";
 import SetUpcomingSchedule from "@/components/schedule/upcoming-schedule";
 import { cn } from "@/lib/utils";
-import { useGetOffdays } from "@/mutations/schedule-feature/use-getOffDays";
+import { useGetOffdays } from "@/mutations/schedule-feature/use-getOnlyOffDays";
 
 const SchedulePage = () => {
 	return (

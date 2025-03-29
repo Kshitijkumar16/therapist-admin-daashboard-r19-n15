@@ -34,7 +34,7 @@ import {
 } from "@/lib/utils";
 
 const app = new Hono()
-	.get("/getoffdays", sessionMiddleware, async (c) => {
+	.get("/getonlyoffdays", sessionMiddleware, async (c) => {
 		const databases = c.get("databases");
 
 		const offDays = await databases.listDocuments(DATABASE_ID, OFFDAYS_CID, [
@@ -43,40 +43,35 @@ const app = new Hono()
 
 		return c.json({ data: offDays });
 	})
+	.get("/getoffdayweek", sessionMiddleware, async (c) => {
+		const databases = c.get("databases");
+
+		const offdays = await databases.listDocuments(DATABASE_ID, OFFDAYS_CID);
+
+		return c.json({ data: offdays });
+	})
 	.post(
 		"/setoffdays",
 		sessionMiddleware,
 		zValidator("json", updateOffdaysSchema),
 		async (c) => {
 			const databases = c.get("databases");
-			const { daysArray } = c.req.valid("json");
+			const { offDays } = c.req.valid("json");
 
 			try {
 				const updatePromises = [];
 
-				for (const dayData of daysArray) {
-					const documents = await databases.listDocuments(
+				for (const day of offDays) {
+					const updatePromise = databases.updateDocument(
 						DATABASE_ID,
 						OFFDAYS_CID,
-						[Query.equal("day", dayData.day)]
+						day.id,
+						{
+							offday: day.offday,
+						}
 					);
 
-					if (documents.documents.length > 0) {
-						const dayDocument = documents.documents[0];
-
-						const updatePromise = databases.updateDocument(
-							DATABASE_ID,
-							OFFDAYS_CID,
-							dayDocument.$id,
-							{
-								offDay: dayData.offDay,
-							}
-						);
-
-						updatePromises.push(updatePromise);
-					} else {
-						console.warn(`Document for day ${dayData.day} not found`);
-					}
+					updatePromises.push(updatePromise);
 				}
 
 				await Promise.all(updatePromises);

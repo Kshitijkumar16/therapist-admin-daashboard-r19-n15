@@ -2,14 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 
 import { client } from "@/lib/rpc";
 
-export const useGetOffdays = () => {
+export const useGetOffdaysWeek = () => {
 	const query = useQuery({
-		queryKey: ["getoffdays"],
+		queryKey: ["getoffdaysweek"],
 		queryFn: async () => {
-			const response = await client.api.schedule.getoffdays.$get();
+			const response = await client.api.schedule.getoffdayweek.$get();
 
 			if (!response.ok) {
-				throw new Error("Failed to get off-days");
+				throw new Error("Failed to get off-days week");
 			}
 
 			const { data } = await response.json();
