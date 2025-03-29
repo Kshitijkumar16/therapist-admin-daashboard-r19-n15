@@ -78,6 +78,7 @@ declare interface WorkDayType {
 	dayNumber: string;
 	month: MonthType;
 	relativity: RelativeToToday;
+	appWriteDate: string;
 }
 
 export interface GetSchedulesRequest {
@@ -94,6 +95,8 @@ declare type UpcomingScheduleSubTab =
 	| "Rest days"
 	| null;
 
+declare type ModifyScheduleSubTab = "Information" | "Slot length" | null;
+
 declare type NavTabsTitles =
 	| "Dashboard"
 	| "Appointments"
@@ -105,3 +108,5 @@ declare type NavTabsTitles =
 	| "Settings";
 
 declare type ScheduleDrawerType = "create" | "modify";
+
+declare type SlotLengthValue = 30 | 45 | 60 | null;

@@ -21,9 +21,17 @@ export const useGetSchedule = ({ workDates }: GetScheduleParams) => {
 				data: scheduleArr,
 				weekLive,
 				lastUpdated,
-				slotNumbers, weekMadeLiveOn
+				slotNumbers,
+				weekMadeLiveOn,
 			} = await response.json();
-			return { scheduleArr, weekLive, lastUpdated, slotNumbers, weekMadeLiveOn };
+
+			return {
+				scheduleArr,
+				weekLive,
+				lastUpdated,
+				slotNumbers,
+				weekMadeLiveOn,
+			};
 		},
 		retry: 3,
 		enabled: workDates && workDates.length > 0,

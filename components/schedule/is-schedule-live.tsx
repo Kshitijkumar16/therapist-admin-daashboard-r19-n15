@@ -20,12 +20,12 @@ const IsScheduleLive = ({ workDates }: IsScheduleLiveProps) => {
 					<div
 						className={cn(
 							"rounded-full h-2 aspect-square translate-y-[1px]",
-							data?.weekLive === true
+							data?.weekLive.value === true
 								? "bg-red-600 animate-pulse"
 								: "bg-zinc-500"
 						)}
 					/>
-					{data?.weekLive === true ? (
+					{data?.weekLive.value === true ? (
 						<p className='s-text'>Schedule is live</p>
 					) : (
 						<p className='s-text'>No live schedule</p>

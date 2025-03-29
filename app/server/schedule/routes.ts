@@ -4,14 +4,20 @@ import { ID, Query } from "node-appwrite";
 import { sessionMiddleware } from "@/lib/session-middleware";
 import {
 	getSchedulesRequestSchema,
+	getSingleDayScheduleSchema,
 	updateOffdaysSchema,
+	updateSlotLengthSchema,
 } from "@/validators/schedule-schemas";
+
 import {
 	APPOINTMENT_CID,
 	DATABASE_ID,
 	OFFDAYS_CID,
 	SCHEDULE_CID,
+	SLOT_LENGTH_CID,
+	SLOT_LENGTH_DOC_ID,
 } from "@/config";
+
 import { z } from "zod";
 import {
 	GetSchedulesResponse,
@@ -22,10 +28,10 @@ import {
 import {
 	appFormatDate,
 	extractAppTime,
+	getSingleDaySlotNumbers,
 	getTextDate,
 	getTotalSlotsInfo,
 } from "@/lib/utils";
-import { LucideArrowsUpFromLine } from "lucide-react";
 
 const app = new Hono()
 	.get("/getoffdays", sessionMiddleware, async (c) => {
@@ -132,7 +138,6 @@ const app = new Hono()
 
 						// return empty slots for if no schedule found
 						if (slotGroupDay.documents.length === 0) {
-							console.log("no slots for " + date);
 							return {
 								date: date,
 								dayLive: undefined,
@@ -200,6 +205,7 @@ const app = new Hono()
 
 				// Get last updated user name
 				if (lastUpdated.userId) {
+					console.log("From schedules:" + lastUpdated.userId);
 					const user = await users.get(lastUpdated.userId);
 					lastUpdated.userName = user?.name;
 				}
@@ -234,7 +240,7 @@ const app = new Hono()
 
 			return c.json({ data: user });
 		} catch (error: any) {
-			console.error("Set off-days details:", {
+			console.error("Get user id details:", {
 				message: error.message,
 				code: error.code,
 				type: error.type,
@@ -243,12 +249,164 @@ const app = new Hono()
 
 			return c.json(
 				{
-					error: error.message || "Failed to update off days",
+					error: error.message || "Failed to get user id",
 					code: error.code,
 					type: error.type,
 				},
 				500
 			);
 		}
-	});
+	})
+	.post(
+		"/getsingledayschedule",
+		sessionMiddleware,
+		zValidator("json", getSingleDayScheduleSchema),
+		async (c) => {
+			const databases = c.get("databases");
+			const users = c.get("users");
+			const date: string = c.req.valid("json");
+
+			const slots: SlotType[] = [];
+
+			var slotNumbers: { total: number; booked: number; available: number } = {
+				total: 0,
+				booked: 0,
+				available: 0,
+			};
+
+			const dayLive: { value: boolean | undefined } = { value: undefined };
+
+			const dayMadeLiveOn: { value: string | undefined } = {
+				value: undefined,
+			};
+
+			const lastUpdated: {
+				userName: string | undefined;
+				userId: string | undefined;
+				time: string | undefined;
+			} = { userName: undefined, userId: undefined, time: undefined };
+
+			try {
+				const schedule = await databases.listDocuments(
+					DATABASE_ID,
+					SCHEDULE_CID,
+					[Query.equal("schedule_date", date), Query.orderAsc("slot_number")]
+				);
+
+				// return empty slots for if no schedule found
+				if (schedule.documents.length === 0) {
+					return c.json({
+						data: slots,
+						dayLive,
+						lastUpdated,
+						dayMadeLiveOn,
+						slotNumbers,
+					});
+				}
+
+				for (const slot of schedule.documents) {
+					if (slot.isLive === true && dayLive.value === undefined) {
+						dayLive.value = true;
+					} else {
+						dayLive.value = false;
+					}
+
+					if (
+						lastUpdated.time === undefined ||
+						slot.$updatedAt > lastUpdated.time
+					) {
+						lastUpdated.time = slot.$updatedAt;
+						lastUpdated.userId = slot.last_updated_userId;
+					}
+
+					// Get user name
+					let bookedByUserName = "";
+					if (slot.status === "booked") {
+						const user = await users.get(slot.booked_userId);
+						bookedByUserName = user.name;
+					}
+
+					if (
+						slot.madeLiveOn !== null &&
+						(dayMadeLiveOn.value === undefined ||
+							dayMadeLiveOn.value > slot.madeLiveOn)
+					) {
+						dayMadeLiveOn.value = slot.madeLiveOn;
+					}
+
+					slots.push({
+						slotLive: slot.isLive,
+						slot_number: slot.slot_number,
+						slot_start_time: extractAppTime(slot.start_time),
+						slot_end_time: extractAppTime(slot.end_time),
+						slot_status: slot.status,
+						appointmentId: slot.appointment_id,
+						slotMadeLiveOn: appFormatDate(slot.madeLiveOn),
+						bookedByUserName,
+					});
+				}
+
+				// Get last updated user name
+				if (lastUpdated.userId) {
+					const user = await users.get(lastUpdated.userId);
+					lastUpdated.userName = user?.name;
+				}
+
+				if (dayMadeLiveOn.value !== undefined) {
+					getTextDate(dayMadeLiveOn.value);
+				}
+
+				slotNumbers = getSingleDaySlotNumbers(slots);
+
+				return c.json({
+					data: slots,
+					dayLive,
+					lastUpdated,
+					dayMadeLiveOn,
+					slotNumbers,
+				});
+			} catch (error: any) {
+				console.error("Error fetching single day schedule:", error);
+				return c.json(
+					{ error: error.message || "Failed to fetch single day schedule" },
+					500
+				);
+			}
+		}
+	)
+	.get("/getslotlength", sessionMiddleware, async (c) => {
+		const databases = c.get("databases");
+		const users = c.get("users");
+
+		const res = await databases.listDocuments(DATABASE_ID, SLOT_LENGTH_CID, [
+			Query.equal("$id", SLOT_LENGTH_DOC_ID),
+		]);
+
+		return c.json({ data: res.documents[0] });
+	})
+	.post(
+		"/setslotlength",
+		sessionMiddleware,
+		zValidator("json", updateSlotLengthSchema),
+		async (c) => {
+			const databases = c.get("databases");
+			const currentuser = c.get("currentuser");
+
+			const slotValue: number = c.req.valid("json");
+
+			const userId = currentuser.$id;
+
+			const res = await databases.updateDocument(
+				DATABASE_ID,
+				SLOT_LENGTH_CID,
+				SLOT_LENGTH_DOC_ID,
+				{
+					value: slotValue,
+					last_edited_userid: userId,
+				}
+			);
+
+			return c.json({ data: res });
+		}
+	);
 export default app;

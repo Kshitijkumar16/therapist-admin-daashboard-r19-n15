@@ -22,7 +22,7 @@ import { useEffect, useState } from "react";
 import { useGetOffdays } from "@/mutations/schedule-feature/use-getOffDays";
 import { WorkDayType } from "@/types";
 import OffdaysSetter from "./offdays-setter";
-import WeekScheduleData from "./week-schedule-data";
+import WeekScheduleData from "./week-schedule-data-table";
 import SkeletonSchedule from "./skeleton-schedule";
 import { Skeleton } from "../ui/skeleton";
 import { UpcomingScheduleTabs } from "@/constants/dashboard-index";
@@ -75,6 +75,7 @@ const UpcomingSchedule = () => {
 					dayNumber: twoDigitDate(date.getDate()),
 					month: getLongMonthName(date.getMonth()),
 					relativity: checkRelativity(date.getDate()),
+					appWriteDate: appFormatDate(date),
 				});
 				tempDates.push(appFormatDate(date));
 			}
@@ -268,7 +269,7 @@ const Tabs = ({ workDates }: { workDates: string[] }) => {
 								opacity: 0,
 								transition: { duration: 0.2, ease: "easeOut" },
 							}}
-							className='h-[160px]'
+							className='h-[148px]'
 						>
 							{workDates.length === 0 ? (
 								<div className=''>
@@ -307,7 +308,7 @@ const Tabs = ({ workDates }: { workDates: string[] }) => {
 								opacity: 0,
 								transition: { duration: 0.2, ease: "easeOut" },
 							}}
-							className='h-[160px]'
+							className='h-[148px]'
 						>
 							<OffdaysSetter />
 						</motion.div>
@@ -324,9 +325,9 @@ const Tabs = ({ workDates }: { workDates: string[] }) => {
 								opacity: 0,
 								transition: { duration: 0.2, ease: "easeOut" },
 							}}
-							className='h-[160px]'
+							className='h-[148px]'
 						>
-							<p className='b-text text-white'>
+							<p className='s-text text-white'>
 								Some actions you may want
 								<br />
 								tbd

@@ -5,6 +5,7 @@ import {
 	LongMonthType,
 	LongDayType,
 	ScheduleArrayType,
+	SlotType,
 } from "@/types";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -191,14 +192,16 @@ export const generateWeekDays = (offset: number): Date[] => {
 // used in schedule generation
 export const checkRelativity = (dateNumber: number): RelativeToToday => {
 	var temp: RelativeToToday = "past";
-	if (new Date().getDate() > dateNumber) temp = "past";
-	if (new Date().getDate() === dateNumber) temp = "today";
 	if (new Date().getDate() < dateNumber) temp = "future";
+	if (new Date().getDate() === dateNumber) temp = "today";
+	if (new Date().getDate() > dateNumber) temp = "past";
 	return temp;
 };
 
 // used everywhere
-export const appFormatDate = (date: Date): string => {
+export const appFormatDate = (date: Date | null): string => {
+	if (date === null) return ``;
+
 	const year = date.getFullYear();
 	// to adjust 0 value for January, make it 1
 	const month = 1 + date.getMonth();
@@ -425,6 +428,27 @@ export const scheduleHeaderString = (workDates: string[]): string => {
 	}
 };
 
-export const removeLeadingZero = (number: string) => {
-	
+export const getSingleDaySlotNumbers = (
+	slotArr: SlotType[]
+): { total: number; booked: number; available: number } => {
+	const slotNumbers: { total: number; booked: number; available: number } = {
+		total: 0,
+		booked: 0,
+		available: 0,
+	};
+
+	if (slotArr.length < 1) {
+		return slotNumbers;
+	}
+
+	for (const slot of slotArr) {
+		slotNumbers.total += 1;
+
+		if (slot.slot_status === "booked") {
+			slotNumbers.booked += 1;
+		} else if (slot.slot_status === "available") {
+			slotNumbers.available += 1;
+		}
+	}
+	return slotNumbers;
 };

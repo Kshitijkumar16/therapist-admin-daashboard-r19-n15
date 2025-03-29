@@ -29,10 +29,10 @@ const OffdaysSetter = () => {
 
 	return (
 		<div className='w-full'>
-			<div className='flex justify-between items-center'>
+			<div className='flex justify-between'>
 				<div className=''>
-					<p className='b-text text-white'>Your current week structure.</p>
-					<p className='s-text mt-1'>
+					{/* <p className='b-text text-white'>Your current week structure.</p> */}
+					<p className='s-text'>
 						Make sure to delete any upcoming schedule before changing this.
 					</p>
 				</div>
@@ -53,13 +53,13 @@ const OffdaysSetter = () => {
 			</div>
 
 			{/*  */}
-			<div className='flex items-center gap-10 mt-6'>
+			<div className='flex items-center gap-10 mt-4'>
 				<div className='flex items-center gap-3'>
-					<div className='rounded-xl h-2 bg-yellow-600 aspect-square' />
+					<div className='rounded-xl h-2 bg-yellow-500 aspect-square' />
 					<p className='b-text text-zinc-400'>Work days</p>
 				</div>
 				<div className='flex items-center gap-3'>
-					<div className='rounded-xl h-2 bg-green-600 aspect-square' />
+					<div className='rounded-xl h-2 bg-green-500 aspect-square' />
 					<p className='b-text text-zinc-400'>Rest days</p>
 				</div>
 			</div>

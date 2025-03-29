@@ -5,10 +5,10 @@ import Link from "next/link";
 import { Loader, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
-import { ScheduleModalType } from "@/types";
+import { ScheduleDrawerType } from "@/types";
 
 interface LinkProps {
-	scheduleDrawerType?: ScheduleModalType;
+	scheduleDrawerType?: ScheduleDrawerType;
 	href: string;
 	children: React.ReactNode;
 	className?: string;
@@ -16,7 +16,7 @@ interface LinkProps {
 
 interface generateLinkProps {
 	href: string;
-	scheduleDrawerType: ScheduleModalType | undefined;
+	scheduleDrawerType: ScheduleDrawerType | undefined;
 }
 
 const CustomLink = ({

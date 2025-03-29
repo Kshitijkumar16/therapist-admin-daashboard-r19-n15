@@ -36,7 +36,7 @@ export const sessionMiddleware = createMiddleware<AdditionalContext>(
 		const session = getCookie(c, AUTH_COOKIE);
 
 		if (!session) {
-			return c.json({ error: "Unauthorised" }, 401);
+			return c.json({ error: "Unauthorised from middleware" }, 401);
 		}
 
 		client.setSession(session);

@@ -30,3 +30,7 @@ export const workDaySchema = z.object({
 });
 
 export const getSchedulesRequestSchema = z.array(z.string());
+
+export const getSingleDayScheduleSchema = z.string();
+
+export const updateSlotLengthSchema = z.number();

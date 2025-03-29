@@ -25,7 +25,7 @@ const UpcomingScheduleStats = ({ workDates }: UpcomingScheduleStatsProps) => {
 	return (
 		<div className='w-full'>
 			<div className=''>
-				{isPending === true ? (
+				{/* {isPending === true ? (
 					<Skeleton className='h-[16px] rounded-[8px] w-[160px] mb-3' />
 				) : data?.weekLive.value === undefined ? (
 					<p className='b-text text-white'>Not made live yet.</p>
@@ -37,12 +37,13 @@ const UpcomingScheduleStats = ({ workDates }: UpcomingScheduleStatsProps) => {
 					data.weekLive.value === true && (
 						<p className='s-text'>Made live on {data.weekMadeLiveOn.value}</p>
 					)
-				)}
+				)} */}
+
 				<div className='flex items-center mt-1'>
 					{isPending === true ? (
 						<Skeleton className='w-[280px] h-[16px] rounded-[8px] mb-3' />
 					) : data?.lastUpdated.userName === undefined ? (
-						<p className='s-text'>Never updated by anyone,</p>
+						<p className='s-text'>Schedule never updated yet,</p>
 					) : data.lastUpdated.userName !== undefined &&
 					  data.lastUpdated.userName === "" ? (
 						<p className='s-text'>
