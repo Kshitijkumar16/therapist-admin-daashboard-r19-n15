@@ -28,7 +28,7 @@ export const useSetOffDays = () => {
 		},
 		onSuccess: () => {
 			queryClient.invalidateQueries({
-				queryKey: ["getoffdaysweek", "getonlyoffdays"],
+				queryKey: ["getonlyoffdays", "getoffdaysweek",],
 			});
 		},
 	});

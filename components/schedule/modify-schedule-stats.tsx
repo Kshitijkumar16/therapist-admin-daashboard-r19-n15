@@ -10,6 +10,7 @@ import Image from "next/image";
 import { Skeleton } from "../ui/skeleton";
 import { useEffect } from "react";
 import { SlotType } from "@/types";
+import { useGetSlotLength } from "@/mutations/schedule-feature/use-getSlotLength";
 
 interface ModifyScheduleStatsProps {
 	slotsArr: SlotType[] | undefined;
@@ -37,9 +38,11 @@ const ModifyScheduleStats = ({
 		return cleanup;
 	}, []);
 
+	const { data: slotLength, isPending: slotLengthPending } = useGetSlotLength();
+
 	return (
 		<div className='w-full'>
-			{dayLive && dayLive.value === undefined ? (
+			{/* {dayLive && dayLive.value === undefined ? (
 				<p className='s-text text-white'>Not made live yet.</p>
 			) : dayLive && dayLive.value !== undefined && dayLive.value === false ? (
 				<p className='s-text text-white'>This schedule is paused.</p>
@@ -50,7 +53,15 @@ const ModifyScheduleStats = ({
 				dayLive.value === true && (
 					<p className='s-text'>Made live on {madeLiveOn.value}</p>
 				)
-			)}
+			)} */}
+
+			<div className=''>
+				{slotLengthPending === true ? (
+					<Skeleton className='h-[16px] rounded-[4px]' />
+				) : (
+					<p className='s-text'>{`Slot length: ${slotLength?.slotDoc.value} minutes.`}</p>
+				)}
+			</div>
 
 			<div className='mt-1'>
 				<div className='flex items-center'>

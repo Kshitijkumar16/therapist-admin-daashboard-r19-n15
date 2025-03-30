@@ -95,7 +95,7 @@ const UpcomingSchedule = () => {
 	};
 
 	return (
-		<div className='dc-container group pb-10'>
+		<div className='dc-container group'>
 			{/* top line */}
 			<div className='dc-header w-full'>
 				<div className='dc-icon-div'>

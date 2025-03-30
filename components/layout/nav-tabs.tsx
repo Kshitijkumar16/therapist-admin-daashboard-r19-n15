@@ -33,12 +33,14 @@ const NavTabs = () => {
 						"transition-all duration-200 ease-in-out",
 						"h-[56px] border rounded-[16px] px-5",
 						pathName.includes(tab.href)
-							? "border-white/90"
+							? "border-white/90 cursor-default"
 							: "border-zinc-800 hover:border-white/90"
 					)}
 				>
 					<div className='flex items-center gap-6'>
-						{isCLicked === true && cLickedTitle === tab.title ? (
+						{isCLicked === true &&
+						cLickedTitle === tab.title &&
+						!pathName.includes(tab.href) ? (
 							<Loader className='inline stroke-1 dc-icon animate-spin' />
 						) : (
 							<Image
