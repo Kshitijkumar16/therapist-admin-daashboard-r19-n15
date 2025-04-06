@@ -1,3 +1,4 @@
+import { MeridiemEnum } from "@/constants/dashboard-index";
 import {
 	ShortDayType,
 	ShortMonthType,
@@ -6,8 +7,10 @@ import {
 	LongDayType,
 	ScheduleArrayType,
 	SlotType,
+	MeridiemType,
 } from "@/types";
 import { clsx, type ClassValue } from "clsx";
+import { ControllerRenderProps } from "react-hook-form";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
@@ -199,8 +202,10 @@ export const checkRelativity = (dateNumber: number): RelativeToToday => {
 };
 
 // used everywhere
-export const appFormatDate = (date: Date | null): string => {
-	if (date === null) return ``;
+export const appFormatDate = (incoming: Date | null): string => {
+	if (!incoming) return ``;
+
+	const date = new Date(incoming);
 
 	const year = date.getFullYear();
 	// to adjust 0 value for January, make it 1
@@ -209,12 +214,19 @@ export const appFormatDate = (date: Date | null): string => {
 	return `${year}-${month}-${day}`;
 };
 
-export const extractAppTime = (date: Date): string => {
+export const extractAppTime = (incoming: string): string => {
+	const date = new Date(incoming);
+	let meridien;
 	const hours = date.getHours().toString().padStart(2, "0");
 	const minutes = date.getMinutes().toString().padStart(2, "0");
-	const seconds = date.getSeconds().toString().padStart(2, "0");
 
-	return `${hours}:${minutes}:${seconds}`;
+	if (Number(hours) >= 12) {
+		meridien = MeridiemEnum.PM;
+	} else {
+		meridien = MeridiemEnum.AM;
+	}
+
+	return `${hours}-${minutes} ${meridien}`;
 };
 
 export const timeAgoString = (dateTimeString: string | Date): string => {
@@ -451,4 +463,198 @@ export const getSingleDaySlotNumbers = (
 		}
 	}
 	return slotNumbers;
+};
+
+export const calcStartandEndTime = ({
+	shour,
+	sminute,
+	meridien,
+	slotLength,
+}: {
+	shour: string;
+	sminute: string;
+	meridien: MeridiemEnum;
+	slotLength: number;
+}): { startTime: string; endTime: string } => {
+	const hour = Number(shour);
+	const minute = Number(sminute);
+
+	// Format hours and minutes with leading zeros if needed
+	const formattedStartHour = hour < 10 ? `0${hour}` : `${hour}`;
+	const formattedStartMinute = minute < 10 ? `0${minute}` : `${minute}`;
+
+	// Create start time string
+	const startTime = `${formattedStartHour}:${formattedStartMinute} ${meridien}`;
+
+	// Calculate end time
+	let endHour = hour;
+	let endMinute = minute + slotLength;
+	let endMeridien = meridien;
+
+	// Handle minute overflow
+	if (endMinute >= 60) {
+		endHour += Math.floor(endMinute / 60);
+		endMinute = endMinute % 60;
+	}
+
+	// for PM
+	if (hour === 12 && meridien === MeridiemEnum.PM) {
+		if (endHour > 12) {
+			endHour = endHour - 12;
+			endMeridien = MeridiemEnum.PM;
+		} else if (endHour === 12 && endMinute <= 59) {
+			endHour = 12;
+			endMeridien = MeridiemEnum.PM;
+		}
+	}
+
+	// for AM
+	if (hour === 12 && meridien === MeridiemEnum.AM) {
+		if (endHour > 12) {
+			endHour = endHour - 12;
+			endMeridien = MeridiemEnum.AM;
+		} else if (endHour === 12) {
+			endHour = 12;
+			endMeridien = MeridiemEnum.AM;
+		}
+	}
+
+	// Format end hours and minutes with leading zeros if needed
+	const formattedEndHour = endHour < 10 ? `0${endHour}` : `${endHour}`;
+	const formattedEndMinute = endMinute < 10 ? `0${endMinute}` : `${endMinute}`;
+
+	// Create end time string
+	const endTime = `${formattedEndHour}:${formattedEndMinute} ${endMeridien}`;
+
+	return { startTime, endTime };
+};
+
+export const hourSlotInputValidation = (
+	e: React.ChangeEvent<HTMLInputElement>,
+	field: ControllerRenderProps<{ hour: string; minute: string }, "hour">
+) => {
+	const rawValue = e.target.value;
+	const filteredValue = rawValue.replace(/[^0-9]/g, "");
+	const numValue = Number(filteredValue);
+
+	// If the filtered value is empty, clear the field
+	if (filteredValue === "") {
+		field.onChange({
+			...e,
+			target: {
+				...e.target,
+				value: "",
+			},
+		});
+		return;
+	}
+
+	if (numValue >= 2 && numValue <= 9) {
+		let formattedValue = filteredValue;
+		if (filteredValue.length === 1) {
+			formattedValue = "0" + filteredValue;
+		}
+		field.onChange({
+			...e,
+			target: {
+				...e.target,
+				value: formattedValue,
+			},
+		});
+	} else if (numValue === 0 || numValue === 1) {
+		field.onChange({
+			...e,
+			target: {
+				...e.target,
+				value: filteredValue,
+			},
+		});
+	} else if (numValue === 10 || numValue === 11 || numValue === 12) {
+		field.onChange({
+			...e,
+			target: {
+				...e.target,
+				value: filteredValue,
+			},
+		});
+	}
+};
+
+export const minuteSlotInputValidation = (
+	e: React.ChangeEvent<HTMLInputElement>,
+	field: ControllerRenderProps<{ hour: string; minute: string }, "minute">
+) => {
+	const rawValue = e.target.value;
+	const filteredValue = rawValue.replace(/[^0-9]/g, "");
+	const numValue = Number(filteredValue);
+
+	// If the filtered value is empty, clear the field
+	if (filteredValue === "") {
+		field.onChange({
+			...e,
+			target: {
+				...e.target,
+				value: "",
+			},
+		});
+		return;
+	}
+
+	if (filteredValue.length === 1) {
+		if (numValue >= 6) {
+			return;
+		} else {
+			field.onChange({
+				...e,
+				target: {
+					...e.target,
+					value: filteredValue,
+				},
+			});
+		}
+	} else {
+		field.onChange({
+			...e,
+			target: {
+				...e.target,
+				value: filteredValue,
+			},
+		});
+	}
+};
+
+export const generateApplyWeek = (inputDate: string | Date): string[] => {
+	// Parse the input date if it's a string
+	const targetDate =
+		typeof inputDate === "string" ? new Date(inputDate) : new Date(inputDate);
+
+	// Get the day of the week (0 = Sunday, 1 = Monday, ..., 6 = Saturday)
+	const targetDay = targetDate.getDay();
+
+	// Calculate the Monday of the week containing the target date
+	// If it's Sunday (0), go back 6 days to get Monday
+	// Otherwise, go back (day - 1) days
+	const mondayOffset = targetDay === 0 ? -6 : 1 - targetDay;
+
+	// Create a new date object for Monday
+	const monday = new Date(targetDate);
+	monday.setDate(targetDate.getDate() + mondayOffset);
+
+	// Generate array with all 7 days of the week as formatted strings
+	const days: string[] = [];
+	for (let i = 0; i < 7; i++) {
+		const day = new Date(monday);
+		day.setDate(monday.getDate() + i);
+
+		// Format as yyyy-mm-dd
+		const year = day.getFullYear();
+		// getMonth() is 0-indexed, so add 1 and pad with leading zero if needed
+		const month = String(day.getMonth() + 1).padStart(2, "0");
+		// getDate() returns day of month, pad with leading zero if needed
+		const date = String(day.getDate()).padStart(2, "0");
+
+		days.push(`${year}-${month}-${date}`);
+	}
+
+	return days;
 };

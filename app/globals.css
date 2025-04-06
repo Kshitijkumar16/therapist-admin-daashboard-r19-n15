@@ -182,4 +182,8 @@ body {
   .dc-outline-button-p {
     @apply b-text text-zinc-500 flex justify-normal items-center group-hover:text-white transition-colors duration-200 ease-in-out
   }
+
+  .x-text {
+    @apply text-[16px] font-mona font-light tracking-wide text-zinc-600
+  }
 }

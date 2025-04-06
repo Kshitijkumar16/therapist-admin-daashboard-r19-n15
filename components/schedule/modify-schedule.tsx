@@ -6,14 +6,20 @@ import { useModifyScheduleDrawer } from "@/hooks/schedule/use-modify-schedule-dr
 import { useGetSingleDaySchedule } from "@/mutations/schedule-feature/use-getSingleDaySch";
 
 import { Skeleton } from "../ui/skeleton";
-import { ModifyScheduleTabs } from "@/constants/dashboard-index";
-import { useState } from "react";
+import {
+	ModifyScheduleTabs,
+	ScheduleApplyType,
+} from "@/constants/dashboard-index";
+import { useEffect, useState } from "react";
 import { useModifyScheduleTabs } from "@/hooks/schedule/use-modify-schedule-tabs";
 import { motion, AnimatePresence } from "framer-motion";
 import SlotLengthSetter from "./slot-length-setter";
 import ModifyScheduleStats from "./modify-schedule-stats";
 import { SlotType } from "@/types";
 import { useGetSlotLength } from "@/mutations/schedule-feature/use-getSlotLength";
+import ScheduleSetter from "./schedule-setter";
+import { useActivateModifyScheduleTab } from "@/hooks/schedule/use-activate-slot-length-tab";
+import StatusBox from "./status-box";
 
 interface ModifyScheduleProps {
 	params: { userid: string; sdate: string };
@@ -44,17 +50,24 @@ const ModifySchedule = ({ params }: ModifyScheduleProps) => {
 		title = "Modify Schedule";
 	}
 
-	const { data, isPending } = useGetSingleDaySchedule({
+	const { data: scheduleData, isPending } = useGetSingleDaySchedule({
 		date: params.sdate,
 	});
 
+	useEffect(() => {
+		if (isPending === false) {
+			console.log("from modify schedule: " + JSON.stringify(scheduleData));
+		}
+	}, [isPending]);
+
 	const { activeTab, setTab } = useModifyScheduleTabs();
-	const [showTab, setShowTab] = useState<boolean>(false);
+
+	const { showTab, setShowTab } = useActivateModifyScheduleTab();
 
 	const { data: slotLength } = useGetSlotLength();
 
 	return (
-		<div className='max-w-[720px] md:min-w-[700px] min-w-[360px]'>
+		<div className='max-w-[760px] md:min-w-[700px] min-w-[360px] min-h-[100svh]'>
 			<div className='dc-header'>
 				<div className='dc-icon-div'>
 					<CalendarDays className='dc-icon' />
@@ -85,46 +98,13 @@ const ModifySchedule = ({ params }: ModifyScheduleProps) => {
 				</div>
 			</div>
 
-			<div className='dc-content-div'>
+			<div className='dc-content-div h-[calc(100svh-72px)]'>
 				{/* status */}
 				<div className='flex'>
-					<div className='sub-container flex items-center gap-3 px-4 py-1.5 rounded-[8px]'>
-						{isPending === true ? (
-							<Skeleton className='h-2 rounded-full aspect-square' />
-						) : (
-							<div
-								className={cn(
-									"h-2 rounded-full aspect-square",
-									data?.dayLive.value === undefined
-										? "bg-zinc-700"
-										: data?.dayLive.value !== undefined &&
-										  data?.dayLive.value === false
-										? "bg-yellow-500"
-										: data?.dayLive.value !== undefined &&
-										  data?.dayLive.value === true &&
-										  "bg-red-600 animate-pulse"
-								)}
-							/>
-						)}
-
-						{isPending === true ? (
-							<Skeleton className='w-[60px] h-[16px] rounded-[8px]' />
-						) : (
-							<div>
-								{data?.dayLive.value === undefined ? (
-									<p className='b-text text-zinc-500'>No data</p>
-								) : data?.dayLive.value !== undefined &&
-								  data?.dayLive.value === false ? (
-									<p className='b-text text-white'>Paused</p>
-								) : (
-									data?.dayLive.value !== undefined &&
-									data?.dayLive.value === true && (
-										<p className='b-text text-white'>Live</p>
-									)
-								)}
-							</div>
-						)}
-					</div>
+					<StatusBox
+						dayLive={scheduleData?.dayLive!}
+						isPending={isPending}
+					/>
 				</div>
 
 				{/* date */}
@@ -179,6 +159,7 @@ const ModifySchedule = ({ params }: ModifyScheduleProps) => {
 							</div>
 						))}
 					</div>
+
 					<div className=''>
 						<button
 							onClick={() => {
@@ -191,9 +172,10 @@ const ModifySchedule = ({ params }: ModifyScheduleProps) => {
 						>
 							<ChevronDown
 								className={cn(
-									"dc-icon",
+									"dc-icon opacity-50 hover:opacity-100",
 									showTab && "rotate-180",
-									"transition-all duration-300 ease-in-out"
+									"transition-all duration-300 ease-in-out",
+									"translate-y-1"
 								)}
 							/>
 						</button>
@@ -212,22 +194,24 @@ const ModifySchedule = ({ params }: ModifyScheduleProps) => {
 						>
 							<Tabs
 								isPending={isPending}
-								slotsArr={data?.slotsArr}
-								lastUpdated={data?.lastUpdated}
-								isLive={data?.dayLive}
-								madeLiveOn={data?.dayMadeLiveOn}
-								slotNumbers={data?.slotNumbers!}
+								slotsArr={scheduleData?.slotsArr}
+								lastUpdated={scheduleData?.lastUpdated}
+								isLive={scheduleData?.dayLive}
+								madeLiveOn={scheduleData?.dayMadeLiveOn}
+								slotNumbers={scheduleData?.slotNumbers!}
 							/>
 						</motion.div>
 					)}
 				</AnimatePresence>
 
-				{/* stats */}
-				<div className=''></div>
-
-				<div className='mt-40'>
-					<p className='b-text text-white'>{data?.slotsArr.length}</p>
-				</div>
+				{/* picker */}
+				<ScheduleSetter
+					isPending={isPending}
+					slotLength={slotLength?.slotDoc.value}
+					slotsArr={scheduleData?.slotsArr}
+					scheduleDate={params.sdate}
+					dayLive={scheduleData?.dayLive!}
+				/>
 			</div>
 		</div>
 	);
@@ -248,7 +232,6 @@ const Tabs = ({
 	slotNumbers: { total: number; booked: number; available: number };
 	lastUpdated:
 		| {
-				userName: string | undefined;
 				userId: string | undefined;
 				time: string | undefined;
 		  }

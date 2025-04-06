@@ -5,8 +5,10 @@ import { sessionMiddleware } from "@/lib/session-middleware";
 import {
 	getSchedulesRequestSchema,
 	getSingleDayScheduleSchema,
+	slotDeleteSchema,
 	updateOffdaysSchema,
 	updateSlotLengthSchema,
+	uploadScheduleSchema,
 } from "@/validators/schedule-schemas";
 
 import {
@@ -32,6 +34,10 @@ import {
 	getTextDate,
 	getTotalSlotsInfo,
 } from "@/lib/utils";
+import {
+	ScheduleApplyType,
+	ScheduleSaveType,
+} from "@/constants/dashboard-index";
 
 const app = new Hono()
 	.get("/getonlyoffdays", sessionMiddleware, async (c) => {
@@ -152,20 +158,22 @@ const app = new Hono()
 
 							// Get user name
 							let bookedByUserName = "";
-							if (slot.status === "booked") {
-								const user = await users.get(slot.booked_userId);
-								bookedByUserName = user.name;
-							}
+							// if (slot.status === "booked") {
+							// 	const user = await users.get(slot.booked_userId);
+							// 	bookedByUserName = user.name;
+							// }
 
 							slots.push({
 								slotLive: slot.isLive,
 								slot_number: slot.slot_number,
-								slot_start_time: extractAppTime(slot.start_time),
-								slot_end_time: extractAppTime(slot.end_time),
+								slot_start_time: extractAppTime(slot.slot_start_time),
+								slot_end_time: extractAppTime(slot.slot_end_time),
 								slot_status: slot.status,
 								appointmentId: slot.appointment_id,
 								slotMadeLiveOn: appFormatDate(slot.madeLiveOn),
 								bookedByUserName,
+								$createdAt: slot.$createdAt,
+								$id: slot.$id,
 							});
 
 							if (slot.isLive === true && dayLive === undefined) {
@@ -199,11 +207,11 @@ const app = new Hono()
 				);
 
 				// Get last updated user name
-				if (lastUpdated.userId) {
-					console.log("From schedules:" + lastUpdated.userId);
-					const user = await users.get(lastUpdated.userId);
-					lastUpdated.userName = user?.name;
-				}
+				// if (lastUpdated.userId) {
+				// 	console.log("From schedules:" + lastUpdated.userId);
+				// 	const user = await users.get(lastUpdated.userId);
+				// 	lastUpdated.userName = user?.name;
+				// }
 
 				if (weekMadeLiveOn.value !== undefined) {
 					getTextDate(weekMadeLiveOn.value);
@@ -258,16 +266,9 @@ const app = new Hono()
 		zValidator("json", getSingleDayScheduleSchema),
 		async (c) => {
 			const databases = c.get("databases");
-			const users = c.get("users");
 			const date: string = c.req.valid("json");
 
 			const slots: SlotType[] = [];
-
-			var slotNumbers: { total: number; booked: number; available: number } = {
-				total: 0,
-				booked: 0,
-				available: 0,
-			};
 
 			const dayLive: { value: boolean | undefined } = { value: undefined };
 
@@ -276,10 +277,9 @@ const app = new Hono()
 			};
 
 			const lastUpdated: {
-				userName: string | undefined;
 				userId: string | undefined;
 				time: string | undefined;
-			} = { userName: undefined, userId: undefined, time: undefined };
+			} = { userId: undefined, time: undefined };
 
 			try {
 				const schedule = await databases.listDocuments(
@@ -295,14 +295,13 @@ const app = new Hono()
 						dayLive,
 						lastUpdated,
 						dayMadeLiveOn,
-						slotNumbers,
 					});
 				}
 
 				for (const slot of schedule.documents) {
 					if (slot.isLive === true && dayLive.value === undefined) {
 						dayLive.value = true;
-					} else {
+					} else if (slot.isLive === false && dayLive.value === undefined) {
 						dayLive.value = false;
 					}
 
@@ -312,13 +311,6 @@ const app = new Hono()
 					) {
 						lastUpdated.time = slot.$updatedAt;
 						lastUpdated.userId = slot.last_updated_userId;
-					}
-
-					// Get user name
-					let bookedByUserName = "";
-					if (slot.status === "booked") {
-						const user = await users.get(slot.booked_userId);
-						bookedByUserName = user.name;
 					}
 
 					if (
@@ -332,33 +324,25 @@ const app = new Hono()
 					slots.push({
 						slotLive: slot.isLive,
 						slot_number: slot.slot_number,
-						slot_start_time: extractAppTime(slot.start_time),
-						slot_end_time: extractAppTime(slot.end_time),
+						slot_start_time: extractAppTime(slot.slot_start_time),
+						slot_end_time: extractAppTime(slot.slot_end_time),
 						slot_status: slot.status,
 						appointmentId: slot.appointment_id,
 						slotMadeLiveOn: appFormatDate(slot.madeLiveOn),
-						bookedByUserName,
+						$createdAt: slot.$createdAt,
+						$id: slot.$id,
 					});
-				}
-
-				// Get last updated user name
-				if (lastUpdated.userId) {
-					const user = await users.get(lastUpdated.userId);
-					lastUpdated.userName = user?.name;
 				}
 
 				if (dayMadeLiveOn.value !== undefined) {
 					getTextDate(dayMadeLiveOn.value);
 				}
 
-				slotNumbers = getSingleDaySlotNumbers(slots);
-
 				return c.json({
 					data: slots,
 					dayLive,
 					lastUpdated,
 					dayMadeLiveOn,
-					slotNumbers,
 				});
 			} catch (error: any) {
 				console.error("Error fetching single day schedule:", error);
@@ -372,12 +356,19 @@ const app = new Hono()
 	.get("/getslotlength", sessionMiddleware, async (c) => {
 		const databases = c.get("databases");
 		const users = c.get("users");
+		try {
+			const res = await databases.listDocuments(DATABASE_ID, SLOT_LENGTH_CID, [
+				Query.equal("$id", SLOT_LENGTH_DOC_ID),
+			]);
 
-		const res = await databases.listDocuments(DATABASE_ID, SLOT_LENGTH_CID, [
-			Query.equal("$id", SLOT_LENGTH_DOC_ID),
-		]);
-
-		return c.json({ data: res.documents[0] });
+			return c.json({ data: res.documents[0] });
+		} catch (error: any) {
+			console.error("Error fetching slot length: ", error);
+			return c.json(
+				{ error: error.message || "Failed to fetch slot length" },
+				500
+			);
+		}
 	})
 	.post(
 		"/setslotlength",
@@ -386,22 +377,146 @@ const app = new Hono()
 		async (c) => {
 			const databases = c.get("databases");
 			const currentuser = c.get("currentuser");
+			try {
+				const slotValue: number = c.req.valid("json");
 
-			const slotValue: number = c.req.valid("json");
+				const userId = currentuser.$id;
 
-			const userId = currentuser.$id;
+				const res = await databases.updateDocument(
+					DATABASE_ID,
+					SLOT_LENGTH_CID,
+					SLOT_LENGTH_DOC_ID,
+					{
+						value: slotValue,
+						last_edited_userid: userId,
+					}
+				);
 
-			const res = await databases.updateDocument(
-				DATABASE_ID,
-				SLOT_LENGTH_CID,
-				SLOT_LENGTH_DOC_ID,
-				{
-					value: slotValue,
-					last_edited_userid: userId,
+				return c.json({ data: res });
+			} catch (error: any) {
+				console.error("Error setting slot length:", error);
+				return c.json(
+					{ error: error.message || "Failed to set slot length" },
+					500
+				);
+			}
+		}
+	)
+	.post(
+		"/uploadschedule",
+		sessionMiddleware,
+		zValidator("json", uploadScheduleSchema),
+		async (c) => {
+			const databases = c.get("databases");
+
+			const user = c.get("currentuser");
+
+			const { slotsArr, applyWeekArr, saveType, applyType, scheduleDate } =
+				c.req.valid("json");
+
+			try {
+				// algo
+				// 1. create a simple singleDayUpload function
+				// 2. in this, if saveType === live, slot.live = true
+				// 3. if applyType === week, run a for loop over the applyweekarr where date === day.date
+
+				if (applyType === ScheduleApplyType.entireWeek) {
+					const uploadPromises = applyWeekArr
+						.filter((date) => date !== "" && date.length !== 0)
+						.map((date) => {
+							slotsArr.map((slot, index) =>
+								databases.createDocument(
+									DATABASE_ID,
+									SCHEDULE_CID,
+									ID.unique(),
+									{
+										schedule_date: date,
+										slot_start_time: slot.slot_start_time,
+										slot_end_time: slot.slot_end_time,
+										slot_number: index + 1,
+										last_updated_userId: user.$id,
+										made_live_on:
+											saveType === ScheduleSaveType.saveLive
+												? appFormatDate(new Date())
+												: saveType === ScheduleSaveType.savePause && null,
+										slot_status: "available",
+										isLive:
+											saveType === ScheduleSaveType.saveLive
+												? true
+												: saveType === ScheduleSaveType.savePause && false,
+									}
+								)
+							);
+						});
+
+					await Promise.all(uploadPromises);
+
+					console.log("Slots uploaded successfully for entire week");
+					return c.json({
+						message: "Slots uploaded successfully for entire week",
+					});
+				} else if (applyType === ScheduleApplyType.singleDay) {
+					const uploadPromises = slotsArr.map((slot, index) =>
+						databases.createDocument(DATABASE_ID, SCHEDULE_CID, ID.unique(), {
+							schedule_date: scheduleDate,
+							slot_start_time: slot.slot_start_time,
+							slot_end_time: slot.slot_end_time,
+							slot_number: index + 1,
+							last_updated_userId: user.$id,
+							made_live_on:
+								saveType === ScheduleSaveType.saveLive
+									? appFormatDate(new Date())
+									: saveType === ScheduleSaveType.savePause && null,
+							slot_status: "available",
+							isLive:
+								saveType === ScheduleSaveType.saveLive
+									? true
+									: saveType === ScheduleSaveType.savePause && false,
+						})
+					);
+
+					await Promise.all(uploadPromises);
+
+					console.log("Slot uploaded successfully for single day");
+					return c.json({
+						message: "Slot uploaded successfully for single day",
+					});
 				}
-			);
+			} catch (error: any) {
+				console.error("Error uploading schedule: ", error);
+				return c.json(
+					{ error: error.message || "Failed to upload schedule" },
+					500
+				);
+			}
+		}
+	)
+	.post(
+		"/deleteScheduleSlot",
+		sessionMiddleware,
+		zValidator("json", slotDeleteSchema),
+		async (c) => {
+			const databases = c.get("databases");
+			const { tbdArr } = c.req.valid("json");
+			try {
+				if (tbdArr.length < 1) return c.json({ message: "TBD array is empty" });
 
-			return c.json({ data: res });
+				const deletePromises = tbdArr
+					.filter((entry) => entry.id !== "" && entry.id.length !== 0)
+					.map((entry) =>
+						databases.deleteDocument(DATABASE_ID, SCHEDULE_CID, entry.id)
+					);
+
+				await Promise.all(deletePromises);
+
+				return c.json({ message: "Slots deleted successfully" });
+			} catch (error: any) {
+				console.error("Error deleting schedule slots:", error);
+				return c.json(
+					{ error: error.message || "Failed to delete schedule slots" },
+					500
+				);
+			}
 		}
 	);
 export default app;

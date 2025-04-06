@@ -202,3 +202,22 @@ export const SlotLengths: { title: string; value: SlotLengthValue }[] = [
 	{ title: "45 mins", value: 45 },
 	{ title: "60 mins", value: 60 },
 ];
+
+export enum MeridiemEnum {
+	AM = "AM",
+	PM = "PM",
+}
+
+export enum localSlotIDEnum {
+	newSlot = "new_slot",
+}
+
+export enum ScheduleApplyType {
+	singleDay = "single_day",
+	entireWeek = "entire_week",
+}
+
+export enum ScheduleSaveType {
+	savePause = "s&pause",
+	saveLive = "s&makelive",
+}

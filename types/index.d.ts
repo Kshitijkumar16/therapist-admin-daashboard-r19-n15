@@ -58,13 +58,16 @@ declare type LongMonthType =
 
 declare interface SlotType {
 	slotLive: boolean;
-	slot_number: number;
+	slot_number?: number;
 	slot_start_time: string;
 	slot_end_time: string;
 	slot_status: "booked" | "available";
-	bookedByUserName: string;
-	appointmentId: string;
-	slotMadeLiveOn: string;
+	bookedByUserName?: string;
+	appointmentId?: string;
+	slotMadeLiveOn?: string;
+	$createdAt?: string;
+	$id?: string;
+	localId?:string
 }
 
 declare interface ScheduleArrayType {
@@ -110,3 +113,5 @@ declare type NavTabsTitles =
 declare type ScheduleDrawerType = "create" | "modify";
 
 declare type SlotLengthValue = 30 | 45 | 60 | null;
+
+declare type MeridiemType = "AM" | "PM";
