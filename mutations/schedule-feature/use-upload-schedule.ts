@@ -1,7 +1,8 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { InferRequestType, InferResponseType } from "hono";
 
 import { client } from "@/lib/rpc";
+import { useRouter } from "next/navigation";
 
 type ResponseType = InferResponseType<
 	(typeof client.api.schedule.uploadschedule)["$post"]
@@ -19,7 +20,7 @@ export const useUploadSchedule = () => {
 			const data = await response.json();
 
 			if (!response.ok) {
-				throw new Error("Setting slot length failed");
+				throw new Error("Upload schedule failed.");
 			}
 
 			return data;

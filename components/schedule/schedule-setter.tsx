@@ -2,7 +2,6 @@ import {
 	calcStartandEndTime,
 	cn,
 	generateApplyWeek,
-	generateWeekDays,
 	hourSlotInputValidation,
 	minuteSlotInputValidation,
 	twoDigitDate,
@@ -42,6 +41,10 @@ import { useScheduleSetterIsDirty } from "@/hooks/schedule/use-schedule-setter-i
 import { toast } from "sonner";
 import { useUploadSchedule } from "@/mutations/schedule-feature/use-upload-schedule";
 import { useDeleteScheduleSlot } from "@/mutations/schedule-feature/use-delete-schedule-slot";
+import { useRouter } from "next/navigation";
+import { Span } from "next/dist/trace";
+import { useCleanScheduleByDate } from "@/mutations/schedule-feature/use-clean-schedule-by-date";
+import { json } from "stream/consumers";
 
 interface ScheduleSetterProps {
 	isPending: boolean;
@@ -58,6 +61,10 @@ const ScheduleSetter = ({
 	scheduleDate,
 	dayLive,
 }: ScheduleSetterProps) => {
+	const callRefresh = () => {
+		window.location.reload();
+	};
+
 	const {
 		mutate: uploadSchedule,
 		isPending: uploadPending,
@@ -69,6 +76,12 @@ const ScheduleSetter = ({
 		isPending: deletePending,
 		error: deleteError,
 	} = useDeleteScheduleSlot();
+
+	const {
+		mutate: cleanScheduleByDate,
+		isPending: cleanSchedulePending,
+		error: CleanScheduleError,
+	} = useCleanScheduleByDate();
 
 	const { refetch, isRefetching } = useGetSingleDaySchedule({
 		date: scheduleDate,
@@ -82,7 +95,12 @@ const ScheduleSetter = ({
 
 	const [tBDeletedArr, setTBDeletedArr] = useState<{ id: string }[]>([]);
 
-	const { isDirty, setIsDirty } = useScheduleSetterIsDirty();
+	const {
+		isScheduleDirty,
+		isDeleteDirty,
+		setIsScheduleDirty,
+		setIsDeleteDirty,
+	} = useScheduleSetterIsDirty();
 
 	const [showAdder, setShowAdder] = useState<boolean>(false);
 	const [showOptions, setShowOptions] = useState<boolean>(false);
@@ -117,7 +135,50 @@ const ScheduleSetter = ({
 				}));
 
 				setControlArr(newControlArr);
-				console.log("filled control arr: " + controlArr);
+
+				const sortedControlArr = newControlArr.sort((a, b) => {
+					if (!a.slot_start_time || !b.slot_start_time) {
+						console.error("Found undefined slot_start_time:", { a, b });
+						return 0;
+					}
+
+					let returnValue = 0;
+
+					const timeA = a.slot_start_time.split(" ");
+					const timeB = b.slot_start_time.split(" ");
+
+					const [timePartA, meridienA] = timeA;
+					const [timePartB, meridienB] = timeB;
+
+					const [hourA, minuteA] = timePartA.split("-").map(Number);
+					const [hourB, minuteB] = timePartB.split("-").map(Number);
+
+					if (meridienA === MeridiemEnum.AM && meridienB === MeridiemEnum.PM) {
+						returnValue = -1;
+					} else if (
+						meridienA === MeridiemEnum.PM &&
+						meridienB === MeridiemEnum.AM
+					) {
+						returnValue = 1;
+					} else if (meridienA === meridienB) {
+						if (Number(hourA) < Number(hourB)) {
+							returnValue = -1;
+						} else if (Number(hourA) > Number(hourB)) {
+							returnValue = 1;
+						} else if (Number(hourA) === Number(hourB)) {
+							if (Number(minuteA) < Number(minuteB)) {
+								returnValue = -1;
+							} else if (Number(minuteA) > Number(minuteB)) {
+								returnValue = 1;
+							}
+						}
+					}
+
+					//  return negative number if a should come before b
+					return returnValue;
+				});
+
+				setControlArr(sortedControlArr);
 			}
 		}
 	}, [isPending]);
@@ -217,39 +278,16 @@ const ScheduleSetter = ({
 	useEffect(() => {
 		if (!controlArr || !slotsArr) return;
 
-		if (tBDeletedArr.length === 0 && slotsArr.length === controlArr.length) {
-			var tempBool = false;
-			for (const slot of controlArr) {
-				if (slot.localId && slot.localId?.startsWith(localSlotIDEnum.newSlot)) {
-					tempBool = true;
-				}
-			}
-
-			setIsDirty(tempBool);
-			return;
-		}
-
 		if (tBDeletedArr.length > 0) {
-			setIsDirty(true);
-			console.log("tbd arr dirty state:" + isDirty);
-			return;
-		}
-
-		if (controlArr.length !== slotsArr.length) {
-			// Simple length check first for performance
-			setIsDirty(true);
-			console.log("length change dirty state:" + isDirty);
-			return;
+			setIsDeleteDirty(true);
 		}
 
 		// Deep comparison of slot contents
 		for (const slot of controlArr) {
 			if (slot.localId && slot.localId?.startsWith(localSlotIDEnum.newSlot)) {
-				setIsDirty(true);
+				setIsScheduleDirty(true);
 			}
 		}
-
-		console.log("dirty state:" + isDirty);
 	}, [controlArr, tBDeletedArr]);
 
 	const onDeletePress = (slot: SlotType) => {
@@ -264,57 +302,72 @@ const ScheduleSetter = ({
 			x.push({ id: slot.$id! });
 
 			const newTBDArr = [...tBDeletedArr, ...x];
-
 			setTBDeletedArr(newTBDArr);
+
+			const newControlArr = controlArr?.filter((s) => s.$id !== slot.$id);
+
+			setControlArr(newControlArr);
 		}
 	};
 
 	const saveSchedule = () => {
-		uploadSchedule(
-			{
-				json: {
-					applyWeekArr: applyWeek,
-					saveType,
-					applyType,
-					slotsArr: controlArr!,
-					scheduleDate,
-				},
-			},
-			{
-				onSuccess: () => {
-					toast.success("Upload complete.", { richColors: true });
-				},
-				onError: () => {
-					toast.error("Something went wrong.", {
-						description: deleteError?.message,
-						richColors: true,
-					});
-					console.log(JSON.stringify(deleteError));
-				},
+		if (isScheduleDirty === true) {
+			if (applyType === ScheduleApplyType.entireWeek) {
+				cleanScheduleByDate({ json: { dates: applyWeek } });
 			}
-		);
 
-		deleteSchedule(
-			{ json: { tbdArr: tBDeletedArr } },
-			{
-				onSuccess: () => {
-					toast.success("All done! Schedule is set.", {
-						description:
-							"The page will auto refresh in a couple secs to reflect changes.",
-						richColors: true,
-					});
+			uploadSchedule(
+				{
+					json: {
+						applyWeekArr: applyWeek,
+						saveType,
+						applyType,
+						slotsArr: controlArr!,
+						scheduleDate,
+					},
+				},
+				{
+					onSuccess: () => {
+						toast.success("Upload complete.", { richColors: true });
+						setIsScheduleDirty(false);
+						if (isDeleteDirty === false) {
+							callRefresh();
+						}
+					},
+					onError: () => {
+						toast.error("Something went wrong.", {
+							description: uploadError?.message,
+							richColors: true,
+						});
+						console.log(JSON.stringify(uploadError));
+					},
+				}
+			);
+		}
 
-					refetch();
-				},
-				onError: () => {
-					toast.error("Something went wrong.", {
-						description: deleteError?.message,
-						richColors: true,
-					});
-					console.log(JSON.stringify(deleteError));
-				},
-			}
-		);
+		if (isDeleteDirty === true) {
+			deleteSchedule(
+				{ json: { tbdArr: tBDeletedArr } },
+				{
+					onSuccess: () => {
+						toast.success("Slots deleted!", {
+							description:
+								"The page will auto refresh in a couple secs to reflect changes.",
+							richColors: true,
+						});
+						setIsDeleteDirty(false);
+						if (isScheduleDirty === false) callRefresh();
+					},
+					onError: () => {
+						toast.error("Something went wrong.", {
+							description: deleteError?.message,
+							richColors: true,
+						});
+						console.log(JSON.stringify(deleteError));
+					},
+				}
+			);
+		}
 	};
 
 	return (
@@ -479,45 +532,59 @@ const ScheduleSetter = ({
 																		</p>
 																	</div>
 																	<div className='w-[320px] flex items-center justify-start'>
-																		<div
-																			className={cn(
-																				"flex justify-center items-center w-[92px] py-0.5 rounded-full border",
-																				!slot.$createdAt
-																					? "border-red-800"
-																					: slot.slot_status === "booked"
-																					? "border-yellow-500"
-																					: slot.slot_status === "available" &&
-																					  "border-green-800",
-																				""
-																			)}
-																		>
-																			<p
+																		{slot.$createdAt && (
+																			<div
 																				className={cn(
-																					"b-text rounded-full",
-																					!slot.$createdAt
-																						? "text-red-700"
-																						: slot.slot_status === "booked"
-																						? "text-yellow-600"
+																					"flex justify-center items-center w-[92px] py-0.5 rounded-full border",
+																					slot.slot_status === "booked"
+																						? "border-yellow-500"
 																						: slot.slot_status ===
-																								"available" && "text-green-600",
-																					""
+																								"available" &&
+																								"border-green-800"
 																				)}
 																			>
-																				{!slot.$createdAt
-																					? "unsaved"
-																					: slot.slot_status === "booked"
-																					? "booked"
-																					: slot.slot_status === "available" &&
-																					  "free"}
-																			</p>
-																		</div>
-
-																		{slot.$createdAt && (
-																			<div>
-																				<Skeleton className=' rounded-full aspect-square w-[32px] ml-16' />
-																				<Skeleton className=' rounded-[4px] w-[100px] h-[20px] ml-3' />
+																				<p
+																					className={cn(
+																						"b-text rounded-full",
+																						slot.slot_status === "booked"
+																							? "text-yellow-500"
+																							: slot.slot_status ===
+																									"available" &&
+																									"text-green-800"
+																					)}
+																				>
+																					{slot.slot_status === "booked"
+																						? "booked"
+																						: slot.slot_status ===
+																								"available" && "free"}
+																				</p>
 																			</div>
 																		)}
+																		{!slot.$createdAt && (
+																			<div
+																				className={cn(
+																					"flex justify-center items-center w-[92px] py-0.5 rounded-full border",
+																					"border-red-800"
+																				)}
+																			>
+																				<p
+																					className={cn(
+																						"b-text rounded-full",
+																						"text-red-700"
+																					)}
+																				>
+																					unsaved
+																				</p>
+																			</div>
+																		)}
+
+																		{slot.$createdAt &&
+																			slot.slot_status === "booked" && (
+																				<div>
+																					<Skeleton className=' rounded-full aspect-square w-[32px] ml-16' />
+																					<Skeleton className=' rounded-[4px] w-[100px] h-[20px] ml-3' />
+																				</div>
+																			)}
 																	</div>
 																</motion.div>
 															</div>
@@ -1117,7 +1184,9 @@ const ScheduleSetter = ({
 			<div className='mt-12'>
 				<button
 					disabled={
-						isDirty === false || isPending === true || isRefetching === true
+						(isScheduleDirty === false && isDeleteDirty === false) ||
+						isPending === true ||
+						isRefetching === true
 					}
 					type='button'
 					onClick={() => {
@@ -1126,22 +1195,35 @@ const ScheduleSetter = ({
 					className={cn(
 						"w-full flex justify-center items-center border rounded-[8px] py-4",
 						"disabled:cursor-not-allowed",
-						isDirty === true ? "border-white" : "border-zinc-800",
+						isScheduleDirty === true || isDeleteDirty === true
+							? "border-white"
+							: "border-zinc-800",
 						"bg-black",
 						"text-[16px] font-mona tracking-wide text-center whitespace-nowrap font-medium",
-						isDirty === true || isPending === true || isRefetching === true
+						isScheduleDirty === true ||
+							isDeleteDirty === true ||
+							isPending === true ||
+							isRefetching === true
 							? "hover:bg-white hover:text-black text-white"
 							: "text-zinc-600",
 						"transition-colors duration-300 ease-in-out"
 					)}
 				>
-					<span>
-						{saveType === ScheduleSaveType.saveLive
-							? "Make live"
-							: "Save & pause"}
-					</span>
+					{isDeleteDirty === true && isScheduleDirty === false && (
+						<span>Delete and save</span>
+					)}
+					{isScheduleDirty === true && (
+						<span>
+							{saveType === ScheduleSaveType.saveLive
+								? "Make live"
+								: "Save & pause"}
+						</span>
+					)}{" "}
+					{isScheduleDirty === false && isDeleteDirty === false && (
+						<span>Save</span>
+					)}
 					<AnimatePresence>
-						{uploadPending === true && (
+						{(uploadPending === true || deletePending === true) && (
 							<motion.div
 								initial={{ scale: 0 }}
 								animate={{ scale: 1 }}
@@ -1155,7 +1237,7 @@ const ScheduleSetter = ({
 				</button>
 
 				<div className='mt-5 flex items-center justify-center'>
-					{isDirty === true && (
+					{(isScheduleDirty === true || isDeleteDirty === true) && (
 						<div className=' s-text text-center'>
 							{applyType === ScheduleApplyType.singleDay
 								? "Apply to this day"

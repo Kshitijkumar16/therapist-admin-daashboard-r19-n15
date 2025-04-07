@@ -216,17 +216,25 @@ export const appFormatDate = (incoming: Date | null): string => {
 
 export const extractAppTime = (incoming: string): string => {
 	const date = new Date(incoming);
+	console.log("from extractTime: " + date);
 	let meridien;
-	const hours = date.getHours().toString().padStart(2, "0");
-	const minutes = date.getMinutes().toString().padStart(2, "0");
 
-	if (Number(hours) >= 12) {
+	let hours = date.getHours();
+	let minutes = date.getMinutes();
+
+	if (hours >= 12) {
 		meridien = MeridiemEnum.PM;
+		if (hours !== 12) {
+			hours = hours - 12;
+		}
 	} else {
 		meridien = MeridiemEnum.AM;
 	}
 
-	return `${hours}-${minutes} ${meridien}`;
+	const formattedhours = hours.toString().padStart(2, "0");
+	const formattedminutes = minutes.toString().padStart(2, "0");
+
+	return `${formattedhours}:${formattedminutes} ${meridien}`;
 };
 
 export const timeAgoString = (dateTimeString: string | Date): string => {
@@ -657,4 +665,39 @@ export const generateApplyWeek = (inputDate: string | Date): string[] => {
 	}
 
 	return days;
+};
+
+export const appWriteTimeFormat = (
+	incomingTime: string,
+	incomingDate: string
+): string => {
+	// incoming time is in the format "hh-mm meridien", eg: 08:15 PM
+	// incoming date is in the format "yyyy-mm-dd", eg: 2025-12-29
+
+	const time = incomingTime.split(" ");
+	const [timePart, meridien] = time;
+	const hoursMinutes = timePart.split(":");
+
+	const [hour, minute] = hoursMinutes;
+
+	console.log("timePart: " + timePart);
+	console.log("hour: " + hour);
+	console.log("minute: " + minute);
+
+	let hours24 = Number(hour);
+
+	if (meridien === MeridiemEnum.PM && Number(hour) !== 12) {
+		hours24 += 12;
+	} else if (meridien === MeridiemEnum.AM && Number(hour) === 12) {
+		hours24 = 0;
+	}
+
+	const formattedHours = hours24.toString().padStart(2, "0");
+	const formattedMinutes = minute.toString().padStart(2, "0");
+
+	// converting to format - "2025-12-29T20:15:00.000+05:30"
+
+	const finalString = `${incomingDate} ${formattedHours}:${formattedMinutes}:00 +05:30`;
+
+	return finalString;
 };

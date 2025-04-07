@@ -4,16 +4,16 @@ import { InferRequestType, InferResponseType } from "hono";
 import { client } from "@/lib/rpc";
 
 type ResponseType = InferResponseType<
-	(typeof client.api.schedule.deleteScheduleSlot)["$post"]
+	(typeof client.api.schedule.deletescheduleslot)["$post"]
 >;
 type RequestType = InferRequestType<
-	(typeof client.api.schedule.deleteScheduleSlot)["$post"]
+	(typeof client.api.schedule.deletescheduleslot)["$post"]
 >;
 
 export const useDeleteScheduleSlot = () => {
 	const mutation = useMutation<ResponseType, Error, RequestType>({
 		mutationFn: async ({ json }) => {
-			const response = await client.api.schedule.deleteScheduleSlot["$post"]({
+			const response = await client.api.schedule.deletescheduleslot["$post"]({
 				json,
 			});
 			const data = await response.json();

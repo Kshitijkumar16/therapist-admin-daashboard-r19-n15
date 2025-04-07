@@ -16,7 +16,7 @@ import { Circle } from "lucide-react";
 
 interface ModifyScheduleStatsProps {
 	slotsArr: SlotType[] | undefined;
-	slotNumbers: { total: number; booked: number; available: number };
+
 	lastUpdated:
 		| {
 				userId: string | undefined;
@@ -32,7 +32,6 @@ const ModifyScheduleStats = ({
 	slotsArr,
 	dayLive,
 	madeLiveOn,
-	slotNumbers,
 }: ModifyScheduleStatsProps) => {
 	useEffect(() => {
 		const cleanup = setupEfficientTimeAgoUpdates();

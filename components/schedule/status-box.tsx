@@ -11,13 +11,13 @@ const StatusBox = ({
 	isPending: boolean;
 	dayLive: { value: boolean | undefined };
 }) => {
-	const { isDirty } = useScheduleSetterIsDirty();
+	const { isScheduleDirty, isDeleteDirty } = useScheduleSetterIsDirty();
 
 	console.log("live value: " + JSON.stringify(dayLive));
 
 	return (
 		<div>
-			{isDirty === true ? (
+			{isScheduleDirty === true || isDeleteDirty === true ? (
 				<motion.div
 					initial={{ opacity: 0 }}
 					animate={{ opacity: 1 }}

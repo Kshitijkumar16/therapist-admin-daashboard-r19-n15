@@ -6,10 +6,7 @@ import { useModifyScheduleDrawer } from "@/hooks/schedule/use-modify-schedule-dr
 import { useGetSingleDaySchedule } from "@/mutations/schedule-feature/use-getSingleDaySch";
 
 import { Skeleton } from "../ui/skeleton";
-import {
-	ModifyScheduleTabs,
-	ScheduleApplyType,
-} from "@/constants/dashboard-index";
+import { ModifyScheduleTabs } from "@/constants/dashboard-index";
 import { useEffect, useState } from "react";
 import { useModifyScheduleTabs } from "@/hooks/schedule/use-modify-schedule-tabs";
 import { motion, AnimatePresence } from "framer-motion";
@@ -33,6 +30,8 @@ const ModifySchedule = ({ params }: ModifyScheduleProps) => {
 	const { setDrawer } = useModifyScheduleDrawer();
 
 	const router = useRouter();
+
+	router.prefetch("/schedule");
 
 	const exit = () => {
 		setDrawer(false);
@@ -198,7 +197,6 @@ const ModifySchedule = ({ params }: ModifyScheduleProps) => {
 								lastUpdated={scheduleData?.lastUpdated}
 								isLive={scheduleData?.dayLive}
 								madeLiveOn={scheduleData?.dayMadeLiveOn}
-								slotNumbers={scheduleData?.slotNumbers!}
 							/>
 						</motion.div>
 					)}
@@ -225,11 +223,9 @@ const Tabs = ({
 	lastUpdated,
 	madeLiveOn,
 	isLive,
-	slotNumbers,
 }: {
 	isPending: boolean;
 	slotsArr: SlotType[] | undefined;
-	slotNumbers: { total: number; booked: number; available: number };
 	lastUpdated:
 		| {
 				userId: string | undefined;
@@ -271,7 +267,6 @@ const Tabs = ({
 									slotsArr={slotsArr}
 									dayLive={isLive}
 									madeLiveOn={madeLiveOn}
-									slotNumbers={slotNumbers}
 								/>
 							)}
 						</motion.div>

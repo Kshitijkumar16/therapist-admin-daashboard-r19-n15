@@ -3,6 +3,7 @@ import { Hono } from "hono";
 import { ID, Query } from "node-appwrite";
 import { sessionMiddleware } from "@/lib/session-middleware";
 import {
+	cleanScheduleByDateSchema,
 	getSchedulesRequestSchema,
 	getSingleDayScheduleSchema,
 	slotDeleteSchema,
@@ -29,6 +30,7 @@ import {
 } from "@/types";
 import {
 	appFormatDate,
+	appWriteTimeFormat,
 	extractAppTime,
 	getSingleDaySlotNumbers,
 	getTextDate,
@@ -168,7 +170,7 @@ const app = new Hono()
 								slot_number: slot.slot_number,
 								slot_start_time: extractAppTime(slot.slot_start_time),
 								slot_end_time: extractAppTime(slot.slot_end_time),
-								slot_status: slot.status,
+								slot_status: slot.slot_status,
 								appointmentId: slot.appointment_id,
 								slotMadeLiveOn: appFormatDate(slot.madeLiveOn),
 								bookedByUserName,
@@ -205,13 +207,6 @@ const app = new Hono()
 						};
 					})
 				);
-
-				// Get last updated user name
-				// if (lastUpdated.userId) {
-				// 	console.log("From schedules:" + lastUpdated.userId);
-				// 	const user = await users.get(lastUpdated.userId);
-				// 	lastUpdated.userName = user?.name;
-				// }
 
 				if (weekMadeLiveOn.value !== undefined) {
 					getTextDate(weekMadeLiveOn.value);
@@ -326,7 +321,7 @@ const app = new Hono()
 						slot_number: slot.slot_number,
 						slot_start_time: extractAppTime(slot.slot_start_time),
 						slot_end_time: extractAppTime(slot.slot_end_time),
-						slot_status: slot.status,
+						slot_status: slot.slot_status,
 						appointmentId: slot.appointment_id,
 						slotMadeLiveOn: appFormatDate(slot.madeLiveOn),
 						$createdAt: slot.$createdAt,
@@ -414,12 +409,9 @@ const app = new Hono()
 			const { slotsArr, applyWeekArr, saveType, applyType, scheduleDate } =
 				c.req.valid("json");
 
-			try {
-				// algo
-				// 1. create a simple singleDayUpload function
-				// 2. in this, if saveType === live, slot.live = true
-				// 3. if applyType === week, run a for loop over the applyweekarr where date === day.date
+			let res: any;
 
+			try {
 				if (applyType === ScheduleApplyType.entireWeek) {
 					const uploadPromises = applyWeekArr
 						.filter((date) => date !== "" && date.length !== 0)
@@ -431,8 +423,11 @@ const app = new Hono()
 									ID.unique(),
 									{
 										schedule_date: date,
-										slot_start_time: slot.slot_start_time,
-										slot_end_time: slot.slot_end_time,
+										slot_start_time: appWriteTimeFormat(
+											slot.slot_start_time,
+											date
+										),
+										slot_end_time: appWriteTimeFormat(slot.slot_end_time, date),
 										slot_number: index + 1,
 										last_updated_userId: user.$id,
 										made_live_on:
@@ -444,12 +439,13 @@ const app = new Hono()
 											saveType === ScheduleSaveType.saveLive
 												? true
 												: saveType === ScheduleSaveType.savePause && false,
+										appointment_id: "",
 									}
 								)
 							);
 						});
 
-					await Promise.all(uploadPromises);
+					res = await Promise.all(uploadPromises);
 
 					console.log("Slots uploaded successfully for entire week");
 					return c.json({
@@ -459,29 +455,38 @@ const app = new Hono()
 					const uploadPromises = slotsArr.map((slot, index) =>
 						databases.createDocument(DATABASE_ID, SCHEDULE_CID, ID.unique(), {
 							schedule_date: scheduleDate,
-							slot_start_time: slot.slot_start_time,
-							slot_end_time: slot.slot_end_time,
+							slot_start_time: appWriteTimeFormat(
+								slot.slot_start_time,
+								scheduleDate
+							),
+							slot_end_time: appWriteTimeFormat(
+								slot.slot_end_time,
+								scheduleDate
+							),
 							slot_number: index + 1,
 							last_updated_userId: user.$id,
 							made_live_on:
 								saveType === ScheduleSaveType.saveLive
 									? appFormatDate(new Date())
-									: saveType === ScheduleSaveType.savePause && null,
+									: saveType === ScheduleSaveType.savePause && "",
 							slot_status: "available",
 							isLive:
 								saveType === ScheduleSaveType.saveLive
 									? true
 									: saveType === ScheduleSaveType.savePause && false,
+							appointment_id: "",
+							booked_userId: "",
 						})
 					);
 
-					await Promise.all(uploadPromises);
+					res = await Promise.all(uploadPromises);
 
 					console.log("Slot uploaded successfully for single day");
 					return c.json({
 						message: "Slot uploaded successfully for single day",
 					});
 				}
+				return c.json({ data: res });
 			} catch (error: any) {
 				console.error("Error uploading schedule: ", error);
 				return c.json(
@@ -492,7 +497,7 @@ const app = new Hono()
 		}
 	)
 	.post(
-		"/deleteScheduleSlot",
+		"/deletescheduleslot",
 		sessionMiddleware,
 		zValidator("json", slotDeleteSchema),
 		async (c) => {
@@ -517,6 +522,45 @@ const app = new Hono()
 					500
 				);
 			}
+		}
+	)
+	.post(
+		"/cleanschedulebydate",
+		sessionMiddleware,
+		zValidator("json", cleanScheduleByDateSchema),
+		async (c) => {
+			const databases = c.get("databases");
+
+			const { dates } = c.req.valid("json");
+
+			if (dates.length < 1)
+				return c.json({ message: "TBD dates array is empty" });
+
+			const fetchPromises = dates
+				.filter((date) => date.length !== 0)
+				.map((date) =>
+					databases.listDocuments(DATABASE_ID, SCHEDULE_CID, [
+						Query.equal("schedule_date", date),
+					])
+				);
+
+			const results = await Promise.all(fetchPromises);
+
+			const documentIds = results.flatMap(
+				(result) => result.documents?.map((doc) => doc.$id) || []
+			);
+
+			const deletePromises = documentIds.map(async (id) => {
+				await databases.deleteDocument(DATABASE_ID, SCHEDULE_CID, id);
+			});
+
+			const deleteResults = await Promise.all(deletePromises);
+
+			return c.json({
+				success: true,
+				message: "Cleaned successfully",
+				deleteCount: deleteResults.length,
+			});
 		}
 	);
 export default app;

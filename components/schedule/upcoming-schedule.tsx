@@ -30,6 +30,7 @@ import IsScheduleLive from "./is-schedule-live";
 import { Button } from "../ui/button";
 import RestDays from "./rest-days";
 import { useGetOnlyOffdays } from "@/mutations/schedule-feature/use-getOnlyOffDays";
+import PrefetchSchedulePages from "./prefetch-pages";
 
 const UpcomingSchedule = () => {
 	// contains a week offset number
@@ -96,6 +97,7 @@ const UpcomingSchedule = () => {
 
 	return (
 		<div className='dc-container group'>
+			
 			{/* top line */}
 			<div className='dc-header w-full'>
 				<div className='dc-icon-div'>

@@ -22,7 +22,6 @@ export const useGetSingleDaySchedule = ({ date }: Props) => {
 				dayLive,
 				lastUpdated,
 				dayMadeLiveOn,
-				slotNumbers,
 			} = await response.json();
 
 			return {
@@ -30,7 +29,6 @@ export const useGetSingleDaySchedule = ({ date }: Props) => {
 				dayLive,
 				lastUpdated,
 				dayMadeLiveOn,
-				slotNumbers,
 			};
 		},
 		retry: 3,

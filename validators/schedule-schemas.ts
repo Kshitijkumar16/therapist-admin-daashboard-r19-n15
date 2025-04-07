@@ -77,3 +77,7 @@ export const uploadScheduleSchema = z.object({
 export const slotDeleteSchema = z.object({
 	tbdArr: z.array(z.object({ id: z.string() })),
 });
+
+export const cleanScheduleByDateSchema = z.object({
+	dates: z.array(z.string()),
+});

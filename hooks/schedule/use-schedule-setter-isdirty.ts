@@ -1,11 +1,15 @@
 import { create } from "zustand";
 
 type Props = {
-	isDirty: boolean;
-	setIsDirty: (value: boolean) => void;
+	isScheduleDirty: boolean;
+	isDeleteDirty: boolean;
+	setIsScheduleDirty: (value: boolean) => void;
+	setIsDeleteDirty: (value: boolean) => void;
 };
 
 export const useScheduleSetterIsDirty = create<Props>()((set) => ({
-	isDirty: false,
-	setIsDirty: (value) => set(() => ({ isDirty: value })),
+	isScheduleDirty: false,
+	isDeleteDirty: false,
+	setIsScheduleDirty: (value) => set(() => ({ isScheduleDirty: value })),
+	setIsDeleteDirty: (value) => set(() => ({ isDeleteDirty: value })),
 }));

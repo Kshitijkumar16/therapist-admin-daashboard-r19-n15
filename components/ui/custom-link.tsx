@@ -48,6 +48,7 @@ const CustomLink = ({
 
 	return (
 		<Link
+			prefetch
 			href={generateLink({ href, scheduleDrawerType })}
 			onClick={() => setIsClicked(true)}
 			className={cn(

@@ -9,6 +9,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { GhostIcon, MoreHorizontal } from "lucide-react";
 import { useGetSingleDaySchedule } from "@/mutations/schedule-feature/use-getSingleDaySch";
 
+import { useCurrent } from "@/mutations/auth-feature/use-current-user";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+
 interface CellProps {
 	isPending: boolean;
 	userPending: boolean;
@@ -24,10 +28,20 @@ const WeekScheduleDataCell = ({
 	date,
 	user,
 }: CellProps) => {
-	const { data: singleDateSchedule, isPending: singleDatePending } =
-		useGetSingleDaySchedule({
-			date: date.appWriteDate,
-		});
+	const router = useRouter();
+
+	const drawerType =
+		schedule?.slots.length! > 0
+			? "modify"
+			: schedule?.slots.length === 0 && "create";
+
+	useEffect(() => {
+		if (typeof window !== "undefined") {
+			router.prefetch(
+				`/schedule/create-modify/${user?.$id}/${date.appWriteDate}?type=${drawerType}`
+			);
+		}
+	}, []);
 
 	return (
 		<div
@@ -104,12 +118,7 @@ const WeekScheduleDataCell = ({
 					) : (
 						schedule !== undefined &&
 						schedule?.slots.length > 0 && (
-							<div
-								className={cn(
-									"border border-zinc-800 hover:border-zinc-300",
-									"transition-all duration-300 ease-in-out"
-								)}
-							>
+							<div className={cn("")}>
 								<CustomLink
 									href={`/schedule/create-modify/${user?.$id}/${schedule.date}`}
 									scheduleDrawerType='modify'
@@ -155,9 +164,9 @@ const WeekScheduleDataCell = ({
 									</div>
 								) : (
 									isPending === false &&
-									schedule?.slots.map((slot) => (
+									schedule?.slots.map((slot, index) => (
 										<div
-											key={slot.slot_number}
+											key={slot.$id}
 											className=''
 										>
 											<div className='w-[100px] flex justify-end'>
