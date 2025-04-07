@@ -79,6 +79,7 @@ export const getShortDayName = (dayNumber: number): ShortDayType => {
 	};
 	return dayMap[dayNumber];
 };
+
 export const getLongDayName = (dayNumber: number): LongDayType => {
 	const dayMap: Record<number, LongDayType> = {
 		0: "sunday",
@@ -216,7 +217,7 @@ export const appFormatDate = (incoming: Date | null): string => {
 
 export const extractAppTime = (incoming: string): string => {
 	const date = new Date(incoming);
-	console.log("from extractTime: " + date);
+
 	let meridien;
 
 	let hours = date.getHours();
@@ -679,10 +680,6 @@ export const appWriteTimeFormat = (
 	const hoursMinutes = timePart.split(":");
 
 	const [hour, minute] = hoursMinutes;
-
-	console.log("timePart: " + timePart);
-	console.log("hour: " + hour);
-	console.log("minute: " + minute);
 
 	let hours24 = Number(hour);
 

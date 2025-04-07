@@ -111,7 +111,7 @@ const app = new Hono()
 		async (c) => {
 			try {
 				const databases = c.get("databases");
-				const users = c.get("users");
+
 				const workDayDates: string[] = c.req.valid("json");
 
 				const weekLive: { value: boolean | undefined } = { value: undefined };
@@ -143,7 +143,7 @@ const app = new Hono()
 						if (slotGroupDay.documents.length === 0) {
 							return {
 								date: date,
-								dayLive: undefined,
+								dayLive: { value: undefined },
 								slots: [],
 							};
 						}
@@ -180,7 +180,7 @@ const app = new Hono()
 
 							if (slot.isLive === true && dayLive === undefined) {
 								dayLive = true;
-							} else {
+							} else if (slot.isLive === false && dayLive === undefined) {
 								dayLive = false;
 							}
 
@@ -202,7 +202,7 @@ const app = new Hono()
 
 						return {
 							date: appFormatDate(slotGroupDay.documents[0].schedule_date),
-							dayLive,
+							dayLive: { value: dayLive },
 							slots,
 						};
 					})

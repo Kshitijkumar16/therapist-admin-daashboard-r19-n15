@@ -1,15 +1,17 @@
 "use client";
 
-import { ScheduleArrayType, WorkDayType } from "@/types";
+import {
+	LongDayType,
+	ScheduleArrayType,
+	ShortDayType,
+	WorkDayType,
+} from "@/types";
 import { Skeleton } from "../ui/skeleton";
-import { cn } from "@/lib/utils";
+import { cn, getLongDayName, getShortDayName } from "@/lib/utils";
 import CustomLink from "../ui/custom-link";
 import { Models } from "node-appwrite";
 import { motion, AnimatePresence } from "framer-motion";
 import { GhostIcon, MoreHorizontal } from "lucide-react";
-import { useGetSingleDaySchedule } from "@/mutations/schedule-feature/use-getSingleDaySch";
-
-import { useCurrent } from "@/mutations/auth-feature/use-current-user";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -43,13 +45,18 @@ const WeekScheduleDataCell = ({
 		}
 	}, []);
 
+	const todaysDay: LongDayType = getLongDayName(new Date().getDay());
+
+	console.log(todaysDay);
+
 	return (
 		<div
 			className={cn(
 				"flex justify-between gap-8 min-h-[100px] px-7 py-6",
-				date.day !== "monday" && "border-t border-t-zinc-800"
+				todaysDay === date.day && "bg-zinc-700"
 			)}
 		>
+			{/* left hand box */}
 			<div className='min-w-[172px]'>
 				{/* status */}
 				<div className='flex items-center gap-2'>
@@ -59,13 +66,11 @@ const WeekScheduleDataCell = ({
 						<div
 							className={cn(
 								"h-2 rounded-full aspect-square",
-								schedule?.dayLive === undefined
+								schedule?.dayLive.value === undefined
 									? "bg-zinc-700"
-									: schedule?.dayLive !== undefined &&
-									  schedule.dayLive === false
+									: schedule.dayLive.value === false
 									? "bg-yellow-500"
-									: schedule?.dayLive !== undefined &&
-									  schedule.dayLive === true &&
+									: schedule.dayLive.value === true &&
 									  "bg-red-600 animate-pulse"
 							)}
 						/>
@@ -75,14 +80,12 @@ const WeekScheduleDataCell = ({
 						<Skeleton className='w-[60px] h-[16px] rounded-[8px]' />
 					) : (
 						<div>
-							{schedule?.dayLive === undefined ? (
+							{schedule?.dayLive.value === undefined ? (
 								<p className='b-text text-zinc-500'>No data</p>
-							) : schedule?.dayLive !== undefined &&
-							  schedule.dayLive === false ? (
+							) : schedule.dayLive.value === false ? (
 								<p className='b-text text-white'>Paused</p>
 							) : (
-								schedule?.dayLive !== undefined &&
-								schedule.dayLive === true && (
+								schedule.dayLive.value === true && (
 									<p className='b-text text-white'>Live</p>
 								)
 							)}
@@ -101,6 +104,7 @@ const WeekScheduleDataCell = ({
 					</div>
 				</div>
 
+				{/* schedule button */}
 				<div className='flex'>
 					{userPending === true ||
 					isPending === true ||
@@ -134,52 +138,56 @@ const WeekScheduleDataCell = ({
 			</div>
 
 			{/* schedule entire data */}
-			<AnimatePresence>
-				<motion.div
-					initial={{ height: 0 }}
-					animate={{ height: "auto" }}
-					exit={{ height: 0 }}
-					className='w-full max-w-[800px]'
-				>
-					{isPending === true || schedule === undefined ? (
-						Array(3)
-							.fill(null)
-							.map((_, index) => (
-								<div
-									key={index}
-									className='flex justify-between'
-								>
-									{/* todo: create skeleton after making the data filled version */}
-								</div>
-							))
-					) : (
-						<div className='flex flex-col justify-cneter items-center h-full'>
-							<div className='flex justify-center items-center h-full -translate-y-3 -translate-x-10'>
-								{isPending === false && schedule?.slots.length === 0 ? (
-									<div className=''>
-										<p className='s-text'>
-											It's all empty in here{" "}
-											<GhostIcon className='inline stroke-1' />
-										</p>
+			<div className=''>
+				<AnimatePresence>
+					<motion.div
+						initial={{ height: 0 }}
+						animate={{ height: "auto" }}
+						exit={{ height: 0 }}
+						className='w-full max-w-[800px]'
+					>
+						{isPending === true || schedule === undefined ? (
+							Array(3)
+								.fill(null)
+								.map((_, index) => (
+									<div
+										key={index}
+										className='flex justify-between'
+									>
+										{/* todo: create skeleton after making the data filled version */}
 									</div>
-								) : (
-									isPending === false &&
-									schedule?.slots.map((slot, index) => (
-										<div
-											key={slot.$id}
-											className=''
-										>
-											<div className='w-[100px] flex justify-end'>
-												<MoreHorizontal className='text-white' />
-											</div>
+								))
+						) : (
+							<div className=''>
+								<div className='flex flex-col h-full border w-full'>
+									{isPending === false && schedule?.slots.length === 0 ? (
+										// skeleton
+										<div className=''>
+											<p className='s-text'>
+												It's all empty in here{" "}
+												<GhostIcon className='inline stroke-1' />
+											</p>
 										</div>
-									))
-								)}
+									) : (
+										isPending === false &&
+										schedule?.slots.map((slot, index) => (
+											// content
+											<div
+												key={slot.$id}
+												className='flex flex-col'
+											>
+												<div className='w-[100px] border border-red-500 flex justify-end'>
+													<MoreHorizontal className='text-white' />
+												</div>
+											</div>
+										))
+									)}
+								</div>
 							</div>
-						</div>
-					)}
-				</motion.div>
-			</AnimatePresence>
+						)}
+					</motion.div>
+				</AnimatePresence>
+			</div>
 		</div>
 	);
 };

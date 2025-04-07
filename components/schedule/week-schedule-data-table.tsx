@@ -1,7 +1,12 @@
 "use client";
-import { cn } from "@/lib/utils";
-import { useGetSchedule } from "@/mutations/schedule-feature/use-getSchedule";
-import { ScheduleArrayType, WorkDayType } from "@/types";
+import { cn, getLongDayName, getShortDayName } from "@/lib/utils";
+import { useGetSchedules } from "@/mutations/schedule-feature/use-getSchedule";
+import {
+	LongDayType,
+	ScheduleArrayType,
+	ShortDayType,
+	WorkDayType,
+} from "@/types";
 import { useCurrent } from "@/mutations/auth-feature/use-current-user";
 import WeekScheduleDataCell from "./week-schedule-data-cell";
 
@@ -14,7 +19,7 @@ const WeekScheduleData = ({
 	workDaysArr,
 	workDates,
 }: WeekScheduleDataProps) => {
-	const { data, isPending } = useGetSchedule({
+	const { data, isPending } = useGetSchedules({
 		workDates,
 	});
 
@@ -43,9 +48,13 @@ const WeekScheduleData = ({
 						);
 						schedule = sch;
 					}
-
 					return (
-						<div key={date.day + date.dayNumber + index}>
+						<div
+							key={date.day + date.dayNumber + index}
+							className={cn(
+								"border-t border-t-zinc-800 first:border-t-transparent"
+							)}
+						>
 							<WeekScheduleDataCell
 								schedule={schedule}
 								isPending={isPending}

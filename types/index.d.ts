@@ -67,17 +67,17 @@ declare interface SlotType {
 	slotMadeLiveOn?: string;
 	$createdAt?: string;
 	$id?: string;
-	localId?:string
+	localId?: string;
 }
 
 declare interface ScheduleArrayType {
 	date: string;
-	dayLive: boolean | undefined;
+	dayLive: { value: boolean | undefined };
 	slots: SlotType[];
 }
 
 declare interface WorkDayType {
-	day: DayType;
+	day: LongDayType;
 	dayNumber: string;
 	month: MonthType;
 	relativity: RelativeToToday;

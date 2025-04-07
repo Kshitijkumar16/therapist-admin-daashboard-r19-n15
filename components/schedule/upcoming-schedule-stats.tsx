@@ -5,7 +5,7 @@ import {
 	setupEfficientTimeAgoUpdates,
 	timeAgoString,
 } from "@/lib/utils";
-import { useGetSchedule } from "@/mutations/schedule-feature/use-getSchedule";
+import { useGetSchedules } from "@/mutations/schedule-feature/use-getSchedule";
 import Image from "next/image";
 import { Skeleton } from "../ui/skeleton";
 import { useEffect } from "react";
@@ -15,7 +15,7 @@ interface UpcomingScheduleStatsProps {
 }
 
 const UpcomingScheduleStats = ({ workDates }: UpcomingScheduleStatsProps) => {
-	const { data, isPending } = useGetSchedule({ workDates });
+	const { data, isPending } = useGetSchedules({ workDates });
 
 	useEffect(() => {
 		const cleanup = setupEfficientTimeAgoUpdates();

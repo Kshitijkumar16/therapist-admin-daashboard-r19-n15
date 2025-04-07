@@ -13,8 +13,6 @@ const StatusBox = ({
 }) => {
 	const { isScheduleDirty, isDeleteDirty } = useScheduleSetterIsDirty();
 
-	console.log("live value: " + JSON.stringify(dayLive));
-
 	return (
 		<div>
 			{isScheduleDirty === true || isDeleteDirty === true ? (

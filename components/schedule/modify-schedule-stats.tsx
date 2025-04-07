@@ -1,12 +1,4 @@
-import { images } from "@/constants";
-import {
-	cn,
-	getTotalSlotsInfo,
-	setupEfficientTimeAgoUpdates,
-	timeAgoString,
-} from "@/lib/utils";
-import { useGetSchedule } from "@/mutations/schedule-feature/use-getSchedule";
-import Image from "next/image";
+import { setupEfficientTimeAgoUpdates } from "@/lib/utils";
 import { Skeleton } from "../ui/skeleton";
 import { useEffect, useState } from "react";
 import { SlotType } from "@/types";
@@ -53,8 +45,6 @@ const ModifyScheduleStats = ({
 			if (!diffUser) setLastUpdatedUserName("");
 
 			setLastUpdatedUserName(diffUser?.data.name);
-
-			console.log("name: " + lastUpdatedUserName);
 		}
 	}, [diffUserPending, diffUser]);
 

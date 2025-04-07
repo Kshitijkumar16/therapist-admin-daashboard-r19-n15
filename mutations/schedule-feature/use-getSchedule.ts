@@ -5,7 +5,7 @@ interface GetScheduleParams {
 	workDates: string[];
 }
 
-export const useGetSchedule = ({ workDates }: GetScheduleParams) => {
+export const useGetSchedules = ({ workDates }: GetScheduleParams) => {
 	return useQuery({
 		queryKey: ["getschedules", workDates],
 		queryFn: async () => {

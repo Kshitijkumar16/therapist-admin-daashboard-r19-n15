@@ -53,12 +53,6 @@ const ModifySchedule = ({ params }: ModifyScheduleProps) => {
 		date: params.sdate,
 	});
 
-	useEffect(() => {
-		if (isPending === false) {
-			console.log("from modify schedule: " + JSON.stringify(scheduleData));
-		}
-	}, [isPending]);
-
 	const { activeTab, setTab } = useModifyScheduleTabs();
 
 	const { showTab, setShowTab } = useActivateModifyScheduleTab();

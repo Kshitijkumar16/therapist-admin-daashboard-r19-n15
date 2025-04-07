@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetSchedule } from "@/mutations/schedule-feature/use-getSchedule";
+import { useGetSchedules } from "@/mutations/schedule-feature/use-getSchedule";
 import { ScheduleArrayType } from "@/types";
 import { useEffect, useState } from "react";
 import { Skeleton } from "../ui/skeleton";
@@ -11,7 +11,7 @@ interface IsScheduleLiveProps {
 }
 
 const IsScheduleLive = ({ workDates }: IsScheduleLiveProps) => {
-	const { data, isPending } = useGetSchedule({ workDates });
+	const { data, isPending } = useGetSchedules({ workDates });
 
 	return (
 		<div className=''>
