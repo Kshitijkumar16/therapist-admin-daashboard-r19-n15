@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { PhoneInput } from "react-international-phone";
 import { isValidPhoneNumber } from "libphonenumber-js/max";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import gsap from "gsap";
@@ -90,20 +90,18 @@ const OnboardingForm = () => {
 
 	const handleSendOTP = async (phoneNumber: string, password: string) => {
 		if (phoneNumber === "" || !phoneNumber || phoneNumber.length <= 3) {
-			toast({
-				title: "Phone number empty.",
+			toast.error("Phone number empty.", {
+				richColors: true,
 				description: "Please enter a phone number",
-				variant: "destructive",
 			});
 			return;
 		}
 
 		if (!isValidPhoneNumber(phoneNumber)) {
-			toast({
-				title: "Invalid Phone Number",
+			toast.error("Invalid Phone Number", {
+				richColors: true,
 				description:
 					"Please enter a valid phone number for the selected country",
-				variant: "destructive",
 			});
 			return;
 		}
@@ -116,17 +114,16 @@ const OnboardingForm = () => {
 				onSuccess: (res) => {
 					const userId = res.json;
 					onboardingForm.setValue("userId", userId);
-					toast({
-						title: "OTP sent!",
+
+					toast.success("OTP sent!", {
+						richColors: true,
 						description: "Copy the OTP from your text messages.",
-						variant: "success",
 					});
 				},
 				onError: () => {
-					toast({
-						title: "Something went wrong.",
+					toast.error("Something went wrong.", {
+						richColors: true,
 						description: "Please try again / check your internet.",
-						variant: "destructive",
 					});
 					setIsOtpSent(false);
 				},
@@ -148,11 +145,9 @@ const OnboardingForm = () => {
 		if (ph === "" || !ph || ph.length <= 3 || !isValidPhoneNumber(ph)) {
 			ref = "phoneNumber";
 
-			toast({
-				title: "Invalid Phone Number",
+			toast.error("Invalid Phone Number", {
 				description:
 					"Please enter a valid phone number for the selected country",
-				variant: "destructive",
 			});
 			return;
 		}
@@ -176,10 +171,8 @@ const OnboardingForm = () => {
 		setProcessing(true);
 
 		if (values.secret.length !== 6) {
-			toast({
-				title: "Invalid OTP",
+			toast.error("Invalid OTP", {
 				description: "Please enter a valid OTP to continue.",
-				variant: "destructive",
 			});
 			return;
 		}
@@ -188,17 +181,13 @@ const OnboardingForm = () => {
 			{ json: values },
 			{
 				onSuccess: () => {
-					toast({
-						title: "Step completed!",
+					toast.success("Step completed!", {
 						description: "Redirecting you to the Dashboard...",
-						variant: "success",
 					});
 				},
 				onError: () => {
-					toast({
-						title: "Something went wrong.",
+					toast.error("Something went wrong.", {
 						description: "Please enter a valid OTP to continue.",
-						variant: "destructive",
 					});
 				},
 			}
