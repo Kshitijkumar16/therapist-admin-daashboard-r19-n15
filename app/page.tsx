@@ -3,7 +3,7 @@ import React from "react";
 import { getCurrent } from "./actions";
 
 const LandingPage = async () => {
-	let targetLink: TargetType = "/login";
+	let targetLink = "/login";
 
 	const user = await getCurrent();
 
