@@ -1,9 +1,10 @@
 import Greeting from "@/components/landing-screen/greeting";
 import React from "react";
 import { getCurrent } from "./actions";
+import { TargetType } from "@/types";
 
 const LandingPage = async () => {
-	let targetLink = "/login";
+	let targetLink: TargetType = "/login";
 
 	const user = await getCurrent();
 

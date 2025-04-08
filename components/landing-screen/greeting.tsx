@@ -5,6 +5,7 @@ import Link from "next/link";
 import FlipButton from "../ui/flip-button";
 import DesktopBackground from "./desktop-background";
 import { useState } from "react";
+import { TargetType } from "@/types";
 
 const Greeting = ({ target }: { target: TargetType }) => {
 	const [processing, setProcessing] = useState(false);
