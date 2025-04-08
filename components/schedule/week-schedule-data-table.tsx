@@ -9,6 +9,7 @@ import {
 } from "@/types";
 import { useCurrent } from "@/mutations/auth-feature/use-current-user";
 import WeekScheduleDataCell from "./week-schedule-data-cell";
+import { MoreHorizontal } from "lucide-react";
 
 interface WeekScheduleDataProps {
 	workDaysArr: WorkDayType[];
@@ -26,16 +27,18 @@ const WeekScheduleData = ({
 	const { data: user, isPending: userPending } = useCurrent();
 
 	return (
-		<div className='border border-zinc-800 rounded-[8px]'>
-			<div className='flex justify-between gap-8 border-b border-b-zinc-800 px-7 py-3'>
-				<p className='s-text min-w-[168px]'>Date & status</p>
-				<div className='flex justify-between w-full max-w-[800px]'>
-					<div className='flex justify-between w-full'>
-						<p className='s-text'>Schedule</p>
-						<p className='s-text'>Slot status</p>
-						<p className='s-text'>Patient</p>
+		<div className='border border-zinc-800 rounded-[8px] overflow-hidden overflow-x-scroll hide-scrollbar'>
+			<div className='flex gap-7 border-b border-b-zinc-800 px-7 py-3 min-w-[1100px]'>
+				<p className='s-text min-w-[252px]'>Date & status</p>
+				<div className='flex gap-7 justify-between min-w-[800px] overflow-hidden'>
+					<div className='flex gap-7'>
+						<p className='s-text min-w-[308px]'>Schedule</p>
+						<p className='s-text min-w-[140px]'>Status</p>
+						<p className='s-text min-w-[200px]'>Patient</p>
 					</div>
-					<div className='w-[100px]' />
+					<div className='w-[80px] flex justify-center'>
+						<MoreHorizontal className='text-black select-none' />
+					</div>
 				</div>
 			</div>
 
@@ -52,7 +55,7 @@ const WeekScheduleData = ({
 						<div
 							key={date.day + date.dayNumber + index}
 							className={cn(
-								"border-t border-t-zinc-800 first:border-t-transparent"
+								"min-w-[1100px] border-t border-t-zinc-800 first:border-t-transparent"
 							)}
 						>
 							<WeekScheduleDataCell
