@@ -120,10 +120,9 @@ const app = new Hono()
 				};
 
 				const lastUpdated: {
-					userName: string | undefined;
 					userId: string | undefined;
 					time: string | undefined;
-				} = { userName: undefined, userId: undefined, time: undefined };
+				} = { userId: undefined, time: undefined };
 
 				const schedules = await Promise.all(
 					workDayDates.map(async (date) => {
@@ -158,22 +157,14 @@ const app = new Hono()
 								lastUpdated.userId = slot.last_updated_userId;
 							}
 
-							// Get user name
-							let bookedByUserName = "";
-							// if (slot.status === "booked") {
-							// 	const user = await users.get(slot.booked_userId);
-							// 	bookedByUserName = user.name;
-							// }
-
 							slots.push({
 								slotLive: slot.isLive,
 								slot_number: slot.slot_number,
-								slot_start_time: extractAppTime(slot.slot_start_time),
-								slot_end_time: extractAppTime(slot.slot_end_time),
+								slot_start_time: slot.slot_start_time,
+								slot_end_time: slot.slot_end_time,
 								slot_status: slot.slot_status,
 								appointmentId: slot.appointment_id,
 								slotMadeLiveOn: appFormatDate(slot.madeLiveOn),
-								bookedByUserName,
 								$createdAt: slot.$createdAt,
 								$id: slot.$id,
 							});
@@ -319,8 +310,8 @@ const app = new Hono()
 					slots.push({
 						slotLive: slot.isLive,
 						slot_number: slot.slot_number,
-						slot_start_time: extractAppTime(slot.slot_start_time),
-						slot_end_time: extractAppTime(slot.slot_end_time),
+						slot_start_time: slot.slot_start_time,
+						slot_end_time: slot.slot_end_time,
 						slot_status: slot.slot_status,
 						appointmentId: slot.appointment_id,
 						slotMadeLiveOn: appFormatDate(slot.madeLiveOn),
@@ -423,11 +414,8 @@ const app = new Hono()
 									ID.unique(),
 									{
 										schedule_date: date,
-										slot_start_time: appWriteTimeFormat(
-											slot.slot_start_time,
-											date
-										),
-										slot_end_time: appWriteTimeFormat(slot.slot_end_time, date),
+										slot_start_time: slot.slot_start_time,
+										slot_end_time: slot.slot_end_time,
 										slot_number: index + 1,
 										last_updated_userId: user.$id,
 										made_live_on:
@@ -455,14 +443,8 @@ const app = new Hono()
 					const uploadPromises = slotsArr.map((slot, index) =>
 						databases.createDocument(DATABASE_ID, SCHEDULE_CID, ID.unique(), {
 							schedule_date: scheduleDate,
-							slot_start_time: appWriteTimeFormat(
-								slot.slot_start_time,
-								scheduleDate
-							),
-							slot_end_time: appWriteTimeFormat(
-								slot.slot_end_time,
-								scheduleDate
-							),
+							slot_start_time: slot.slot_start_time,
+							slot_end_time: slot.slot_end_time,
 							slot_number: index + 1,
 							last_updated_userId: user.$id,
 							made_live_on:
