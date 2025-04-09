@@ -1,7 +1,7 @@
 import { Clock } from "lucide-react";
 import React from "react";
 
-const TodaysSchedule = () => {
+const TodaysAppointments = () => {
 	return (
 		<div className='dc-container flex flex-grow group bg-black items-start h-[480px]'>
 			<div className='dc-header w-full'>
@@ -14,4 +14,4 @@ const TodaysSchedule = () => {
 	);
 };
 
-export default TodaysSchedule;
+export default TodaysAppointments;

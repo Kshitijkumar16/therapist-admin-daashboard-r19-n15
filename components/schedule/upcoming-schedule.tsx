@@ -34,7 +34,7 @@ import PrefetchSchedulePages from "./prefetch-pages";
 
 const UpcomingSchedule = () => {
 	// contains a week offset number
-	const [weekOffset, setWeekOffset] = useState<number>(1);
+	const [weekOffset, setWeekOffset] = useState<number>(0);
 	// contains raw dates
 	const [weekArr, setWeekArr] = useState<Date[]>([]);
 	// contains workDay[] format days

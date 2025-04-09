@@ -9,6 +9,7 @@ import { useGetSchedules } from "@/mutations/schedule-feature/use-getSchedule";
 import Image from "next/image";
 import { Skeleton } from "../ui/skeleton";
 import { useEffect } from "react";
+import { useCurrent } from "@/mutations/auth-feature/use-current-user";
 
 interface UpcomingScheduleStatsProps {
 	workDates: string[];
@@ -21,6 +22,15 @@ const UpcomingScheduleStats = ({ workDates }: UpcomingScheduleStatsProps) => {
 		const cleanup = setupEfficientTimeAgoUpdates();
 		return cleanup;
 	}, []);
+
+	const { data: user, isPending: userPending } = useCurrent();
+	const userName: { value: string | undefined } = { value: undefined };
+
+	useEffect(() => {
+		if (userPending == false) {
+			userName.value = user?.name;
+		}
+	}, [userPending]);
 
 	return (
 		<div className='w-full'>
@@ -42,20 +52,19 @@ const UpcomingScheduleStats = ({ workDates }: UpcomingScheduleStatsProps) => {
 				<div className='flex items-center mt-1'>
 					{isPending === true ? (
 						<Skeleton className='w-[280px] h-[16px] rounded-[8px] mb-3' />
-					) : data?.lastUpdated.userName === undefined ? (
+					) : userName.value === undefined ? (
 						<p className='s-text'>Schedule never updated yet,</p>
-					) : data.lastUpdated.userName !== undefined &&
-					  data.lastUpdated.userName === "" ? (
+					) : userName.value !== undefined && userName.value === "" ? (
 						<p className='s-text'>
 							Cannot find the person who updated this last.
 						</p>
 					) : (
-						data.lastUpdated.userName !== undefined &&
-						data.lastUpdated.userName !== "" && (
+						userName.value !== undefined &&
+						userName.value !== "" && (
 							<p className='s-text'>
-								Edited {timeAgoString(data.lastUpdated.time!)} by{" "}
+								Edited {timeAgoString(data?.lastUpdated.time!)} by{" "}
 								<span className='underline decoration-zinc-800 underline-offset-4'>
-									{data?.lastUpdated.userName}
+									{userName.value}
 								</span>
 							</p>
 						)

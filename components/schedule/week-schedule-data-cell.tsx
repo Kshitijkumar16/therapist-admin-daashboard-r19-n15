@@ -2,7 +2,7 @@
 
 import { ScheduleArrayType, WorkDayType } from "@/types";
 import { Skeleton } from "../ui/skeleton";
-import { cn } from "@/lib/utils";
+import { cn, getLongDayName, getLongMonthName } from "@/lib/utils";
 import CustomLink from "../ui/custom-link";
 import { Models } from "node-appwrite";
 import { motion, AnimatePresence } from "framer-motion";
@@ -40,8 +40,21 @@ const WeekScheduleDataCell = ({
 		}
 	}, []);
 
+	const isToday: boolean =
+		Number(date.dayNumber) === new Date().getDate() &&
+		date.day === getLongDayName(new Date().getDay());
+
+	const isPast: boolean =
+		Number(date.dayNumber) < new Date().getDate() &&
+		date.month === getLongMonthName(new Date().getMonth());
+
 	return (
-		<div className={cn("flex justify-between pl-7 gap-7 py-6")}>
+		<div
+			className={cn(
+				"flex justify-between pl-7 gap-7 py-6",
+				isToday && "bg-zinc-950/60"
+			)}
+		>
 			{/* left hand box */}
 			<div className='min-w-[232px] flex flex-col justify-between pb-4'>
 				<div>
@@ -53,7 +66,9 @@ const WeekScheduleDataCell = ({
 							<div
 								className={cn(
 									"h-2 rounded-full aspect-square",
-									schedule?.dayLive.value === undefined
+									isPast === true
+										? "bg-zinc-800"
+										: schedule?.dayLive.value === undefined
 										? "bg-zinc-700"
 										: schedule.dayLive.value === false
 										? "bg-yellow-500"
@@ -67,8 +82,10 @@ const WeekScheduleDataCell = ({
 							<Skeleton className='w-[60px] h-[16px] rounded-[8px]' />
 						) : (
 							<div>
-								{schedule?.dayLive.value === undefined ? (
-									<p className='b-text text-zinc-500'>No data</p>
+								{isPast === true ? (
+									<p className='b-text text-zinc-600'>Past day</p>
+								) : schedule?.dayLive.value === undefined ? (
+									<p className='s-text'>No data</p>
 								) : schedule.dayLive.value === false ? (
 									<p className='b-text text-white'>Paused</p>
 								) : (
@@ -82,23 +99,52 @@ const WeekScheduleDataCell = ({
 
 					{/* date */}
 					<div className={cn("my-5 mb-10 flex items-end gap-3")}>
-						<p className={cn("font-mona text-[52px] leading-none text-white")}>
+						<p
+							className={cn(
+								"font-mona text-[52px] leading-none ",
+								isPast ? "text-zinc-800" : "text-white"
+							)}
+						>
 							{date.dayNumber}
 						</p>
 						<div className=''>
-							<p className='b-text text-white capitalize w-[44px]'>
+							<p
+								className={cn(
+									"b-text text-white capitalize w-[44px]",
+									isPast ? "text-zinc-600" : "text-white"
+								)}
+							>
 								{date.day}
 							</p>
-							<p className='s-text capitalize'>{date.month}</p>
+							<p
+								className={cn(
+									isPast
+										? "b-text text-zinc-700 capitalize"
+										: "s-text capitalize"
+								)}
+							>
+								{date.month}
+							</p>
 						</div>
 					</div>
 				</div>
 
 				{/* schedule button */}
 				<div className='flex'>
-					{userPending === true ||
-					isPending === true ||
-					schedule === undefined ? (
+					{isPast ? (
+						<div
+							className={cn(
+								"flex items-center gap-2 border border-zinc-800 hover:border-zinc-300 py-2 pl-3 pr-4 rounded-[8px]",
+								"transition-colors duration-200 ease-in-out"
+							)}
+						>
+							<p className='text-zinc-700 b-text whitespace-nowrap'>
+								Day has past
+							</p>
+						</div>
+					) : userPending === true ||
+					  isPending === true ||
+					  schedule === undefined ? (
 						<Skeleton className='h-[42px] w-[182px] rounded-[8px] mb-3' />
 					) : schedule !== undefined && schedule?.slots.length === 0 ? (
 						<CustomLink
@@ -185,8 +231,9 @@ const WeekScheduleDataCell = ({
 								key={"empty"}
 								className='flex justify-center items-center w-full h-full min-h-[172px]'
 							>
-								<p className='s-text'>
-									It's all empty in here <GhostIcon className='inline ' />
+								<p className={cn(isPast ? "b-text text-zinc-700" : "s-text")}>
+									It's all empty in here{" "}
+									<GhostIcon className={cn("inline", isPast && "stroke-1")} />
 								</p>
 							</motion.div>
 						) : (
