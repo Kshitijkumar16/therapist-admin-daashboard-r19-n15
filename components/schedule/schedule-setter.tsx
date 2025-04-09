@@ -72,12 +72,6 @@ const ScheduleSetter = ({
 	} = useUploadSchedule();
 
 	const {
-		mutate: deleteSchedule,
-		isPending: deletePending,
-		error: deleteError,
-	} = useDeleteScheduleSlot();
-
-	const {
 		mutate: cleanScheduleByDate,
 		isPending: cleanSchedulePending,
 		error: CleanScheduleError,
@@ -95,12 +89,7 @@ const ScheduleSetter = ({
 
 	const [tBDeletedArr, setTBDeletedArr] = useState<{ id: string }[]>([]);
 
-	const {
-		isScheduleDirty,
-		isDeleteDirty,
-		setIsScheduleDirty,
-		setIsDeleteDirty,
-	} = useScheduleSetterIsDirty();
+	const { isScheduleDirty, setIsScheduleDirty } = useScheduleSetterIsDirty();
 
 	const [showAdder, setShowAdder] = useState<boolean>(false);
 	const [showOptions, setShowOptions] = useState<boolean>(false);
@@ -278,8 +267,8 @@ const ScheduleSetter = ({
 	useEffect(() => {
 		if (!controlArr || !slotsArr) return;
 
-		if (tBDeletedArr.length > 0) {
-			setIsDeleteDirty(true);
+		if (controlArr.length !== slotsArr.length) {
+			setIsScheduleDirty(true);
 		}
 
 		// Deep comparison of slot contents
@@ -295,17 +284,9 @@ const ScheduleSetter = ({
 			const newControlArr = controlArr?.filter(
 				(s) => s.localId !== slot.localId
 			);
-
 			setControlArr(newControlArr);
 		} else {
-			const x: { id: string }[] = [];
-			x.push({ id: slot.$id! });
-
-			const newTBDArr = [...tBDeletedArr, ...x];
-			setTBDeletedArr(newTBDArr);
-
 			const newControlArr = controlArr?.filter((s) => s.$id !== slot.$id);
-
 			setControlArr(newControlArr);
 		}
 	};
@@ -314,6 +295,8 @@ const ScheduleSetter = ({
 		if (isScheduleDirty === true) {
 			if (applyType === ScheduleApplyType.entireWeek) {
 				cleanScheduleByDate({ json: { dates: applyWeek } });
+			} else if (applyType === ScheduleApplyType.singleDay) {
+				cleanScheduleByDate({ json: { dates: [scheduleDate] } });
 			}
 
 			uploadSchedule(
@@ -330,9 +313,7 @@ const ScheduleSetter = ({
 					onSuccess: () => {
 						toast.success("Upload complete.", { richColors: true });
 						setIsScheduleDirty(false);
-						if (isDeleteDirty === false) {
-							callRefresh();
-						}
+						callRefresh();
 					},
 					onError: () => {
 						toast.error("Something went wrong.", {
@@ -340,30 +321,6 @@ const ScheduleSetter = ({
 							richColors: true,
 						});
 						console.log(JSON.stringify(uploadError));
-					},
-				}
-			);
-		}
-
-		if (isDeleteDirty === true) {
-			deleteSchedule(
-				{ json: { tbdArr: tBDeletedArr } },
-				{
-					onSuccess: () => {
-						toast.success("Slots deleted!", {
-							description:
-								"The page will auto refresh in a couple secs to reflect changes.",
-							richColors: true,
-						});
-						setIsDeleteDirty(false);
-						if (isScheduleDirty === false) callRefresh();
-					},
-					onError: () => {
-						toast.error("Something went wrong.", {
-							description: deleteError?.message,
-							richColors: true,
-						});
-						console.log(JSON.stringify(deleteError));
 					},
 				}
 			);
@@ -1184,7 +1141,7 @@ const ScheduleSetter = ({
 			<div className='mt-12'>
 				<button
 					disabled={
-						(isScheduleDirty === false && isDeleteDirty === false) ||
+						isScheduleDirty === false ||
 						isPending === true ||
 						isRefetching === true
 					}
@@ -1195,13 +1152,10 @@ const ScheduleSetter = ({
 					className={cn(
 						"w-full flex justify-center items-center border rounded-[8px] py-4",
 						"disabled:cursor-not-allowed",
-						isScheduleDirty === true || isDeleteDirty === true
-							? "border-white"
-							: "border-zinc-800",
+						isScheduleDirty === true ? "border-white" : "border-zinc-800",
 						"bg-black",
 						"text-[16px] font-mona tracking-wide text-center whitespace-nowrap font-medium",
 						isScheduleDirty === true ||
-							isDeleteDirty === true ||
 							isPending === true ||
 							isRefetching === true
 							? "hover:bg-white hover:text-black text-white"
@@ -1209,21 +1163,16 @@ const ScheduleSetter = ({
 						"transition-colors duration-300 ease-in-out"
 					)}
 				>
-					{isDeleteDirty === true && isScheduleDirty === false && (
-						<span>Delete and save</span>
-					)}
+					{isScheduleDirty === false && <span>Save changes</span>}
 					{isScheduleDirty === true && (
 						<span>
 							{saveType === ScheduleSaveType.saveLive
-								? "Make live"
+								? "Save & make live"
 								: "Save & pause"}
 						</span>
-					)}{" "}
-					{isScheduleDirty === false && isDeleteDirty === false && (
-						<span>Save</span>
 					)}
 					<AnimatePresence>
-						{(uploadPending === true || deletePending === true) && (
+						{uploadPending === true && (
 							<motion.div
 								initial={{ scale: 0 }}
 								animate={{ scale: 1 }}
@@ -1237,7 +1186,7 @@ const ScheduleSetter = ({
 				</button>
 
 				<div className='mt-5 flex items-center justify-center'>
-					{(isScheduleDirty === true || isDeleteDirty === true) && (
+					{isScheduleDirty === true && (
 						<div className=' s-text text-center'>
 							{applyType === ScheduleApplyType.singleDay
 								? "Apply to this day"
