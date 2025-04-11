@@ -30,9 +30,12 @@ import IsScheduleLive from "./is-schedule-live";
 import { Button } from "../ui/button";
 import RestDays from "./rest-days";
 import { useGetOnlyOffdays } from "@/mutations/schedule-feature/use-getOnlyOffDays";
-import PrefetchSchedulePages from "./prefetch-pages";
+import { useReloadSchedule } from "@/hooks/schedule/use-reload-schedule";
+import { usePathname } from "next/navigation";
 
 const UpcomingSchedule = () => {
+	const pathName = usePathname();
+
 	// contains a week offset number
 	const [weekOffset, setWeekOffset] = useState<number>(0);
 	// contains raw dates
@@ -44,6 +47,16 @@ const UpcomingSchedule = () => {
 
 	const { activeTab, setTab } = useScheduleTabs();
 	const [showTab, setShowTab] = useState<boolean>(true);
+
+	// change week offset
+	const goToNextWeek = () => {
+		setWeekOffset((prev) => prev + 1);
+	};
+
+	// change week offset
+	const goToPreviousWeek = () => {
+		setWeekOffset((prev) => prev - 1);
+	};
 
 	// Fetching off-days
 	const { data: fetchedOffdaysArr, isPending: offDaysApiPending } =
@@ -66,6 +79,7 @@ const UpcomingSchedule = () => {
 
 		const tempArr: WorkDayType[] = [];
 		const tempDates: string[] = [];
+
 		weekArr.forEach((date) => {
 			const day = getShortDayName(date.getDay());
 			const longDay = getLongDayName(date.getDay());
@@ -81,23 +95,17 @@ const UpcomingSchedule = () => {
 			}
 		});
 
+		if (tempArr.length === 0) {
+			goToNextWeek();
+			return;
+		}
+
 		setWorkDaysArr(tempArr);
 		setWorkDates(tempDates);
 	}, [weekArr, offDaysApiPending, fetchedOffdaysArr]);
 
-	// change week offset
-	const goToNextWeek = () => {
-		setWeekOffset((prev) => prev + 1);
-	};
-
-	// change week offset
-	const goToPreviousWeek = () => {
-		setWeekOffset((prev) => prev - 1);
-	};
-
 	return (
 		<div className='dc-container group'>
-			
 			{/* top line */}
 			<div className='dc-header w-full'>
 				<div className='dc-icon-div'>
@@ -109,7 +117,7 @@ const UpcomingSchedule = () => {
 				<div className='flex gap-3'>
 					<Button
 						onClick={goToPreviousWeek}
-						disabled={weekOffset === 1}
+						disabled={weekOffset === 0}
 						className='pr-4 pl-2'
 					>
 						<ChevronLeft className='dc-icon' />

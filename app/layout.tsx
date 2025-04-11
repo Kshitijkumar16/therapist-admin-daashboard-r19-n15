@@ -24,7 +24,7 @@ export default function RootLayout({
 					{/* actual page */}
 					{children}
 					{/* toaster and footer */}
-					<Toaster />
+					<Toaster expand />
 				</QueryProvider>
 			</body>
 		</html>

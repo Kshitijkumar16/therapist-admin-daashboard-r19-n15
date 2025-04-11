@@ -11,7 +11,7 @@ import { useGetOffdaysWeek } from "@/mutations/schedule-feature/use-getOffDaysWe
 import { AnimatePresence, motion } from "framer-motion";
 import { useSetOffDays } from "@/mutations/schedule-feature/use-setOffDays";
 import { toast } from "sonner";
-import { error } from "console";
+import { useGetFutureSchedule } from "@/mutations/schedule-feature/use-check-future-schedule";
 
 interface RestDaysSetterProps {
 	params: { userid: string };
@@ -26,6 +26,9 @@ const RestDaysSetter = ({ params }: RestDaysSetterProps) => {
 
 	const { mutate: updateOffDays, isPending: settingPending } = useSetOffDays();
 
+	const { data: scheduleExists, isPending: scheduleExistsPending } =
+		useGetFutureSchedule();
+
 	const [activateSaveButton, setActivateSaveButton] = useState<boolean>(false);
 
 	const [controlArr, setControlArr] = useState<
@@ -34,13 +37,20 @@ const RestDaysSetter = ({ params }: RestDaysSetterProps) => {
 
 	const router = useRouter();
 
+	const callRefresh = () => {
+		window.location.reload();
+	};
+
 	useEffect(() => {
 		setModal(true);
 	}, [setModal]);
 
 	// Initialize controlArr from daysArr when data is loaded
 	useEffect(() => {
-		if (activateSaveButton === true && isPending === true) {
+		if (
+			activateSaveButton === true &&
+			(isPending === true || scheduleExistsPending === true)
+		) {
 			setActivateSaveButton(false);
 		}
 
@@ -53,7 +63,7 @@ const RestDaysSetter = ({ params }: RestDaysSetterProps) => {
 
 			setControlArr(newControlArr);
 		}
-	}, [daysArr, isPending]);
+	}, [daysArr, isPending, scheduleExists]);
 
 	// Manage save button activation
 	useEffect(() => {
@@ -83,6 +93,24 @@ const RestDaysSetter = ({ params }: RestDaysSetterProps) => {
 	};
 
 	const saveChanges = () => {
+		if (scheduleExists?.value === true) {
+			toast.warning("Please clear any upcoming schedule", {
+				description: "Cant change rest-days when some schedule already exists.",
+				richColors: true,
+			});
+
+			if (daysArr && isPending === false) {
+				const newControlArr = daysArr.documents.map((day) => ({
+					day: day.day,
+					offday: day.offday,
+					id: day.$id,
+				}));
+				setControlArr(newControlArr);
+			}
+
+			return;
+		}
+
 		updateOffDays(
 			{
 				json: { offDays: controlArr },
@@ -108,6 +136,7 @@ const RestDaysSetter = ({ params }: RestDaysSetterProps) => {
 					setControlArr(freshArr);
 					setActivateSaveButton(false);
 					refetch();
+					callRefresh();
 				},
 			}
 		);
@@ -311,8 +340,9 @@ const RestDaysSetter = ({ params }: RestDaysSetterProps) => {
 					<div className='border-b border-b-zinc-800 mt-6'></div>
 
 					<p className='s-text leading-relaxed mt-3'>
-						These changes will apply to all your schedule weeks. Current
-						(on-going) week's schedule is excluded.
+						These changes will apply to all your schedule weeks, including
+						current (on-going) week. Make sure to delete any schedule before
+						editing this.
 					</p>
 				</div>
 

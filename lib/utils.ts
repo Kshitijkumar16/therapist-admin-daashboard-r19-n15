@@ -187,7 +187,12 @@ export const generateWeekDays = (offset: number): Date[] => {
 	for (let i = 0; i < 7; i++) {
 		const day = new Date(calcMonday);
 		day.setDate(calcMonday.getDate() + i);
-		days.push(day);
+
+		if (day < today) {
+			console.log("past day");
+		} else {
+			days.push(day);
+		}
 	}
 
 	return days;
@@ -435,6 +440,12 @@ export const scheduleHeaderString = (workDates: string[]): string => {
 
 	const firstMonth = firstDay.split("-")[1];
 	const lastMonth = lastDay.split("-")[1];
+
+	if (workDates.length === 1) {
+		return `${getLongMonthName(Number(firstMonth) - 1)} ${twoDigitDate(
+			Number(firstDate)
+		)}`;
+	}
 
 	if (firstMonth === lastMonth) {
 		return `${getLongMonthName(Number(firstMonth) - 1)} ${twoDigitDate(

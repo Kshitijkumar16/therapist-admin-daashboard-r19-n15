@@ -518,31 +518,68 @@ const app = new Hono()
 			if (dates.length < 1)
 				return c.json({ message: "TBD dates array is empty" });
 
-			const fetchPromises = dates
-				.filter((date) => date.length !== 0)
-				.map((date) =>
-					databases.listDocuments(DATABASE_ID, SCHEDULE_CID, [
-						Query.equal("schedule_date", date),
-					])
+			try {
+				const fetchPromises = dates
+					.filter((date) => date.length !== 0)
+					.map((date) =>
+						databases.listDocuments(DATABASE_ID, SCHEDULE_CID, [
+							Query.equal("schedule_date", date),
+						])
+					);
+
+				const results = await Promise.all(fetchPromises);
+
+				const documentIds = results.flatMap(
+					(result) => result.documents?.map((doc) => doc.$id) || []
 				);
 
-			const results = await Promise.all(fetchPromises);
+				const deletePromises = documentIds.map(async (id) => {
+					await databases.deleteDocument(DATABASE_ID, SCHEDULE_CID, id);
+				});
 
-			const documentIds = results.flatMap(
-				(result) => result.documents?.map((doc) => doc.$id) || []
-			);
+				const deleteResults = await Promise.all(deletePromises);
 
-			const deletePromises = documentIds.map(async (id) => {
-				await databases.deleteDocument(DATABASE_ID, SCHEDULE_CID, id);
-			});
-
-			const deleteResults = await Promise.all(deletePromises);
-
-			return c.json({
-				success: true,
-				message: "Cleaned successfully",
-				deleteCount: deleteResults.length,
-			});
+				return c.json({
+					success: true,
+					message: "Cleaned successfully",
+					deleteCount: deleteResults.length,
+				});
+			} catch (error: any) {
+				console.error("Error cleaning schedule:", error);
+				return c.json({
+					error: error.message || "Failed to clean schedule",
+					status: error.status,
+				});
+			}
 		}
-	);
+	)
+	.get("/checkfutureschedule", sessionMiddleware, async (c) => {
+		const databases = c.get("databases");
+
+		const today = appFormatDate(new Date());
+
+		const scheduleExists: { value: boolean | undefined } = { value: undefined };
+
+		try {
+			const res = await databases.listDocuments(DATABASE_ID, SCHEDULE_CID, [
+				Query.greaterThanEqual("schedule_date", today),
+			]);
+
+			if (res.documents.length > 0) {
+				scheduleExists.value = true;
+			} else if (res.documents.length <= 0) {
+				scheduleExists.value = false;
+			}
+
+			return c.json({ data: scheduleExists });
+		} catch (error: any) {
+			console.error("Error finding future schedule slots:", error);
+			return c.json(
+				{
+					error: error.message || "Failed to check future schedule slots",
+				},
+				500
+			);
+		}
+	});
 export default app;
