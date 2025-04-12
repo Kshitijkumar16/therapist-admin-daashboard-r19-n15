@@ -291,39 +291,77 @@ const ScheduleSetter = ({
 		}
 	};
 
-	const saveSchedule = () => {
+	const saveSchedule = async () => {
 		if (isScheduleDirty === true) {
 			if (applyType === ScheduleApplyType.entireWeek) {
-				cleanScheduleByDate({ json: { dates: applyWeek } });
+				cleanScheduleByDate(
+					{ json: { dates: applyWeek } },
+					{
+						onSuccess: () => {
+							uploadSchedule(
+								{
+									json: {
+										applyWeekArr: applyWeek,
+										saveType,
+										applyType,
+										slotsArr: controlArr!,
+										scheduleDate,
+									},
+								},
+								{
+									onSuccess: () => {
+										toast.success("Upload complete.", { richColors: true });
+										setIsScheduleDirty(false);
+										callRefresh();
+									},
+									onError: () => {
+										toast.error("Something went wrong.", {
+											description: uploadError?.message,
+											richColors: true,
+										});
+										console.log(JSON.stringify(uploadError));
+									},
+								}
+							);
+						},
+					}
+				);
 			} else if (applyType === ScheduleApplyType.singleDay) {
-				cleanScheduleByDate({ json: { dates: [scheduleDate] } });
+				cleanScheduleByDate(
+					{
+						json: { dates: [scheduleDate] },
+					},
+					{
+						onSuccess: () => {
+							uploadSchedule(
+								{
+									json: {
+										applyWeekArr: applyWeek,
+										saveType,
+										applyType,
+										slotsArr: controlArr!,
+										scheduleDate,
+									},
+								},
+								{
+									onSuccess: () => {
+										toast.success("Upload complete.", { richColors: true });
+										setIsScheduleDirty(false);
+										callRefresh();
+									},
+									onError: () => {
+										toast.error("Something went wrong.", {
+											description: uploadError?.message,
+											richColors: true,
+										});
+										console.log(JSON.stringify(uploadError));
+									},
+								}
+							);
+						},
+					}
+				);
 			}
-
-			uploadSchedule(
-				{
-					json: {
-						applyWeekArr: applyWeek,
-						saveType,
-						applyType,
-						slotsArr: controlArr!,
-						scheduleDate,
-					},
-				},
-				{
-					onSuccess: () => {
-						toast.success("Upload complete.", { richColors: true });
-						setIsScheduleDirty(false);
-						callRefresh();
-					},
-					onError: () => {
-						toast.error("Something went wrong.", {
-							description: uploadError?.message,
-							richColors: true,
-						});
-						console.log(JSON.stringify(uploadError));
-					},
-				}
-			);
 		}
 	};
 

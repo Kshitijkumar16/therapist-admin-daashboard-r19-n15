@@ -32,10 +32,9 @@ import RestDays from "./rest-days";
 import { useGetOnlyOffdays } from "@/mutations/schedule-feature/use-getOnlyOffDays";
 import { useReloadSchedule } from "@/hooks/schedule/use-reload-schedule";
 import { usePathname } from "next/navigation";
+import UpcomingScheduleQuickActions from "./upcoming-sch-quick-actions";
 
 const UpcomingSchedule = () => {
-	const pathName = usePathname();
-
 	// contains a week offset number
 	const [weekOffset, setWeekOffset] = useState<number>(0);
 	// contains raw dates
@@ -336,11 +335,7 @@ const Tabs = ({ workDates }: { workDates: string[] }) => {
 							}}
 							className='h-[148px]'
 						>
-							<p className='s-text text-white'>
-								Some actions you may want
-								<br />
-								tbd
-							</p>
+							<UpcomingScheduleQuickActions workDates={workDates} />
 						</motion.div>
 					)}
 				</AnimatePresence>

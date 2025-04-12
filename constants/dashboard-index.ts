@@ -18,7 +18,6 @@ export const DashboardTabs: {
 	icon: StaticImageData;
 	href: string;
 }[] = [
-	{ title: "Dashboard", icon: icons.dashboard, href: "/dashboard" },
 	{ title: "Appointments", icon: icons.bookmark, href: "/appointments" },
 	{ title: "Schedule", icon: icons.calendar, href: "/schedule" },
 	{ title: "Clients", icon: icons.clients, href: "/clients" },

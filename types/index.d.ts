@@ -101,7 +101,7 @@ declare type UpcomingScheduleSubTab =
 declare type ModifyScheduleSubTab = "Information" | "Slot length" | null;
 
 declare type NavTabsTitles =
-	| "Dashboard"
+	| "Home"
 	| "Appointments"
 	| "Schedule"
 	| "Clients"

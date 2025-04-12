@@ -1,5 +1,7 @@
 "use client";
+import { icons, images } from "@/constants";
 import { DashboardTabs } from "@/constants/dashboard-index";
+import { useCollapseSidebar } from "@/hooks/layout/use-collapse-sidebar";
 import { cn } from "@/lib/utils";
 import { NavTabsTitles } from "@/types";
 import { Loader } from "lucide-react";
@@ -11,6 +13,10 @@ import React, { useEffect, useState } from "react";
 const NavTabs = () => {
 	const pathName = usePathname();
 
+	const { collapse, toggleCollapse } = useCollapseSidebar();
+
+	const [showCollapser, setShowCollapser] = useState<boolean>(false);
+
 	const [isCLicked, setIsClicked] = useState<boolean>(false);
 	const [cLickedTitle, setClickedTitle] = useState<NavTabsTitles | null>(null);
 
@@ -19,7 +25,62 @@ const NavTabs = () => {
 	}, [pathName]);
 
 	return (
-		<div className='h-full flex flex-col justify-start items-start gap-y-[16px] flex-grow border-b border-b-zinc-800 py-[40px] px-6 overflow-y-scroll hide-scrollbar'>
+		<div
+			className={cn(
+				"flex flex-col gap-2 flex-grow overflow-y-scroll hide-scrollbar"
+			)}
+		>
+			{/* <div className='border w-full px-2'></div> */}
+
+			<Link
+				key={"Home"}
+				href={"/dashboard"}
+				onClick={() => {
+					setIsClicked(true);
+					setClickedTitle("Home");
+				}}
+				className={cn(
+					"flex items-center group w-full py-4 px-5 rounded-full",
+					"transition-all duration-200 ease-in-out",
+					"",
+					pathName.includes("/dashboard")
+						? "bg-zinc-950 cursor-default"
+						: "hover:bg-zinc-950/50 "
+				)}
+			>
+				<div className='flex items-center gap-4'>
+					{isCLicked === true &&
+					cLickedTitle === "Home" &&
+					!pathName.includes("/dashboard") ? (
+						<Loader className='inline stroke-1 dc-icon animate-spin' />
+					) : (
+						<Image
+							src={icons.home}
+							alt=''
+							className={cn(
+								"object-cover object-center size-[24px] -translate-x-[1px]",
+								"transition-all duration-200 ease-in-out",
+								pathName.includes("/dashboard")
+									? "opacity-100"
+									: "opacity-50 group-hover:opacity-100"
+							)}
+						/>
+					)}
+					<p
+						className={cn(
+							"tab-link-text",
+							"transition-all duration-200 ease-in-out",
+							pathName.includes("/dashboard")
+								? "text-white"
+								: "text-zinc-500 group-hover:text-white"
+						)}
+					>
+						Home
+					</p>
+				</div>
+			</Link>
+
+			{/*  */}
 			{DashboardTabs.map((tab) => (
 				<Link
 					key={tab.title}
@@ -29,15 +90,15 @@ const NavTabs = () => {
 						setClickedTitle(tab.title);
 					}}
 					className={cn(
-						"flex items-center group w-[240px]",
+						"flex items-center group w-full py-4 px-5 rounded-full",
 						"transition-all duration-200 ease-in-out",
-						"h-[56px] border rounded-[16px] px-5",
+						"hover:bg-zinc-950/50",
 						pathName.includes(tab.href)
-							? "border-white/90 cursor-default"
-							: "border-zinc-800 hover:border-white/90"
+							? "bg-zinc-950 cursor-default"
+							: "bg-transparent "
 					)}
 				>
-					<div className='flex items-center gap-6'>
+					<div className='flex items-center gap-4'>
 						{isCLicked === true &&
 						cLickedTitle === tab.title &&
 						!pathName.includes(tab.href) ? (
@@ -47,17 +108,17 @@ const NavTabs = () => {
 								src={tab.icon}
 								alt=''
 								className={cn(
-									"object-cover object-center size-[16px]",
+									"object-cover object-center size-[20px]",
 									"transition-all duration-200 ease-in-out",
 									pathName.includes(tab.href)
 										? "opacity-100"
-										: "opacity-20 group-hover:opacity-100"
+										: "opacity-50 group-hover:opacity-100"
 								)}
 							/>
 						)}
 						<p
 							className={cn(
-								"b-text",
+								"tab-link-text",
 								"transition-all duration-200 ease-in-out",
 								pathName.includes(tab.href)
 									? "text-white"

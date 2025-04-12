@@ -1,72 +1,54 @@
-import { getCurrent } from "@/app/actions";
-import { icons, images } from "@/constants";
-import { DashboardTabs } from "@/constants/dashboard-index";
-import { cn } from "@/lib/utils";
-import { ChevronRight } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import React from "react";
+"use client";
+import { useCurrent } from "@/mutations/auth-feature/use-current-user";
 import NavTabs from "./nav-tabs";
+import { useCollapseSidebar } from "@/hooks/layout/use-collapse-sidebar";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
 
-const DesktopSidebar = async () => {
-	const user = await getCurrent();
+const DesktopSidebar = () => {
+	const { data: user } = useCurrent();
+
+	const { collapse, toggleCollapse } = useCollapseSidebar();
 
 	return (
-		<div className='min-h-screen flex flex-col justify-between border-r border-r-zinc-800 min-w-[320px]'>
+		<div className='h-screen overflow-hidden pt-[24px] '>
 			{/* logo */}
-			<div className='pt-[32px] pb-[28px] flex items-center px-6 gap-[16px] h-[88px] border-b border-b-zinc-800'>
-				<div className='select-none border-[0.5px] border-white h-[44px] w-[44px] rounded-full flex justify-center items-center'>
-					<p className='text-white font-branch'>Mt.</p>
+			<motion.div
+				initial={{ width: 60, paddingLeft: 0 }}
+				animate={{ width: collapse === false ? 260 : 72, paddingLeft: 20 }}
+				transition={{ duration: 0.3, ease: "easeInOut" }}
+				className={cn(
+					"flex items-center h-[60px] bg-zinc-950 rounded-[40px] overflow-hidden origin-left"
+				)}
+			>
+				<div className='flex origin-left items-center overflow-hidden'>
+					<div className='select-none border-[1px] border-white/70 h-[28px] w-[28px] rounded-full flex justify-center items-center origin-left'>
+						<p className='text-white font-branch text-[12px]'>Mt</p>
+					</div>
+					<AnimatePresence>
+						{collapse === false && (
+							<motion.p
+								initial={{ width: 0, opacity: 0 }}
+								animate={{
+									width: "auto",
+									opacity: 1,
+									transition: { delay: 0.3 },
+								}}
+								exit={{ width: 0, opacity: 0 }}
+								transition={{ duration: 0.3, ease: "easeInOut" }}
+								className='text-white font-branch text-[16px] tracking-wider whitespace-nowrap origin-left'
+							>
+								&nbsp;&nbsp;&nbsp;&nbsp;Modern Therapist&nbsp;
+							</motion.p>
+						)}
+					</AnimatePresence>
 				</div>
-				<div className=''>
-					<p className='font-branch text-white text-lg tracking-wide'>
-						Modern Therapist
-					</p>
-					<p className='font-mona text-zinc-500 text-sm tracking-wide'>
-						Admin side management
-					</p>
-				</div>
-			</div>
+			</motion.div>
 
 			{/* tabs */}
-			<NavTabs />
-
-			{/* account */}
-			<div>
-				{/* acc info */}
-				<Link
-					href={"/profile"}
-					className={cn(
-						"flex items-center gap-[24px]",
-						"transition-colors duration-300 ease-in-out",
-						"pt-[44px] pb-[32px] hover:bg-white/[0.03] px-6"
-					)}
-				>
-					<div className='flex items-center gap-[16px]'>
-						<div className=''>
-							<Image
-								src={images.kshitij}
-								alt=''
-								className='h-[40px] w-[40px] object-cover object-center rounded-full'
-							/>
-						</div>
-						<div className=''>
-							<div className='flex items-center'>
-								<p className='text-white leading-none font-mona text-sm tracking-wide font-light capitalize'>
-									{user?.name} Pantawane
-								</p>
-								{<Image
-									src={icons.blueTick}
-									alt=''
-									className='object-cover object-center size-[20px]'
-								/>}
-							</div>
-							<p className='leading-none font-mona text-sm tracking-wide font-light text-zinc-500 mt-1'>
-								{user?.email}
-							</p>
-						</div>
-					</div>
-				</Link>
+			<div className='flex flex-col flex-grow max-h-[calc(100svh-40px-40px-96px)] mt-[32px]'>
+				<NavTabs />
 			</div>
 		</div>
 	);

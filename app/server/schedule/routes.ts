@@ -533,6 +533,13 @@ const app = new Hono()
 					(result) => result.documents?.map((doc) => doc.$id) || []
 				);
 
+				if (documentIds.length === 0) {
+					return c.json({
+						success: true,
+						message: "Nothing to clean",
+					});
+				}
+
 				const deletePromises = documentIds.map(async (id) => {
 					await databases.deleteDocument(DATABASE_ID, SCHEDULE_CID, id);
 				});
