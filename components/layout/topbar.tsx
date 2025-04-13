@@ -1,11 +1,11 @@
 "use client";
 import { images } from "@/constants";
 import { getDateString, getTimeString } from "@/lib/utils";
-import { Info } from "lucide-react";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface TopbarProps {
 	data: { name: string };
@@ -13,6 +13,19 @@ interface TopbarProps {
 
 const Topbar = ({ data }: TopbarProps) => {
 	const pathName = usePathname();
+
+	const [isHidden, setIsHidden] = useState(false);
+	const lastYRef = useRef(0);
+	const { scrollY } = useScroll();
+
+	useMotionValueEvent(scrollY, "change", (y) => {
+		const difference = y - lastYRef.current;
+		if (Math.abs(difference) > 50) {
+			setIsHidden(difference > 0);
+
+			lastYRef.current = y;
+		}
+	});
 
 	const [timeString, setTimeString] = useState("");
 	const [dateString, setDateString] = useState("");
@@ -28,54 +41,56 @@ const Topbar = ({ data }: TopbarProps) => {
 	}, []);
 
 	return (
-		<div className='min-h-[88px] h-[88px] border-b border-b-zinc-800 flex justify-between items-center pl-[32px] pr-[52px]'>
-			{/* left */}
-			<div className='w-full'>
-				<div className='flex items-center gap-[20px]'>
-					<div className=''>
-						<Image
-							src={images.kshitij}
-							alt=''
-							className='h-[44px] w-[44px] object-cover object-center rounded-full'
-						/>
-					</div>
-					<div className=''>
-						<div className='flex items-center'>
-							<p className='text-white b-text capitalize'>Hi, {data.name}!</p>
+		<motion.div
+			animate={isHidden ? "hidden" : "visible"}
+			transition={{ duration: 0.2 }}
+			variants={{ hidden: { y: "-100%" }, visible: { y: "0%" } }}
+			className='h-[60px] top-[24px] left-0 pl-[20px] pr-[52px]'
+		>
+			<div className='h-[60px] bg-zinc-950 rounded-full flex justify-between items-center pl-[12px] pr-[12px] fixed top-[24px] left-0 w-full'>
+				{/* left */}
+				<div className='w-full'>
+					<div className='flex items-center gap-[20px]'>
+						<div className=''>
+							<Image
+								src={images.kshitij}
+								alt=''
+								className='h-[40px] w-[40px] object-cover object-center rounded-full'
+							/>
 						</div>
-						<p className=' b-text text-zinc-500'>
-							Welcome back to Modern Therapist{" "}
-							<span className='text-white/50'>👋🏻</span>
+						<div className=''>
+							<div className='flex items-center'>
+								<p className='text-white text-[16px] font-mona tracking-wide capitalize -translate-y-[1px]'>
+									Hi, {data.name}!
+									<span className='opacity-90 text-[20px]'>&nbsp;&nbsp;👋🏻</span>
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				{/* right  */}
+				<div className='flex items-center gap-8'>
+					<div className='flex gap-8'>
+						<p className='b-text text-zinc-500 whitespace-nowrap'>
+							{timeString}
+						</p>
+						<p className='b-text text-zinc-500 whitespace-nowrap capitalize'>
+							{dateString}.
 						</p>
 					</div>
+
+					<Link
+						href={"/"}
+						className='border border-zinc-800 hover:border-zinc-300 h-[44px] flex justify-center items-center w-[112px] rounded-full transition-colors duration-200 ease-in-out'
+					>
+						<p className='leading-none text-white font-mona text-[16px]'>
+							Support
+						</p>
+					</Link>
 				</div>
 			</div>
-
-			{/* right  */}
-			<div className='flex items-center gap-10'>
-				<div className='flex flex-col justify-end items-end'>
-					<p className='b-text text-white whitespace-nowrap'>{timeString}</p>
-					<p className='b-text text-white/40 whitespace-nowrap capitalize'>
-						{dateString}
-					</p>
-				</div>
-
-				<Link
-					href={"/"}
-					className='border border-zinc-800 hover:border-zinc-300 bg-black h-[44px] flex justify-center items-center w-[112px] rounded-[8px] transition-colors duration-200 ease-in-out'
-				>
-					<p className='leading-none text-white font-mona font-medium text-[16px]'>
-						Support
-					</p>
-				</Link>
-				<Link
-					href={"/"}
-					className=''
-				>
-					<Info className='text-white' />
-				</Link>
-			</div>
-		</div>
+		</motion.div>
 	);
 };
 

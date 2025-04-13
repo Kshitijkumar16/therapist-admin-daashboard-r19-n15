@@ -1,8 +1,8 @@
 import DesktopSidebar from "@/components/layout/desktop-sidebar";
-import Topbar from "@/components/layout/topbar";
 import React from "react";
 import { getCurrent } from "../actions";
 import { redirect } from "next/navigation";
+import SidebarPadding from "@/components/layout/sidebar-padding";
 
 const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
 	const user = await getCurrent();
@@ -10,15 +10,14 @@ const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
 	if (!user) redirect("/login");
 
 	return (
-		<div className='flex h-screen'>
-			<div className='pl-[20px] pr-[28px] bg-zinc-950/50'>
+		<div className='flex h-screen relative'>
+			<div className='pl-[20px] pr-[28px] z-0 overflow-hidden fixed left-0 top-0'>
 				<DesktopSidebar />
 			</div>
 
-			<div className='max-h-screen overflow-hidden w-full bg-zinc-950/50'>
-				<div className='overflow-y-scroll max-h-screen py-[40px] hide-scrollbar pl-[32px] pr-[52px]'>
-					{children}
-				</div>
+			<SidebarPadding />
+			<div className='z-10 bg-black py-[24px] hide-scrollbar pl-[20px] pr-[52px] w-full max-h-screen'>
+				<div className='pt-[80px] w-full'>{children}</div>
 			</div>
 		</div>
 	);

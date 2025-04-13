@@ -1,8 +1,11 @@
+import Topbar from "@/components/layout/topbar";
+import ScheduleTopbar from "@/components/schedule/schedule-topbar";
 import SetUpcomingSchedule from "@/components/schedule/upcoming-schedule";
 
 const SchedulePage = () => {
 	return (
-		<div className=''>
+		<div className='relative overflow-hidden'>
+			<ScheduleTopbar />
 			<SetUpcomingSchedule />
 
 			{/* info */}

@@ -29,6 +29,7 @@ export default {
 			colors: {
 				white: "#FBFBFB",
 				black: "#010001",
+
 				chart: {
 					"1": "hsl(var(--chart-1))",
 					"2": "hsl(var(--chart-2))",

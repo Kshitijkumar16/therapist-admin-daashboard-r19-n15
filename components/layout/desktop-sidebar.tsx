@@ -5,6 +5,7 @@ import { useCollapseSidebar } from "@/hooks/layout/use-collapse-sidebar";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { ChevronsLeft } from "lucide-react";
 
 const DesktopSidebar = () => {
 	const { data: user } = useCurrent();
@@ -12,43 +13,85 @@ const DesktopSidebar = () => {
 	const { collapse, toggleCollapse } = useCollapseSidebar();
 
 	return (
-		<div className='h-screen overflow-hidden pt-[24px] '>
+		<div className='max-h-screen min-h-screen overflow-hidden pt-[24px]'>
 			{/* logo */}
 			<motion.div
-				initial={{ width: 60, paddingLeft: 0 }}
-				animate={{ width: collapse === false ? 260 : 72, paddingLeft: 20 }}
+				initial={{ width: 64, paddingLeft: 0 }}
+				animate={{
+					width: collapse === false ? 260 : 64,
+					paddingLeft: 20,
+				}}
 				transition={{ duration: 0.3, ease: "easeInOut" }}
 				className={cn(
 					"flex items-center h-[60px] bg-zinc-950 rounded-[40px] overflow-hidden origin-left"
 				)}
 			>
-				<div className='flex origin-left items-center overflow-hidden'>
-					<div className='select-none border-[1px] border-white/70 h-[28px] w-[28px] rounded-full flex justify-center items-center origin-left'>
-						<p className='text-white font-branch text-[12px]'>Mt</p>
-					</div>
+				<div>
 					<AnimatePresence>
-						{collapse === false && (
-							<motion.p
-								initial={{ width: 0, opacity: 0 }}
-								animate={{
-									width: "auto",
-									opacity: 1,
-									transition: { delay: 0.3 },
-								}}
-								exit={{ width: 0, opacity: 0 }}
+						{collapse === true ? (
+							<motion.div
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								exit={{ opacity: 0 }}
 								transition={{ duration: 0.3, ease: "easeInOut" }}
-								className='text-white font-branch text-[16px] tracking-wider whitespace-nowrap origin-left'
+								className='flex items-center overflow-hidden'
 							>
-								&nbsp;&nbsp;&nbsp;&nbsp;Modern Therapist&nbsp;
-							</motion.p>
+								<p className='font-branch text-white text-[16px]'>Mt.</p>
+							</motion.div>
+						) : (
+							<motion.div
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								exit={{ opacity: 0 }}
+								transition={{ duration: 0.3, ease: "easeInOut" }}
+								className='flex origin-left items-center overflow-hidden'
+							>
+								<div className='select-none border-[1px] border-white/70 h-[28px] w-[28px] rounded-full flex justify-center items-center origin-left'>
+									<p className='text-white font-branch text-[12px]'>Mt</p>
+								</div>
+								<AnimatePresence>
+									{collapse === false && (
+										<motion.p
+											initial={{ width: 0, opacity: 0 }}
+											animate={{
+												width: "auto",
+												opacity: 1,
+												transition: { delay: 0.3 },
+											}}
+											exit={{ width: 0, opacity: 0 }}
+											transition={{ duration: 0.3, ease: "easeInOut" }}
+											className='text-white font-branch text-[16px] tracking-wider whitespace-nowrap origin-left'
+										>
+											&nbsp;&nbsp;&nbsp;&nbsp;Modern Therapist&nbsp;
+										</motion.p>
+									)}
+								</AnimatePresence>
+							</motion.div>
 						)}
 					</AnimatePresence>
 				</div>
 			</motion.div>
 
 			{/* tabs */}
-			<div className='flex flex-col flex-grow max-h-[calc(100svh-40px-40px-96px)] mt-[32px]'>
+			<div className='flex flex-col flex-grow max-h-[calc(100svh-40px-40px-96px)] mt-[32px] '>
 				<NavTabs />
+			</div>
+
+			<div className='flex flex-grow pb-8 flex-col  h-full justify-end items-end'>
+				<button
+					onClick={() => {
+						toggleCollapse();
+					}}
+					className=''
+				>
+					<ChevronsLeft
+						className={cn(
+							"text-white",
+							collapse === true && "rotate-180",
+							"transition-all duration-300 ease-in-out"
+						)}
+					/>
+				</button>
 			</div>
 		</div>
 	);
