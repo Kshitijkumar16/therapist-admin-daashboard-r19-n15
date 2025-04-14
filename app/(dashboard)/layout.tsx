@@ -11,12 +11,12 @@ const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
 
 	return (
 		<div className='flex h-screen relative'>
-			<div className='pl-[20px] pr-[28px] z-0 overflow-hidden fixed left-0 top-0'>
+			<div className='pl-[20px] z-0 overflow-hidden fixed left-0 top-0'>
 				<DesktopSidebar />
 			</div>
 
 			<SidebarPadding />
-			<div className='z-10 bg-black py-[24px] hide-scrollbar pl-[20px] pr-[52px] w-full max-h-screen'>
+			<div className='z-10 bg-black py-[24px] hide-scrollbar pr-[52px] w-full max-h-screen'>
 				<div className='pt-[80px] w-full'>{children}</div>
 			</div>
 		</div>

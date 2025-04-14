@@ -26,11 +26,7 @@ const NavTabs = () => {
 	}, [pathName]);
 
 	return (
-		<div
-			className={cn(
-				"flex flex-col gap-2 flex-grow overflow-y-scroll hide-scrollbar"
-			)}
-		>
+		<div className={cn("flex flex-col gap-2 bg-zinc-950 rounded-t-[24px] pt-[12px]")}>
 			<Link
 				key={"Home"}
 				href={"/dashboard"}
@@ -42,9 +38,7 @@ const NavTabs = () => {
 					"flex items-center group w-full py-4 rounded-full",
 					"transition-all duration-200 ease-in-out",
 					"",
-					pathName.includes("/dashboard")
-						? "bg-zinc-950 cursor-default"
-						: "hover:bg-zinc-950/50 "
+					pathName.includes("/dashboard") && "cursor-default"
 				)}
 			>
 				<motion.div
@@ -104,12 +98,10 @@ const NavTabs = () => {
 						setClickedTitle(tab.title);
 					}}
 					className={cn(
-						"flex items-center group w-full py-4 rounded-full",
+						"flex items-center group w-full py-5 rounded-full",
 						"transition-all duration-200 ease-in-out",
 						"",
-						pathName.includes(tab.href)
-							? "bg-zinc-950 cursor-default"
-							: "hover:bg-zinc-950/50 "
+						pathName.includes(tab.href) && "cursor-default"
 					)}
 				>
 					<motion.div
@@ -133,7 +125,7 @@ const NavTabs = () => {
 									"transition-all duration-200 ease-in-out",
 									pathName.includes(tab.href)
 										? "opacity-100"
-										: "opacity-50 group-hover:opacity-100"
+										: "opacity-25 group-hover:opacity-100"
 								)}
 							/>
 						)}
