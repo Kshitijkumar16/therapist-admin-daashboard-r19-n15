@@ -51,7 +51,7 @@ const DashboardTopbar = ({ name }: Props) => {
 			className='fixed top-[24px] left-0 w-full h-[60px] pl-[20px] pr-[52px] flex items-center justify-end z-[999]'
 		>
 			<motion.div
-				initial={{ width: 60, paddingLeft: 0 }}
+				initial={{ width: 284, paddingLeft: 20 }}
 				animate={{ width: collapse === false ? 284 : 48, paddingLeft: 20 }}
 				transition={{ duration: 0.3, ease: "easeInOut" }}
 				className=''

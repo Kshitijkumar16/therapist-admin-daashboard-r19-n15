@@ -69,7 +69,13 @@ const UpcomingSchedule = () => {
 
 	// filling off-days in Set
 	useEffect(() => {
-		if (offDaysApiPending === true || !fetchedOffdaysArr) return;
+		if (
+			offDaysApiPending === true ||
+			!fetchedOffdaysArr ||
+			!weekArr ||
+			weekArr.length < 1
+		)
+			return;
 
 		const offDays = new Set<string>();
 		fetchedOffdaysArr?.documents.forEach((day) => {
@@ -104,7 +110,7 @@ const UpcomingSchedule = () => {
 	}, [weekArr, offDaysApiPending, fetchedOffdaysArr]);
 
 	return (
-		<div className='dc-container group'>
+		<div className='dc-container group bg-zinc-950'>
 			{/* top line */}
 			<div className='dc-header w-full'>
 				<div className='dc-icon-div'>

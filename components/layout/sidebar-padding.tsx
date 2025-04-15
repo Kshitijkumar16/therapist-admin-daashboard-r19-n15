@@ -8,8 +8,8 @@ const SidebarPadding = () => {
 
 	return (
 		<motion.div
-			initial={{ width: 96, paddingLeft: 20 }}
-			animate={{ width: collapse === false ? 360 :112, paddingLeft: 20 }}
+			initial={{ width: 360, paddingLeft: 20 }}
+			animate={{ width: collapse === false ? 360 :124, paddingLeft: 20 }}
 			transition={{ duration: 0.3, ease: "easeInOut" }}
 			className=''
 		></motion.div>

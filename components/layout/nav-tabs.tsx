@@ -14,9 +14,7 @@ import React, { useEffect, useState } from "react";
 const NavTabs = () => {
 	const pathName = usePathname();
 
-	const { collapse, toggleCollapse } = useCollapseSidebar();
-
-	const [showCollapser, setShowCollapser] = useState<boolean>(false);
+	const { collapse } = useCollapseSidebar();
 
 	const [isCLicked, setIsClicked] = useState<boolean>(false);
 	const [cLickedTitle, setClickedTitle] = useState<NavTabsTitles | null>(null);
@@ -26,7 +24,22 @@ const NavTabs = () => {
 	}, [pathName]);
 
 	return (
-		<div className={cn("flex flex-col gap-2 bg-zinc-950 rounded-t-[24px] pt-[12px]")}>
+		<motion.div
+			animate={collapse === true ? "collapsed" : "full"}
+			variants={{
+				collapsed: {
+					borderRadius: "999px",
+					transition: { duration: 0.5, delay: 0.3, ease: "easeInOut" },
+				},
+				full: {
+					borderRadius: "24px",
+					transition: { duration: 0 },
+				},
+			}}
+			className={cn(
+				"flex flex-col bg-zinc-950 overflow-y-scroll hide-scrollbar py-[8px]"
+			)}
+		>
 			<Link
 				key={"Home"}
 				href={"/dashboard"}
@@ -35,24 +48,22 @@ const NavTabs = () => {
 					setClickedTitle("Home");
 				}}
 				className={cn(
-					"flex items-center group w-full py-4 rounded-full",
+					"flex items-center group w-full rounded-full",
 					"transition-all duration-200 ease-in-out",
-					"",
+					"pl-5 py-4",
 					pathName.includes("/dashboard") && "cursor-default"
 				)}
 			>
 				<motion.div
-					initial={{ paddingLeft: 20, marginLeft: 0 }}
 					animate={{
-						paddingLeft: collapse === true ? 20 : 20,
 						maxWidth: collapse === true ? "60px" : "auto",
 					}}
-					className='flex items-center gap-4'
+					className='flex items-center'
 				>
 					{isCLicked === true &&
 					cLickedTitle === "Home" &&
 					!pathName.includes("/dashboard") ? (
-						<Loader className='inline stroke-1 dc-icon animate-spin' />
+						<Loader className='inline stroke-1 dc-icon animate-spin mr-1' />
 					) : (
 						<Image
 							src={icons.home}
@@ -62,14 +73,14 @@ const NavTabs = () => {
 								"transition-all duration-200 ease-in-out",
 								pathName.includes("/dashboard")
 									? "opacity-100"
-									: "opacity-50 group-hover:opacity-100"
+									: "opacity-30 group-hover:opacity-100"
 							)}
 						/>
 					)}
 					<AnimatePresence>
 						{collapse === false && (
 							<motion.p
-								initial={{ width: 0, opacity: 0 }}
+								initial={{ width: "240px", opacity: 0 }}
 								animate={{ width: "auto", opacity: 1 }}
 								exit={{ width: 0, opacity: 0 }}
 								transition={{ duration: 0.3, ease: "easeInOut" }}
@@ -81,7 +92,7 @@ const NavTabs = () => {
 										: "text-zinc-500 group-hover:text-white"
 								)}
 							>
-								Home
+								&nbsp;&nbsp;&nbsp;&nbsp;Home
 							</motion.p>
 						)}
 					</AnimatePresence>
@@ -100,22 +111,20 @@ const NavTabs = () => {
 					className={cn(
 						"flex items-center group w-full py-5 rounded-full",
 						"transition-all duration-200 ease-in-out",
-						"",
+						"pl-5",
 						pathName.includes(tab.href) && "cursor-default"
 					)}
 				>
 					<motion.div
-						initial={{ paddingLeft: 20, marginLeft: 0 }}
 						animate={{
-							paddingLeft: collapse === true ? 20 : 20,
 							maxWidth: collapse === true ? "60px" : "auto",
 						}}
-						className='flex items-center gap-4'
+						className='flex items-center'
 					>
 						{isCLicked === true &&
 						cLickedTitle === tab.title &&
 						!pathName.includes(tab.href) ? (
-							<Loader className='inline stroke-1 dc-icon animate-spin' />
+							<Loader className='inline stroke-1 dc-icon animate-spin mr-1' />
 						) : (
 							<Image
 								src={tab.icon}
@@ -132,7 +141,7 @@ const NavTabs = () => {
 						<AnimatePresence>
 							{collapse === false && (
 								<motion.p
-									initial={{ width: 0, opacity: 0 }}
+									initial={{ width: "240px", opacity: 0 }}
 									animate={{ width: "auto", opacity: 1 }}
 									exit={{ width: 0, opacity: 0 }}
 									transition={{ duration: 0.3, ease: "easeInOut" }}
@@ -144,14 +153,14 @@ const NavTabs = () => {
 											: "text-zinc-500 group-hover:text-white"
 									)}
 								>
-									{tab.title}
+									&nbsp;&nbsp;&nbsp;&nbsp;{tab.title}
 								</motion.p>
 							)}
 						</AnimatePresence>
 					</motion.div>
 				</Link>
 			))}
-		</div>
+		</motion.div>
 	);
 };
 

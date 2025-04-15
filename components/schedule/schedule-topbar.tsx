@@ -47,9 +47,10 @@ const ScheduleTopbar = () => {
 			className='fixed top-[24px] left-0 w-full h-[60px] pl-[20px] pr-[52px] flex items-center justify-end z-[999]'
 		>
 			<motion.div
-				initial={{ width: 60, paddingLeft: 0 }}
-				animate={{ width: collapse === false ? 354 : 100, paddingLeft: 20 }}
+				initial={{ width: 324, paddingLeft: 20 }}
+				animate={{ width: collapse === false ? 324 : 96, paddingLeft: 20 }}
 				transition={{ duration: 0.3, ease: "easeInOut" }}
+				className=''
 			></motion.div>
 
 			<div className='bg-zinc-950 flex items-center flex-grow h-full rounded-full px-3 w-full'>
