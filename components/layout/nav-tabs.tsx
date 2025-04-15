@@ -50,7 +50,7 @@ const NavTabs = () => {
 				className={cn(
 					"flex items-center group w-full rounded-full",
 					"transition-all duration-200 ease-in-out",
-					"pl-5 py-4",
+					"pl-5 py-3",
 					pathName.includes("/dashboard") && "cursor-default"
 				)}
 			>
@@ -109,7 +109,7 @@ const NavTabs = () => {
 						setClickedTitle(tab.title);
 					}}
 					className={cn(
-						"flex items-center group w-full py-5 rounded-full",
+						"flex items-center group w-full py-4 rounded-full",
 						"transition-all duration-200 ease-in-out",
 						"pl-5",
 						pathName.includes(tab.href) && "cursor-default"

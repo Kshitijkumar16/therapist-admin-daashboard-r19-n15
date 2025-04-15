@@ -13,7 +13,7 @@ const DashboardPage = async () => {
 	return (
 		<div>
 			<DashboardTopBar name={user?.name} />
-			<div className='space-y-[40px]'>
+			<div className='space-y-[40px] h-[200svh]'>
 				<div className='flex flex-wrap gap-[40px] justify-between'>
 					<TodaysAppointments />
 					<TimeTracker />

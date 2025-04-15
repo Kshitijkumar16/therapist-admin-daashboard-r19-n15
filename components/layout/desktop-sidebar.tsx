@@ -31,7 +31,7 @@ const DesktopSidebar = () => {
 
 	return (
 		<div className='max-h-[calc(100svh-20px)] min-h-[calc(100svh-20px)] flex flex-col justify-between pt-[24px] w-full max-w-[240px]'>
-			<div>
+			<div className=''>
 				{/* logo */}
 				<motion.div
 					initial={{ width: 64, paddingLeft: 0 }}
@@ -41,7 +41,7 @@ const DesktopSidebar = () => {
 					}}
 					transition={{ duration: 0.3, ease: "easeInOut" }}
 					className={cn(
-						"flex items-center h-[60px] bg-zinc-950 rounded-[40px] origin-left"
+						"flex items-center h-[52px] bg-zinc-950 rounded-[40px] origin-left"
 					)}
 				>
 					<div>
@@ -64,8 +64,8 @@ const DesktopSidebar = () => {
 									transition={{ duration: 0.3, ease: "easeInOut" }}
 									className='flex origin-left items-center'
 								>
-									<div className='select-none border-[1px] border-white/70 h-[28px] w-[28px] rounded-full flex justify-center items-center origin-left'>
-										<p className='text-white font-branch text-[12px]'>Mt</p>
+									<div className='select-none border-[1px] border-white/70 h-[24px] w-[24px] rounded-full flex justify-center items-center origin-left'>
+										<p className='text-white font-branch text-[10px]'>Mt</p>
 									</div>
 									<AnimatePresence>
 										{collapse === false && (
@@ -104,7 +104,7 @@ const DesktopSidebar = () => {
 						<Link
 							href={"/profile"}
 							className={cn(
-								"w-full group/profile px-5 py-5",
+								"w-full group/profile px-5 py-4",
 								pathName.includes("/profile") ? "cursor-default" : ""
 							)}
 						>
@@ -160,22 +160,21 @@ const DesktopSidebar = () => {
 
 				{/*  */}
 				<div className='flex items-center mt-4'>
-					<Tooltip message={collapse === true ? "Expand" : "Collapse"}>
-						<button
-							onClick={() => {
-								toggleCollapse();
-							}}
-							className='flex w-[60px] focus:ring-transparent justify-center items-center rounded-full'
-						>
-							<ChevronsLeft
-								className={cn(
-									"text-zinc-600 stroke-1 size-[28px] hover:text-white",
-									collapse === true && "rotate-180",
-									"transition-all duration-300 ease-in-out"
-								)}
-							/>
-						</button>
-					</Tooltip>
+					<button
+						onClick={() => {
+							toggleCollapse();
+						}}
+						className='flex w-[60px] focus:ring-transparent justify-center items-center rounded-full'
+					>
+						<ChevronsLeft
+							className={cn(
+								"text-zinc-600 stroke-1 size-[28px] hover:text-white",
+								collapse === true && "rotate-180",
+								"transition-all duration-300 ease-in-out"
+							)}
+						/>
+					</button>
+
 					<AnimatePresence>
 						{collapse === false && (
 							<motion.div
@@ -196,13 +195,15 @@ const DesktopSidebar = () => {
 									</Tooltip>
 								</div>
 								<div className='flex justify-end'>
-									<Link
-										href={"/docs"}
-										target='_blank'
-										className='flex items-center gap-2 group/docs'
-									>
-										<Info className='text-zinc-600 stroke-1 group-hover/docs:text-white size-[20px] transition-colors duration-300 ease-in-out' />
-									</Link>
+									<Tooltip message="Docs, support, more...">
+										<Link
+											href={"/docs"}
+											target='_blank'
+											className='flex items-center gap-2 group/docs'
+										>
+											<Info className='text-zinc-600 stroke-1 group-hover/docs:text-white size-[20px] transition-colors duration-300 ease-in-out' />
+										</Link>
+									</Tooltip>
 								</div>
 							</motion.div>
 						)}
