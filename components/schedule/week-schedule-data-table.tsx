@@ -27,18 +27,16 @@ const WeekScheduleData = ({
 	const { data: user, isPending: userPending } = useCurrent();
 
 	return (
-		<div className='border border-zinc-800 rounded-[8px] overflow-hidden overflow-x-scroll hide-scrollbar'>
-			<div className='flex border-b border-b-zinc-800 px-7 py-3 min-w-[1100px] justify-between w-full'>
-				<p className='flex s-text'>Date & status</p>
+		<div className='border border-zinc-800 rounded-[8px] overflow-hidden overflow-x-scroll hide-scrollbar 2xl:max-w-full max-w-[1088px]'>
+			<div className='flex border-b border-b-zinc-800 px-7 py-3 justify-between w-full min-w-[1100px]'>
+				<p className='flex s-text whitespace-nowrap'>Date & status</p>
 				<div className='flex gap-7 min-w-[700px] overflow-hidden'>
 					<div className='flex gap-7'>
 						<p className='s-text min-w-[308px]'>Schedule</p>
 						<p className='s-text min-w-[136px]'>Status</p>
 						<p className='s-text min-w-[176px]'>Patient</p>
 					</div>
-					<div className='w-[80px] flex justify-center'>
-						<MoreHorizontal className='text-black select-none' />
-					</div>
+					<div className='w-[80px]'></div>
 				</div>
 			</div>
 

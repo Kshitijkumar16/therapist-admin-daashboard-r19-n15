@@ -5,12 +5,22 @@ import { useCollapseSidebar } from "@/hooks/layout/use-collapse-sidebar";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { ChevronsLeft, Info } from "lucide-react";
+import {
+	ChevronsLeft,
+	FileQuestion,
+	Info,
+	Laptop,
+	LinkIcon,
+	MessageCircleQuestionIcon,
+	Package,
+	ShieldQuestion,
+} from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { icons, images } from "@/constants";
 import { Dhurjati } from "next/font/google";
 import { usePathname } from "next/navigation";
+import Tooltip from "../ui/tooltip";
 
 const DesktopSidebar = () => {
 	const { data: user } = useCurrent();
@@ -20,7 +30,7 @@ const DesktopSidebar = () => {
 	const pathName = usePathname();
 
 	return (
-		<div className='max-h-[calc(100svh-20px)] min-h-[calc(100svh-20px)] flex flex-col justify-between overflow-hidden pt-[24px] w-full max-w-[240px]'>
+		<div className='max-h-[calc(100svh-20px)] min-h-[calc(100svh-20px)] flex flex-col justify-between pt-[24px] w-full max-w-[240px]'>
 			<div>
 				{/* logo */}
 				<motion.div
@@ -31,7 +41,7 @@ const DesktopSidebar = () => {
 					}}
 					transition={{ duration: 0.3, ease: "easeInOut" }}
 					className={cn(
-						"flex items-center h-[60px] bg-zinc-950 rounded-[40px] overflow-hidden origin-left"
+						"flex items-center h-[60px] bg-zinc-950 rounded-[40px] origin-left"
 					)}
 				>
 					<div>
@@ -42,7 +52,7 @@ const DesktopSidebar = () => {
 									animate={{ opacity: 1 }}
 									exit={{ opacity: 0 }}
 									transition={{ duration: 0.3, ease: "easeInOut" }}
-									className='flex items-center overflow-hidden'
+									className='flex items-center '
 								>
 									<p className='font-branch text-white text-[16px]'>Mt.</p>
 								</motion.div>
@@ -52,7 +62,7 @@ const DesktopSidebar = () => {
 									animate={{ opacity: 1 }}
 									exit={{ opacity: 0 }}
 									transition={{ duration: 0.3, ease: "easeInOut" }}
-									className='flex origin-left items-center overflow-hidden'
+									className='flex origin-left items-center'
 								>
 									<div className='select-none border-[1px] border-white/70 h-[28px] w-[28px] rounded-full flex justify-center items-center origin-left'>
 										<p className='text-white font-branch text-[12px]'>Mt</p>
@@ -68,7 +78,7 @@ const DesktopSidebar = () => {
 												}}
 												exit={{ width: 0, opacity: 0 }}
 												transition={{ duration: 0.3, ease: "easeInOut" }}
-												className='text-white font-branch text-[16px] tracking-wider whitespace-nowrap origin-left'
+												className='text-white font-branch text-[16px] tracking-wider overflow-hidden whitespace-nowrap origin-left'
 											>
 												&nbsp;&nbsp;&nbsp;Modern Therapist&nbsp;
 											</motion.p>
@@ -90,11 +100,11 @@ const DesktopSidebar = () => {
 			<div className=''>
 				{/*  */}
 				<div className='flex flex-col h-full justify-end items-center'>
-					<div className='flex flex-col w-full px-5 py-5 bg-zinc-950 rounded-full'>
+					<div className='flex flex-col w-full bg-zinc-950 rounded-full'>
 						<Link
 							href={"/profile"}
 							className={cn(
-								"w-full group/profile",
+								"w-full group/profile px-5 py-5",
 								pathName.includes("/profile") ? "cursor-default" : ""
 							)}
 						>
@@ -103,11 +113,11 @@ const DesktopSidebar = () => {
 									src={images.kshitij}
 									alt=''
 									className={cn(
-										"h-[24px] w-[24px] rounded-full border group-hover/profile:border-white",
+										"h-[24px] w-[24px] rounded-full border ",
 										"transition-colors duration-300 ease-in-out",
 										pathName.includes("/profile")
 											? "border-white"
-											: "border-transparent"
+											: "border-transparent group-hover/profile:border-white"
 									)}
 								></Image>
 								<AnimatePresence>
@@ -128,7 +138,7 @@ const DesktopSidebar = () => {
 													"transition-colors duration-300 ease-in-out",
 													pathName.includes("/profile")
 														? "text-white"
-														: "text-zinc-500"
+														: "text-zinc-500 group-hover/profile:text-white"
 												)}
 											>
 												&nbsp;&nbsp;&nbsp;&nbsp;{user?.name} Pantawane
@@ -149,30 +159,53 @@ const DesktopSidebar = () => {
 				</div>
 
 				{/*  */}
-				<div className='flex justify-between items-center mt-4'>
-					<button
-						onClick={() => {
-							toggleCollapse();
-						}}
-						className='flex w-[60px] justify-center items-center rounded-full'
-					>
-						<ChevronsLeft
-							className={cn(
-								"text-zinc-600 stroke-1 size-[28px] hover:text-white",
-								collapse === true && "rotate-180",
-								"transition-all duration-300 ease-in-out"
-							)}
-						/>
-					</button>
+				<div className='flex items-center mt-4'>
+					<Tooltip message={collapse === true ? "Expand" : "Collapse"}>
+						<button
+							onClick={() => {
+								toggleCollapse();
+							}}
+							className='flex w-[60px] focus:ring-transparent justify-center items-center rounded-full'
+						>
+							<ChevronsLeft
+								className={cn(
+									"text-zinc-600 stroke-1 size-[28px] hover:text-white",
+									collapse === true && "rotate-180",
+									"transition-all duration-300 ease-in-out"
+								)}
+							/>
+						</button>
+					</Tooltip>
 					<AnimatePresence>
 						{collapse === false && (
 							<motion.div
 								initial={{ width: 0, opacity: 0 }}
 								animate={{ width: "auto", opacity: 1 }}
 								exit={{ width: 0, opacity: 0 }}
-								className='pr-5'
+								transition={{ duration: 0.3, ease: "easeInOut" }}
+								className='pr-1 flex justify-between w-full flex-grow'
 							>
-								<Info className='text-zinc-600 size-[20px] stroke-1' />
+								<div>
+									<Tooltip message='Booking site'>
+										<Link
+											href={process.env.NEXT_PUBLIC_CLIENT_SIDE_URL!}
+											target='_blank'
+										>
+											<Laptop className='text-zinc-700 hover:text-white size-[24px] stroke-1 transition-colors duration-300 ease-in-out' />
+										</Link>
+									</Tooltip>
+								</div>
+								<div className='flex justify-end'>
+									<Tooltip message='Docs, support, more...'>
+										<Link
+											href={"/docs"}
+											target='_blank'
+											className='flex items-center gap-2 group/docs'
+										>
+											<Info className='text-zinc-600 stroke-1 group-hover/docs:text-white size-[20px] transition-colors duration-300 ease-in-out' />
+										</Link>
+									</Tooltip>
+								</div>
 							</motion.div>
 						)}
 					</AnimatePresence>

@@ -107,7 +107,7 @@ declare type NavTabsTitles =
 	| "Clients"
 	| "Revenue"
 	| "Team"
-	| "Events"
+	| "Workshops"
 	| "Settings";
 
 declare type ScheduleDrawerType = "create" | "modify";

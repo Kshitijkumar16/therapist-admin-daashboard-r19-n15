@@ -1,32 +1,58 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import * as TooltipPrimitive from "@radix-ui/react-tooltip"
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 
-import { cn } from "@/lib/utils"
+interface TooltipProps {
+	children: React.ReactNode;
+	message: string;
+}
 
-const TooltipProvider = TooltipPrimitive.Provider
+const Tooltip = ({ children, message }: TooltipProps) => {
+	const [showTip, setShowTip] = useState<boolean>(false);
 
-const Tooltip = TooltipPrimitive.Root
+	return (
+		<div className='relative'>
+			<div
+				onPointerEnter={() => {
+					setShowTip(true);
+				}}
+				onPointerLeave={() => {
+					setShowTip(false);
+				}}
+				className=''
+			>
+				{children}
+			</div>
 
-const TooltipTrigger = TooltipPrimitive.Trigger
+			<AnimatePresence>
+				{showTip === true && (
+					<motion.div
+						initial={{ opacity: 0 }}
+						animate={{
+							opacity: 1,
+							transition: {
+								duration: 0.3,
+								ease: "easeInOut",
+								delay: 0.1,
+							},
+						}}
+						exit={{
+							opacity: 0,
+							transition: {
+								duration: 0.2,
+							},
+						}}
+						className='absolute z-50 -top-[44px] left-1/2 -translate-x-1/2'
+					>
+						<p className='text-[12px] font-mona tracking-wide text-zinc-400 border border-zinc-800 px-2 py-1.5 rounded-[8px] bg-zinc-950 whitespace-nowrap'>
+							{message}
+						</p>
+					</motion.div>
+				)}
+			</AnimatePresence>
+		</div>
+	);
+};
 
-const TooltipContent = React.forwardRef<
-  React.ElementRef<typeof TooltipPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>
->(({ className, sideOffset = 4, ...props }, ref) => (
-  <TooltipPrimitive.Portal>
-    <TooltipPrimitive.Content
-      ref={ref}
-      sideOffset={sideOffset}
-      className={cn(
-        "z-50 overflow-hidden rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-        className
-      )}
-      {...props}
-    />
-  </TooltipPrimitive.Portal>
-))
-TooltipContent.displayName = TooltipPrimitive.Content.displayName
-
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }
+export default Tooltip;

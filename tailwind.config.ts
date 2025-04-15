@@ -16,6 +16,7 @@ export default {
 				xmd: "880px",
 				lg: "1024px",
 				xl: "1280px",
+				"14inc": "1440px",
 				"2xl": "1536px",
 			},
 			fontFamily: {
