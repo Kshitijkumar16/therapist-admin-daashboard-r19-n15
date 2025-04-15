@@ -40,12 +40,7 @@ const ScheduleTopbar = () => {
 	const { collapse, toggleCollapse } = useCollapseSidebar();
 
 	return (
-		<motion.div
-			animate={isHidden ? "hidden" : "visible"}
-			transition={{ duration: 0.2 }}
-			variants={{ hidden: { y: "-136%" }, visible: { y: "0%" } }}
-			className='fixed top-[24px] left-0 w-full h-[60px] pl-[20px] pr-[52px] flex items-center justify-end z-[999]'
-		>
+		<div className='fixed top-0 left-0 w-full z-10 pl-[20px] pr-[52px] flex'>
 			<motion.div
 				initial={{ width: 332, paddingLeft: 20 }}
 				animate={{ width: collapse === false ? 332 : 96, paddingLeft: 20 }}
@@ -53,7 +48,12 @@ const ScheduleTopbar = () => {
 				className=''
 			></motion.div>
 
-			<div className='bg-zinc-950 flex items-center flex-grow h-full rounded-full px-3 w-full'>
+			<motion.div
+				animate={isHidden ? "hidden" : "visible"}
+				transition={{ duration: 0.2 }}
+				variants={{ hidden: { y: "-136%" }, visible: { y: "0%" } }}
+				className='bg-zinc-950 flex items-center flex-grow rounded-full px-3 w-full h-[60px] mt-[24px] relative z-[50]'
+			>
 				{/* left */}
 				<div className='w-full'>
 					<div className='flex items-center gap-[20px]'>
@@ -90,8 +90,8 @@ const ScheduleTopbar = () => {
 						</p>
 					</Link>
 				</div>
-			</div>
-		</motion.div>
+			</motion.div>
+		</div>
 	);
 };
 

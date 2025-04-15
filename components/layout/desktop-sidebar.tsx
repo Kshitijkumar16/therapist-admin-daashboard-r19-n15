@@ -196,15 +196,13 @@ const DesktopSidebar = () => {
 									</Tooltip>
 								</div>
 								<div className='flex justify-end'>
-									<Tooltip message='Docs, support, more...'>
-										<Link
-											href={"/docs"}
-											target='_blank'
-											className='flex items-center gap-2 group/docs'
-										>
-											<Info className='text-zinc-600 stroke-1 group-hover/docs:text-white size-[20px] transition-colors duration-300 ease-in-out' />
-										</Link>
-									</Tooltip>
+									<Link
+										href={"/docs"}
+										target='_blank'
+										className='flex items-center gap-2 group/docs'
+									>
+										<Info className='text-zinc-600 stroke-1 group-hover/docs:text-white size-[20px] transition-colors duration-300 ease-in-out' />
+									</Link>
 								</div>
 							</motion.div>
 						)}
