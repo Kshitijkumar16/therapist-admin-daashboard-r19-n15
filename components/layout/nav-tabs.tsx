@@ -37,7 +37,7 @@ const NavTabs = () => {
 				},
 			}}
 			className={cn(
-				"flex flex-col bg-zinc-950 overflow-y-scroll hide-scrollbar py-[8px]"
+				"flex flex-col bg-zinc-950 overflow-y-scroll hide-scrollbar py-[8px] w-full"
 			)}
 		>
 			<Link
@@ -50,16 +50,11 @@ const NavTabs = () => {
 				className={cn(
 					"flex items-center group w-full rounded-full",
 					"transition-all duration-200 ease-in-out",
-					"pl-5 py-3",
+					"pl-4 py-3",
 					pathName.includes("/dashboard") && "cursor-default"
 				)}
 			>
-				<motion.div
-					animate={{
-						maxWidth: collapse === true ? "60px" : "auto",
-					}}
-					className='flex items-center'
-				>
+				<div className='flex items-center'>
 					{isCLicked === true &&
 					cLickedTitle === "Home" &&
 					!pathName.includes("/dashboard") ? (
@@ -86,7 +81,7 @@ const NavTabs = () => {
 								transition={{ duration: 0.3, ease: "easeInOut" }}
 								className={cn(
 									"tab-link-text",
-									"transition-all duration-200 ease-in-out",
+									"transition-all duration-200 ease-in-out ",
 									pathName.includes("/dashboard")
 										? "text-white"
 										: "text-zinc-500 group-hover:text-white"
@@ -96,7 +91,7 @@ const NavTabs = () => {
 							</motion.p>
 						)}
 					</AnimatePresence>
-				</motion.div>
+				</div>
 			</Link>
 
 			{/*  */}
@@ -109,15 +104,14 @@ const NavTabs = () => {
 						setClickedTitle(tab.title);
 					}}
 					className={cn(
-						"flex items-center group w-full py-4 rounded-full",
+						"flex pl-4 items-center group w-full py-4 rounded-full",
 						"transition-all duration-200 ease-in-out",
-						"pl-5",
 						pathName.includes(tab.href) && "cursor-default"
 					)}
 				>
 					<motion.div
 						animate={{
-							maxWidth: collapse === true ? "60px" : "auto",
+							maxWidth: collapse === true ? "56px" : "auto",
 						}}
 						className='flex items-center'
 					>

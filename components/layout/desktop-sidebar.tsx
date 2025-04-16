@@ -30,21 +30,21 @@ const DesktopSidebar = () => {
 	const pathName = usePathname();
 
 	return (
-		<div className='max-h-[calc(100svh-20px)] min-h-[calc(100svh-20px)] flex flex-col justify-between pt-[24px] w-full max-w-[240px]'>
+		<div className='max-h-[calc(100svh-20px)] min-h-[calc(100svh-20px)] flex flex-col justify-between pt-[24px] w-full max-w-[240px] ml-2 '>
 			<div className=''>
 				{/* logo */}
 				<motion.div
-					initial={{ width: 64, paddingLeft: 0 }}
+					initial={{ width: 56, paddingLeft: 16 }}
 					animate={{
-						width: collapse === false ? 240 : 64,
-						paddingLeft: 20,
+						width: collapse === false ? 240 : 56,
+						paddingLeft: 16,
 					}}
 					transition={{ duration: 0.3, ease: "easeInOut" }}
 					className={cn(
 						"flex items-center h-[52px] bg-zinc-950 rounded-[40px] origin-left"
 					)}
 				>
-					<div>
+					<div className='flex justify-center items-center'>
 						<AnimatePresence>
 							{collapse === true ? (
 								<motion.div
@@ -52,7 +52,7 @@ const DesktopSidebar = () => {
 									animate={{ opacity: 1 }}
 									exit={{ opacity: 0 }}
 									transition={{ duration: 0.3, ease: "easeInOut" }}
-									className='flex items-center '
+									className='flex items-center justify-center '
 								>
 									<p className='font-branch text-white text-[16px]'>Mt.</p>
 								</motion.div>
@@ -91,20 +91,36 @@ const DesktopSidebar = () => {
 				</motion.div>
 
 				{/* tabs */}
-				<div className='max-h-[calc(100svh-40px-40px-96px)] mt-5'>
+				<motion.div
+					initial={{ width: 240 }}
+					animate={{
+						width: collapse === false ? 240 : 56,
+						maxWidth: collapse === false ? 240 : 56,
+					}}
+					transition={{ duration: 0.3, ease: "easeInOut" }}
+					className='mt-6'
+				>
 					<NavTabs />
-				</div>
+				</motion.div>
 			</div>
 
 			{/* bottom */}
-			<div className=''>
-				{/*  */}
-				<div className='flex flex-col h-full justify-end items-center'>
-					<div className='flex flex-col w-full bg-zinc-950 rounded-full'>
+			<motion.div
+				initial={{ width: 240 }}
+				animate={{
+					width: collapse === false ? 240 : 56,
+					maxWidth: collapse === false ? 240 : 56,
+				}}
+				transition={{ duration: 0.3, ease: "easeInOut" }}
+				className=''
+			>
+				{/* profile */}
+				<div className='flex flex-col h-full items-center'>
+					<div className='flex flex-col w-full bg-zinc-950 rounded-full pl-4'>
 						<Link
 							href={"/profile"}
 							className={cn(
-								"w-full group/profile px-5 py-4",
+								"w-full group/profile py-4",
 								pathName.includes("/profile") ? "cursor-default" : ""
 							)}
 						>
@@ -159,12 +175,12 @@ const DesktopSidebar = () => {
 				</div>
 
 				{/*  */}
-				<div className='flex items-center mt-4'>
+				<div className='flex w-full items-center mt-4'>
 					<button
 						onClick={() => {
 							toggleCollapse();
 						}}
-						className='flex w-[60px] focus:ring-transparent justify-center items-center rounded-full'
+						className='flex w-[56px] focus:ring-transparent justify-center items-center rounded-full'
 					>
 						<ChevronsLeft
 							className={cn(
@@ -182,7 +198,7 @@ const DesktopSidebar = () => {
 								animate={{ width: "auto", opacity: 1 }}
 								exit={{ width: 0, opacity: 0 }}
 								transition={{ duration: 0.3, ease: "easeInOut" }}
-								className='pr-1 flex justify-between w-full flex-grow'
+								className='pr-1 flex flex-grow justify-between w-full'
 							>
 								<div>
 									<Tooltip message='Booking site'>
@@ -195,7 +211,7 @@ const DesktopSidebar = () => {
 									</Tooltip>
 								</div>
 								<div className='flex justify-end'>
-									<Tooltip message="Docs, support, more...">
+									<Tooltip message='Docs, support, more...'>
 										<Link
 											href={"/docs"}
 											target='_blank'
@@ -209,7 +225,7 @@ const DesktopSidebar = () => {
 						)}
 					</AnimatePresence>
 				</div>
-			</div>
+			</motion.div>
 		</div>
 	);
 };
