@@ -30,7 +30,7 @@ const DesktopSidebar = () => {
 	const pathName = usePathname();
 
 	return (
-		<div className='max-h-[calc(100svh-20px)] min-h-[calc(100svh-20px)] flex flex-col justify-between pt-[24px] w-full max-w-[240px] ml-2 '>
+		<div className='max-h-[calc(100svh-16px)] min-h-[calc(100svh-16px)] flex flex-col justify-between pt-[24px] w-full max-w-[240px] ml-2 '>
 			<div className=''>
 				{/* logo */}
 				<motion.div

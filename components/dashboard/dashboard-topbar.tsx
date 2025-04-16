@@ -62,20 +62,13 @@ const DashboardTopbar = ({ name }: Props) => {
 
 			<div className='flex items-center h-[60px] w-full ml-[40px] mt-[20px] backdrop-filter backdrop-blur-md'>
 				<div className='h-[52px] w-full flex justify-between items-center'>
-					<div className='flex h-full gap-[24px]'>
-						<div className='bg-zinc-950 flex justify-center items-center rounded-full h-full aspect-square'>
-							<Image
-								src={icons.home}
-								alt=''
-								className='text-white size-[28px]'
-							/>
-						</div>
+					<div className='flex h-full gap-[20px]'>
 						<div className='flex justify-center items-center bg-zinc-950 h-full gap-4 px-8 rounded-full'>
-							<p className='b-text text-white rounded-full'>Home</p>
+							<p className='b-text text-white rounded-full'>Dashboard</p>
 						</div>
 					</div>
 
-					<div className='h-full flex items-center gap-[24px]'>
+					<div className='h-full flex items-center gap-[20px]'>
 						<div className='bg-zinc-950 px-7 flex justify-center items-center h-full rounded-full'>
 							<p className='b-text text-white whitespace-nowrap'>
 								{timeString}

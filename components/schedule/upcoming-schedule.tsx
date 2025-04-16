@@ -33,10 +33,11 @@ import { useGetOnlyOffdays } from "@/mutations/schedule-feature/use-getOnlyOffDa
 import { useReloadSchedule } from "@/hooks/schedule/use-reload-schedule";
 import { usePathname } from "next/navigation";
 import UpcomingScheduleQuickActions from "./upcoming-sch-quick-actions";
+import { useWeekOffset } from "@/hooks/schedule/use-weekoffset";
 
 const UpcomingSchedule = () => {
 	// contains a week offset number
-	const [weekOffset, setWeekOffset] = useState<number>(0);
+	const { weekOffset, incOffset, decOffset } = useWeekOffset();
 	// contains raw dates
 	const [weekArr, setWeekArr] = useState<Date[]>([]);
 	// contains workDay[] format days
@@ -49,12 +50,12 @@ const UpcomingSchedule = () => {
 
 	// change week offset
 	const goToNextWeek = () => {
-		setWeekOffset((prev) => prev + 1);
+		incOffset();
 	};
 
 	// change week offset
 	const goToPreviousWeek = () => {
-		setWeekOffset((prev) => prev - 1);
+		decOffset();
 	};
 
 	// Fetching off-days
@@ -112,31 +113,12 @@ const UpcomingSchedule = () => {
 	return (
 		<div className='dc-container group bg-zinc-950'>
 			{/* top line */}
-			<div className='dc-header w-full'>
+			{/* <div className='dc-header w-full'>
 				<div className='dc-icon-div'>
 					<CalendarCheck2 className='dc-icon' />
 					<p className='dc-title'>Set upcoming schedule </p>
 				</div>
-
-				{/* week navigation */}
-				<div className='flex gap-3'>
-					<Button
-						onClick={goToPreviousWeek}
-						disabled={weekOffset === 0}
-						className='pr-4 pl-2'
-					>
-						<ChevronLeft className='dc-icon' />
-						<p className='b-text text-white font-light'>Prev week</p>
-					</Button>
-					<Button
-						onClick={goToNextWeek}
-						className='pr-2 pl-4'
-					>
-						<p className='b-text text-white font-light'>Next week</p>
-						<ChevronRight className='dc-icon' />
-					</Button>
-				</div>
-			</div>
+			</div> */}
 
 			{/* is live? */}
 			<div className='dc-content-div'>
@@ -149,7 +131,7 @@ const UpcomingSchedule = () => {
 				</div>
 
 				{/* content-heading */}
-				<div className='mt-3'>
+				<div className='mt-6'>
 					{workDates.length > 0 ? (
 						<div className='flex flex-col'>
 							<p className='text-[40px] text-white font-mona capitalize'>

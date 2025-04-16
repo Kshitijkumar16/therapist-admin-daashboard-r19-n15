@@ -7,13 +7,14 @@ type WeekOffsetType = {
 };
 
 export const useWeekOffset = create<WeekOffsetType>()((set) => ({
-	weekOffset: 1,
+	weekOffset: 0,
 	incOffset: () => set((state) => ({ weekOffset: state.weekOffset + 1 })),
 	decOffset: () =>
 		set((state) => {
-			if (state.weekOffset > 2) {
+			if (state.weekOffset >= 2) {
 				return { weekOffset: state.weekOffset - 1 };
+			} else {
+				return { weekOffset: 0 };
 			}
-			return state;
 		}),
 }));

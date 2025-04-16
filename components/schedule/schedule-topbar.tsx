@@ -1,96 +1,64 @@
 "use client";
-import { images } from "@/constants";
+import { icons, images } from "@/constants";
 import { useCollapseSidebar } from "@/hooks/layout/use-collapse-sidebar";
-import { getDateString, getTimeString } from "@/lib/utils";
+import { cn, getDateString, getTimeString } from "@/lib/utils";
+import { useCurrent } from "@/mutations/auth-feature/use-current-user";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { Button } from "../ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useWeekOffset } from "@/hooks/schedule/use-weekoffset";
 
 const ScheduleTopbar = () => {
-	const pathName = usePathname();
+	const { weekOffset, incOffset, decOffset } = useWeekOffset();
 
-	const [isHidden, setIsHidden] = useState(false);
-	const lastYRef = useRef(0);
-	const { scrollY } = useScroll();
+	const goToNextWeek = () => {
+		incOffset();
+	};
 
-	useMotionValueEvent(scrollY, "change", (y) => {
-		const difference = y - lastYRef.current;
-		if (Math.abs(difference) > 50) {
-			setIsHidden(difference > 0);
-
-			lastYRef.current = y;
-		}
-	});
-
-	const [timeString, setTimeString] = useState("");
-	const [dateString, setDateString] = useState("");
-
-	useEffect(() => {
-		const interval = setInterval(() => {
-			const currentDate = new Date();
-			setTimeString(getTimeString(currentDate));
-			setDateString(getDateString(currentDate));
-		}, 1000);
-
-		return () => clearInterval(interval);
-	}, []);
-
-	const { collapse, toggleCollapse } = useCollapseSidebar();
+	// change week offset
+	const goToPreviousWeek = () => {
+		decOffset();
+	};
 
 	return (
-		<div className='fixed top-0 left-0 w-full z-10 pl-[20px] pr-[52px] flex'>
-			<motion.div
-				initial={{ width: 332, paddingLeft: 20 }}
-				animate={{ width: collapse === false ? 332 : 96, paddingLeft: 20 }}
-				transition={{ duration: 0.3, ease: "easeInOut" }}
-				className=''
-			></motion.div>
-
-			<motion.div
-				animate={isHidden ? "hidden" : "visible"}
-				transition={{ duration: 0.2 }}
-				variants={{ hidden: { y: "-136%" }, visible: { y: "0%" } }}
-				className='bg-zinc-950 flex items-center flex-grow rounded-full px-3 w-full h-[60px] mt-[24px] relative z-[50]'
-			>
-				{/* left */}
-				<div className='w-full'>
-					<div className='flex items-center gap-[20px]'>
-						<div className=''>
+		<div className='w-full flex mt-[20px]'>
+			<div className='flex items-center h-[60px] w-full'>
+				<div className='h-[52px] w-full flex justify-between items-center'>
+					<div className='flex h-full gap-[20px]'>
+						<div className='flex justify-center items-center bg-zinc-950 h-full gap-3 pr-9 pl-7 rounded-full'>
 							<Image
-								src={images.kshitij}
+								src={icons.calendar}
 								alt=''
-								className='h-[40px] w-[40px] object-cover object-center rounded-full'
+								className='text-white/90 size-[24px]'
 							/>
+							<p className='b-text text-white rounded-full'>Schedule</p>
 						</div>
-						<div className=''>
-							<div className='flex items-center'></div>
+					</div>
+
+					<div className='h-full flex items-center gap-[20px]'>
+						<div className='flex gap-3'>
+							<button
+								onClick={goToPreviousWeek}
+								disabled={weekOffset === 0}
+								className='pr-7 pl-4 rounded-full bg-zinc-950 flex items-center h-[52px] gap-3 disabled:opacity-30'
+							>
+								<ChevronLeft className='dc-icon' />
+								<p className='b-text text-white font-light'>Prev week</p>
+							</button>
+							<button
+								onClick={goToNextWeek}
+								className='pr-4 pl-7 rounded-full bg-zinc-950 flex items-center h-[52px] gap-3'
+							>
+								<p className='b-text text-white font-light'>Next week</p>
+								<ChevronRight className='dc-icon' />
+							</button>
 						</div>
 					</div>
 				</div>
-
-				{/* right  */}
-				<div className='flex items-center gap-8'>
-					<div className='flex gap-8'>
-						<p className='b-text text-zinc-500 whitespace-nowrap'>
-							{timeString}
-						</p>
-						<p className='b-text text-zinc-500 whitespace-nowrap capitalize'>
-							{dateString}.
-						</p>
-					</div>
-
-					<Link
-						href={"/"}
-						className='border border-zinc-800 hover:border-zinc-300 h-[44px] flex justify-center items-center w-[112px] rounded-full transition-colors duration-200 ease-in-out'
-					>
-						<p className='leading-none text-white font-mona text-[16px]'>
-							Support
-						</p>
-					</Link>
-				</div>
-			</motion.div>
+			</div>
 		</div>
 	);
 };

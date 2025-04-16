@@ -10,14 +10,22 @@ const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
 	if (!user) redirect("/login");
 
 	return (
-		<div className='flex h-screen relative'>
+		<div className='flex relative'>
 			<div className='pl-[20px] z-[999] bg-black fixed left-0 top-0'>
 				<DesktopSidebar />
 			</div>
 
 			<SidebarPadding />
-			<div className='py-[24px] hide-scrollbar pr-[52px] w-full max-h-screen'>
-				<div className='pt-[80px] w-full'>{children}</div>
+			<div className='hide-scrollbar pr-[52px] w-full max-h-screen'>
+				<div className='w-full'>
+					{children}
+					<div className='h-[64px] w-full flex justify-between items-center'>
+						<p className='b-text text-zinc-600'>Admin dashboard</p>
+						<p className='b-text text-zinc-600'>
+							&copy; 2025 &nbsp;&nbsp;&nbsp; Modern Therapist
+						</p>
+					</div>
+				</div>
 			</div>
 		</div>
 	);
