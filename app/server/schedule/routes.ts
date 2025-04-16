@@ -588,5 +588,29 @@ const app = new Hono()
 				500
 			);
 		}
-	});
+	})
+	.post(
+		"/checkissafetodelete",
+		sessionMiddleware,
+		zValidator("json", cleanScheduleByDateSchema),
+		async (c) => {
+			const databases = c.get("databases");
+
+			const isSafeToDelete: { value: boolean | undefined } = {
+				value: undefined,
+			};
+
+			const res = await databases.listDocuments(DATABASE_ID, SCHEDULE_CID, [
+				Query.equal("slot_status", "booked"),
+			]);
+
+			if (res.documents.length > 0) {
+				isSafeToDelete.value = false;
+			} else if (res.documents.length === 0) {
+				isSafeToDelete.value = true;
+			}
+
+			return c.json({ data: isSafeToDelete });
+		}
+	);
 export default app;

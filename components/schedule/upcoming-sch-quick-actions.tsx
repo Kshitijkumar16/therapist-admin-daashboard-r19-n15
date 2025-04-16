@@ -1,6 +1,13 @@
 "use client";
+import { useScheduleQuickActionsModal } from "@/hooks/schedule/use-schedule-qu-act-modal";
+import { cn } from "@/lib/utils";
+import { useCheckIsSafeToDelete } from "@/mutations/schedule-feature/use-check-safe-to-delete";
+import { useCleanScheduleByDate } from "@/mutations/schedule-feature/use-clean-schedule-by-date";
 import { useGetSchedules } from "@/mutations/schedule-feature/use-getSchedule";
-import { Circle } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Circle, Loader, MinusCircle } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
 
 interface QuickActionsProps {
 	workDates: string[];
@@ -9,12 +16,19 @@ interface QuickActionsProps {
 const UpcomingScheduleQuickActions = ({ workDates }: QuickActionsProps) => {
 	const { data, isPending } = useGetSchedules({ workDates });
 
+	const { showModal, setShowModal } = useScheduleQuickActionsModal();
+
 	return (
 		<div className='h-full w-full'>
 			<div className='flex flex-col gap-3 justify-normal items-start'>
 				{data?.weekLive.value === true ? (
 					<div className='flex'>
-						<button className='flex items-center text-zinc-500 hover:text-white gap-3 group/db'>
+						<button
+							onClick={() => {
+								setShowModal("pause");
+							}}
+							className='flex items-center text-zinc-500 hover:text-white gap-3 group/db'
+						>
 							<Circle className='size-[16px] translate-y-[1px] text-yellow-500' />
 							<p className='font-mona tracking-wide'>Pause this entire week</p>
 						</button>
@@ -22,7 +36,12 @@ const UpcomingScheduleQuickActions = ({ workDates }: QuickActionsProps) => {
 				) : (
 					data?.weekLive.value === false && (
 						<div className='flex'>
-							<button className='flex items-center text-zinc-500 hover:text-white gap-3 group/db'>
+							<button
+								onClick={() => {
+									setShowModal("live");
+								}}
+								className='flex items-center text-zinc-500 hover:text-white gap-3 group/db'
+							>
 								<Circle className='size-[16px] translate-y-[1px] text-yellow-500' />
 								<p className='font-mona tracking-wide'>
 									Make live this entire week
@@ -32,14 +51,188 @@ const UpcomingScheduleQuickActions = ({ workDates }: QuickActionsProps) => {
 					)
 				)}
 				<div className='flex'>
-					<button className='flex items-center text-zinc-500 hover:text-white gap-3 group/db'>
+					<button
+						onClick={() => {
+							setShowModal("delete");
+						}}
+						className='flex items-center text-zinc-500 hover:text-white gap-3 group/db'
+					>
 						<Circle className='size-[16px] translate-y-[1px] text-red-500' />
 						<p className='font-mona tracking-wide'>Delete this entire week</p>
 					</button>
 				</div>
 			</div>
+			<Modal workDates={workDates} />
 		</div>
 	);
 };
 
 export default UpcomingScheduleQuickActions;
+
+const Modal = ({ workDates }: QuickActionsProps) => {
+	const { showModal, setShowModal } = useScheduleQuickActionsModal();
+
+	const { mutate: cleanSchedule, isPending: isCleaning } =
+		useCleanScheduleByDate();
+	const { mutate: checkAppointments, isPending: isChecking } =
+		useCheckIsSafeToDelete();
+
+	const exit = () => {
+		setShowModal(null);
+	};
+
+	const handleDelete = () => {
+		checkAppointments(
+			{ json: { dates: workDates } },
+			{
+				onSuccess: (res) => {
+					const isSafeToDelete = res.data.value;
+					if (isSafeToDelete === true) {
+						cleanSchedule(
+							{ json: { dates: workDates } },
+							{
+								onSuccess: () => {
+									toast.success("Schedule has been deleted successfully!.", {
+										richColors: true,
+									});
+								},
+								onError: (error: any) => {
+									toast.error("Something went wrong while deleting schedule.", {
+										richColors: true,
+										description: error.message,
+									});
+								},
+							}
+						);
+					} else if (isSafeToDelete === false) {
+						toast.warning("One or more slots have already been booked.", {
+							description: "Please re-schedule those appointments first.",
+							richColors: true,
+						});
+					} else if (isSafeToDelete === undefined) {
+						toast.error("Something went wrong.", {
+							description:
+								"Please try again. If issue persists, ask for support.",
+							richColors: true,
+						});
+					}
+				},
+				onError: (error: any) => {
+					toast.error("Something went wrong while checking for booked slots.", {
+						richColors: true,
+						description: error.message,
+					});
+				},
+			}
+		);
+	};
+
+	return (
+		<AnimatePresence>
+			{showModal !== null && (
+				<motion.div
+					onClick={() => {
+						setShowModal(null);
+					}}
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1 }}
+					exit={{ opacity: 0 }}
+					transition={{ duration: 0.2, ease: "easeInOut" }}
+					className='fixed z-[999] top-0 left-0 h-screen w-screen flex justify-center items-center bg-black/85'
+				>
+					{showModal === "delete" && (
+						<motion.div
+							initial={{ scale: 0.9 }}
+							animate={{ scale: 1 }}
+							exit={{ scale: 0.9 }}
+							transition={{ duration: 0.3, ease: "easeInOut" }}
+							className='dc-container max-w-[760px] md:min-w-[700px] min-w-[360px] bg-zinc-950'
+						>
+							<div className='dc-header '>
+								<div className='dc-icon-div'>
+									<Circle className='size-[20px] translate-y-[1px] text-red-500' />
+									<p className='dc-title'>Delete schedule</p>
+								</div>
+								<div className=''>
+									<button
+										onClick={exit}
+										className='group/closeD'
+									>
+										<div className='flex items-center gap-2'>
+											<p
+												className={cn(
+													"b-text text-zinc-600 group-hover/closeD:text-white",
+													"transition-all duration-200 ease-in-out"
+												)}
+											>
+												close
+											</p>
+											<MinusCircle
+												className={cn(
+													"stroke-1 text-zinc-600 size-[16px] translate-y-[1px] group-hover/closeD:text-white",
+													"transition-all duration-200 ease-in-out"
+												)}
+											/>
+										</div>
+									</button>
+								</div>
+							</div>
+
+							<div className='dc-content-div'>
+								<p className='text-[16px] font-mona tracking-wide text-white'>
+									Sure you want to delete this entire week's schedule?
+								</p>
+								<p className='s-text max-w-[560px] mt-3'>
+									This action cannot be undone. This will permanantly delete the
+									concerned schedule.
+								</p>
+
+								<div className='flex mt-12 gap-3'>
+									<button
+										onClick={() => {
+											handleDelete();
+										}}
+										className='hover:bg-red-800 bg-red-700 rounded-full flex transition-colors duration-300 ease-in-out justify-center items-center'
+									>
+										<p className='flex justify-center items-center px-6 py-2 font-mona text-[16px] tracking-wide transition-colors duration-300 ease-in-out text-white/90 hover:text-white hover:'>
+											{isChecking === false &&
+												isCleaning === false &&
+												"Confirm & delete"}
+											{isChecking === true && "Checking for bookings"}
+											{isCleaning === true && "Deleting schedule"}
+											<AnimatePresence>
+												{(isChecking === true || isCleaning === true) && (
+													<motion.div
+														initial={{ width: 0, opacity: 0 }}
+														animate={{ width: "auto", opacity: 1 }}
+														exit={{ width: 0, opacity: 0 }}
+														transition={{ duration: 0.3, ease: "easeInOut" }}
+														className=''
+													>
+														<Loader className='inline stroke-1 dc-icon animate-spin' />
+													</motion.div>
+												)}
+											</AnimatePresence>
+										</p>
+									</button>
+									<button
+										onClick={() => {
+											exit();
+										}}
+										className='border hover:border-white border-zinc-800 rounded-full flex justify-center items-center transition-colors duration-300 ease-in-out'
+									>
+										<p className='b-text text-zinc-500 px-6 py-2 hover:text-white transition-colors duration-300 ease-in-out'>
+											Oops, nevermind!
+										</p>
+									</button>
+								</div>
+							</div>
+						</motion.div>
+					)}
+					{showModal === "live" && <div className='text-white'>live</div>}
+					{showModal === "pause" && <div className='text-white'>pause</div>}
+				</motion.div>
+			)}
+		</AnimatePresence>
+	);
+};

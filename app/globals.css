@@ -190,4 +190,6 @@ body {
   .tab-link-text {
     @apply font-mona text-[16px] font-light tracking-wide
   }
+
+  
 }

@@ -62,3 +62,7 @@ export const carousalArray = [images.mg4, images.mg8, images.mg5, images.mg15];
 
 export const LOGINPAGE_URL = "/login";
 export const SIGNUPPAGE_URL = "/sign-up";
+
+// modals && drawers z-index : 999
+// click outside z-index: 888
+// sidebar && topbar z-index : 777
