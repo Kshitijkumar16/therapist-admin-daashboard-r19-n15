@@ -11,7 +11,7 @@ const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
 
 	return (
 		<div className='flex relative'>
-			<div className='pl-[20px] z-[999] bg-black fixed left-0 top-0'>
+			<div className='pl-[20px] z-[777] bg-black fixed left-0 top-0'>
 				<DesktopSidebar />
 			</div>
 

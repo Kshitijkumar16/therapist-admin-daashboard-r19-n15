@@ -16,7 +16,7 @@ interface QuickActionsProps {
 const UpcomingScheduleQuickActions = ({ workDates }: QuickActionsProps) => {
 	const { data, isPending } = useGetSchedules({ workDates });
 
-	const { showModal, setShowModal } = useScheduleQuickActionsModal();
+	const { setShowModal } = useScheduleQuickActionsModal();
 
 	return (
 		<div className='h-full w-full'>
@@ -62,12 +62,38 @@ const UpcomingScheduleQuickActions = ({ workDates }: QuickActionsProps) => {
 					</button>
 				</div>
 			</div>
+			<Background />
 			<Modal workDates={workDates} />
 		</div>
 	);
 };
 
 export default UpcomingScheduleQuickActions;
+
+const Background = () => {
+	const { showModal, setShowModal } = useScheduleQuickActionsModal();
+
+	const exit = () => {
+		setShowModal(null);
+	};
+
+	return (
+		<AnimatePresence>
+			{showModal !== null && (
+				<motion.div
+					onClick={() => {
+						exit();
+					}}
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1 }}
+					exit={{ opacity: 0 }}
+					transition={{ duration: 0.3, ease: "easeInOut" }}
+					className='fixed z-[888] top-0 left-0 h-screen w-screen bg-black/85'
+				/>
+			)}
+		</AnimatePresence>
+	);
+};
 
 const Modal = ({ workDates }: QuickActionsProps) => {
 	const { showModal, setShowModal } = useScheduleQuickActionsModal();
@@ -131,23 +157,14 @@ const Modal = ({ workDates }: QuickActionsProps) => {
 		<AnimatePresence>
 			{showModal !== null && (
 				<motion.div
-					onClick={() => {
-						setShowModal(null);
-					}}
-					initial={{ opacity: 0 }}
-					animate={{ opacity: 1 }}
-					exit={{ opacity: 0 }}
-					transition={{ duration: 0.2, ease: "easeInOut" }}
-					className='fixed z-[999] top-0 left-0 h-screen w-screen flex justify-center items-center bg-black/85'
+					initial={{ scale: 0.9, opacity: 0 }}
+					animate={{ scale: 1, opacity: 1 }}
+					exit={{ scale: 0.9, opacity: 0 }}
+					transition={{ duration: 0.3, ease: "easeInOut" }}
+					className='fixed z-[999] top-0 left-0 h-full w-full pointer-events-none flex justify-center items-center'
 				>
 					{showModal === "delete" && (
-						<motion.div
-							initial={{ scale: 0.9 }}
-							animate={{ scale: 1 }}
-							exit={{ scale: 0.9 }}
-							transition={{ duration: 0.3, ease: "easeInOut" }}
-							className='dc-container max-w-[760px] md:min-w-[700px] min-w-[360px] bg-zinc-950'
-						>
+						<div className='pointer-events-auto dc-container max-w-[760px] md:min-w-[700px] min-w-[360px] bg-zinc-950 relative z-[999]'>
 							<div className='dc-header '>
 								<div className='dc-icon-div'>
 									<Circle className='size-[20px] translate-y-[1px] text-red-500' />
@@ -206,7 +223,10 @@ const Modal = ({ workDates }: QuickActionsProps) => {
 														initial={{ width: 0, opacity: 0 }}
 														animate={{ width: "auto", opacity: 1 }}
 														exit={{ width: 0, opacity: 0 }}
-														transition={{ duration: 0.3, ease: "easeInOut" }}
+														transition={{
+															duration: 0.3,
+															ease: "easeInOut",
+														}}
 														className=''
 													>
 														<Loader className='inline stroke-1 dc-icon animate-spin' />
@@ -227,10 +247,10 @@ const Modal = ({ workDates }: QuickActionsProps) => {
 									</button>
 								</div>
 							</div>
-						</motion.div>
+						</div>
 					)}
-					{showModal === "live" && <div className='text-white'>live</div>}
-					{showModal === "pause" && <div className='text-white'>pause</div>}
+					{/* {showModal === "live" && <div className='text-white'>live</div>} */}
+					{/* {showModal === "pause" && <div className='text-white'>pause</div>} */}
 				</motion.div>
 			)}
 		</AnimatePresence>

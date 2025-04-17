@@ -51,7 +51,7 @@ const DashboardTopbar = ({ name }: Props) => {
 			animate={isHidden ? "hidden" : "visible"}
 			transition={{ duration: 0.2 }}
 			variants={{ hidden: { y: "-136%" }, visible: { y: "0%" } }}
-			className='fixed top-0 left-0 w-full h-[84px] pl-[20px] pr-[52px] flex items-start justify-end z-[888]'
+			className='fixed top-0 left-0 w-full h-[84px] pl-[20px] pr-[52px] flex items-start justify-end z-[777]'
 		>
 			<motion.div
 				initial={{ width: 284, paddingLeft: 20 }}

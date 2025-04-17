@@ -38,7 +38,7 @@ const ModifyScheduleDrawer = ({ children }: { children: React.ReactNode }) => {
 							transition: { duration: 0.2, ease: "easeInOut" },
 						}}
 						exit={{ opacity: 0 }}
-						className='fixed z-40 inset-0 h-full w-full bg-black/80'
+						className='fixed z-[777] inset-0 h-full w-full bg-black/80'
 					/>
 				)}
 			</AnimatePresence>
@@ -54,7 +54,7 @@ const ModifyScheduleDrawer = ({ children }: { children: React.ReactNode }) => {
 						}}
 						exit={{ width: 0 }}
 						className={cn(
-							"fixed origin-right z-50 top-0 right-0 min-h-screen",
+							"fixed origin-right z-[999] top-0 right-0 min-h-screen",
 							"bg-black",
 							"overflow-y-scroll hide-scrollbar",
 							"rounded-l-[24px]",
