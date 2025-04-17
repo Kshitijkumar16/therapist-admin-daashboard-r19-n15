@@ -211,12 +211,14 @@ const Modal = ({ workDates }: QuickActionsProps) => {
 										}}
 										className='hover:bg-red-800 bg-red-700 rounded-full flex transition-colors duration-300 ease-in-out justify-center items-center'
 									>
-										<p className='flex justify-center items-center px-6 py-2 font-mona text-[16px] tracking-wide transition-colors duration-300 ease-in-out text-white/90 hover:text-white hover:'>
-											{isChecking === false &&
-												isCleaning === false &&
-												"Confirm & delete"}
-											{isChecking === true && "Checking for bookings"}
-											{isCleaning === true && "Deleting schedule"}
+										<div className='flex justify-center items-center px-6 py-2 font-mona text-[16px] tracking-wide transition-colors duration-300 ease-in-out text-white/90 hover:text-white hover:'>
+											<p>
+												{isChecking === false &&
+													isCleaning === false &&
+													"Confirm & delete"}
+												{isChecking === true && "Checking for bookings"}
+												{isCleaning === true && "Deleting schedule"}
+											</p>
 											<AnimatePresence>
 												{(isChecking === true || isCleaning === true) && (
 													<motion.div
@@ -233,7 +235,7 @@ const Modal = ({ workDates }: QuickActionsProps) => {
 													</motion.div>
 												)}
 											</AnimatePresence>
-										</p>
+										</div>
 									</button>
 									<button
 										onClick={() => {
