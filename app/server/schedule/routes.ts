@@ -612,5 +612,62 @@ const app = new Hono()
 
 			return c.json({ data: isSafeToDelete });
 		}
+	)
+	.post(
+		"/pauseschedule",
+		zValidator("json", cleanScheduleByDateSchema),
+		sessionMiddleware,
+		async (c) => {
+			const databases = c.get("databases");
+
+			const { dates } = c.req.valid("json");
+
+			if (dates.length < 1)
+				return c.json({ message: "Pause dates array is empty" });
+
+			try {
+				const fetchPromises = dates
+					.filter((date) => date.length !== 0)
+					.map((date) =>
+						databases.listDocuments(DATABASE_ID, SCHEDULE_CID, [
+							Query.equal("schedule_date", date),
+							Query.notEqual("slot_status", "booked"),
+						])
+					);
+
+				const results = await Promise.all(fetchPromises);
+
+				const documentIds = results.flatMap(
+					(result) => result.documents?.map((doc) => doc.$id) || []
+				);
+
+				if (documentIds.length === 0) {
+					return c.json({
+						success: true,
+						message: "Nothing to pause",
+					});
+				}
+
+				const pausePromises = documentIds.map(async (id) => {
+					await databases.updateDocument(DATABASE_ID, SCHEDULE_CID, id, {
+						isLive: false,
+					});
+				});
+
+				const pauseResults = await Promise.all(pausePromises);
+
+				return c.json({
+					success: true,
+					message: "Cleaned successfully",
+					deleteCount: pauseResults.length,
+				});
+			} catch (error: any) {
+				console.error("Error pausing schedule:", error);
+				return c.json({
+					error: error.message || "Failed to pause schedule",
+					status: error.status,
+				});
+			}
+		}
 	);
 export default app;
