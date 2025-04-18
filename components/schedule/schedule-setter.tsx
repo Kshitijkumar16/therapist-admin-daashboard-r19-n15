@@ -1,7 +1,10 @@
 import {
+	appFormatDate,
 	calcStartandEndTime,
 	cn,
 	generateApplyWeek,
+	getLongDayName,
+	getShortDayName,
 	hourSlotInputValidation,
 	minuteSlotInputValidation,
 	twoDigitDate,
@@ -23,7 +26,7 @@ import { useModifyScheduleTabs } from "@/hooks/schedule/use-modify-schedule-tabs
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { addSlotFormSchema } from "@/validators/schedule-schemas";
-import { SlotType } from "@/types";
+import { SlotType, WorkDayType } from "@/types";
 import {
 	localSlotIDEnum,
 	MeridiemEnum,
@@ -45,6 +48,7 @@ import { useRouter } from "next/navigation";
 import { Span } from "next/dist/trace";
 import { useCleanScheduleByDate } from "@/mutations/schedule-feature/use-clean-schedule-by-date";
 import { json } from "stream/consumers";
+import { useGetOnlyOffdays } from "@/mutations/schedule-feature/use-getOnlyOffDays";
 
 interface ScheduleSetterProps {
 	isPending: boolean;
@@ -81,13 +85,17 @@ const ScheduleSetter = ({
 		date: scheduleDate,
 	});
 
+	const { data: fetchedOffdaysArr, isPending: offDaysApiPending } =
+		useGetOnlyOffdays();
+
 	const [controlArr, setControlArr] = useState<SlotType[] | undefined>(
 		undefined
 	);
 
-	const [applyWeek, setApplyWeek] = useState<string[]>([]);
-
-	const [tBDeletedArr, setTBDeletedArr] = useState<{ id: string }[]>([]);
+	// contains raw dates
+	const [weekDates, setWeekDates] = useState<string[]>([]);
+	// contains only dates (adjusted to appwrite +1)
+	const [workDates, setWorkDates] = useState<string[]>([]);
 
 	const { isScheduleDirty, setIsScheduleDirty } = useScheduleSetterIsDirty();
 
@@ -106,11 +114,45 @@ const ScheduleSetter = ({
 	const { setShowTab } = useActivateModifyScheduleTab();
 	const { setTab } = useModifyScheduleTabs();
 
-	// calculating work dates
+	// generate week per offset value
 	useEffect(() => {
 		const days = generateApplyWeek(scheduleDate);
-		setApplyWeek(days);
-	}, []);
+		setWeekDates(days);
+	}, [scheduleDate]);
+
+	// filling off-days in Set and filtering week
+	useEffect(() => {
+		if (
+			offDaysApiPending === true ||
+			!fetchedOffdaysArr ||
+			!weekDates ||
+			weekDates.length < 1
+		)
+			return;
+
+		const offDays = new Set<string>();
+		fetchedOffdaysArr?.documents.forEach((day) => {
+			offDays.add(day.day);
+		});
+
+		const tempDates: string[] = [];
+
+		weekDates.forEach((date) => {
+			const day = getShortDayName(new Date(date).getDay());
+			if (!offDays.has(day)) {
+				tempDates.push(appFormatDate(new Date(date)));
+			}
+		});
+
+		if (tempDates.length === 0) {
+			toast.warning("All days are set as rest days.", {
+				description: "Needs at least one work day to set schedule.",
+				richColors: true,
+			});
+		}
+
+		setWorkDates(tempDates);
+	}, [weekDates, offDaysApiPending, fetchedOffdaysArr]);
 
 	// initialize controlArr and fill values if they exist
 	useEffect(() => {
@@ -277,7 +319,7 @@ const ScheduleSetter = ({
 				setIsScheduleDirty(true);
 			}
 		}
-	}, [controlArr, tBDeletedArr]);
+	}, [controlArr]);
 
 	const onDeletePress = (slot: SlotType) => {
 		if (slot.localId?.startsWith(localSlotIDEnum.newSlot)) {
@@ -295,13 +337,13 @@ const ScheduleSetter = ({
 		if (isScheduleDirty === true) {
 			if (applyType === ScheduleApplyType.entireWeek) {
 				cleanScheduleByDate(
-					{ json: { dates: applyWeek } },
+					{ json: { dates: weekDates } },
 					{
 						onSuccess: () => {
 							uploadSchedule(
 								{
 									json: {
-										applyWeekArr: applyWeek,
+										applyWeekArr: workDates,
 										saveType,
 										applyType,
 										slotsArr: controlArr!,
@@ -336,7 +378,7 @@ const ScheduleSetter = ({
 							uploadSchedule(
 								{
 									json: {
-										applyWeekArr: applyWeek,
+										applyWeekArr: workDates,
 										saveType,
 										applyType,
 										slotsArr: controlArr!,
@@ -1181,7 +1223,8 @@ const ScheduleSetter = ({
 					disabled={
 						isScheduleDirty === false ||
 						isPending === true ||
-						isRefetching === true
+						isRefetching === true ||
+						offDaysApiPending === true
 					}
 					type='button'
 					onClick={() => {

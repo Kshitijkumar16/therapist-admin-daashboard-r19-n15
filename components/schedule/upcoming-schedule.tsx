@@ -68,7 +68,7 @@ const UpcomingSchedule = () => {
 		setWeekArr(days);
 	}, [weekOffset]);
 
-	// filling off-days in Set
+	// filling off-days in Set and filtering week
 	useEffect(() => {
 		if (
 			offDaysApiPending === true ||
