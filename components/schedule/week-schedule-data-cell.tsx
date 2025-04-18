@@ -283,22 +283,28 @@ const WeekScheduleDataCell = ({
 																	<div
 																		className={cn(
 																			"flex justify-center items-center w-[92px] py-0.5 rounded-full border",
-																			slot.slot_status === "booked"
-																				? "border-yellow-500 bg-yellow-950/25"
+																			slot.slotLive !== true
+																				? "border-yellow-500"
+																				: slot.slot_status === "booked"
+																				? "border-sky-500 bg-yellow-950/25"
 																				: slot.slot_status === "available" &&
-																						"border-green-800 bg-green-950/25"
+																				  "border-green-800 bg-green-950/25"
 																		)}
 																	>
 																		<p
 																			className={cn(
 																				"b-text rounded-full",
-																				slot.slot_status === "booked"
+																				slot.slotLive !== true
 																					? "text-yellow-500"
+																					: slot.slot_status === "booked"
+																					? "text-sky-500"
 																					: slot.slot_status === "available" &&
-																							"text-green-800"
+																					  "text-green-800"
 																			)}
 																		>
-																			{slot.slot_status === "booked"
+																			{slot.slotLive !== true
+																				? "paused"
+																				: slot.slot_status === "booked"
 																				? "booked"
 																				: slot.slot_status === "available" &&
 																				  "free"}
