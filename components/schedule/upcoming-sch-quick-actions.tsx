@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { useCheckIsSafeToDelete } from "@/mutations/schedule-feature/use-check-safe-to-delete";
 import { useCleanScheduleByDate } from "@/mutations/schedule-feature/use-clean-schedule-by-date";
 import { useGetSchedules } from "@/mutations/schedule-feature/use-getSchedule";
+import { useMakeScheduleLive } from "@/mutations/schedule-feature/use-make-schedule-live";
 import { usePauseSchedule } from "@/mutations/schedule-feature/use-pause-schedule";
 import { motion, AnimatePresence } from "framer-motion";
 import { Circle, Loader, MinusCircle } from "lucide-react";
@@ -104,6 +105,8 @@ const Modal = ({ workDates }: QuickActionsProps) => {
 	const { mutate: checkAppointments, isPending: isChecking } =
 		useCheckIsSafeToDelete();
 	const { mutate: pauseSchedule, isPending: isPausing } = usePauseSchedule();
+	const { mutate: makeScheduleLive, isPending: isMakingLive } =
+		useMakeScheduleLive();
 
 	const exit = () => {
 		setShowModal(null);
@@ -161,6 +164,25 @@ const Modal = ({ workDates }: QuickActionsProps) => {
 			{
 				onSuccess: () => {
 					toast.success("Schedule has been paused.", {
+						richColors: true,
+					});
+				},
+				onError: (error: any) => {
+					toast.error("Something went wrong.", {
+						richColors: true,
+						description: error.message,
+					});
+				},
+			}
+		);
+	};
+
+	const handleMakeLive = () => {
+		makeScheduleLive(
+			{ json: { dates: workDates } },
+			{
+				onSuccess: () => {
+					toast.success("Schedule is now live.", {
 						richColors: true,
 					});
 				},
@@ -306,30 +328,27 @@ const Modal = ({ workDates }: QuickActionsProps) => {
 
 							<div className='dc-content-div'>
 								<p className='text-[16px] font-mona tracking-wide text-white'>
-									Sure you want to delete this entire week's schedule?
+									Make this entire week's schedule live?
 								</p>
 								<p className='s-text max-w-[560px] mt-3'>
-									This action cannot be undone. This will permanantly delete the
-									concerned schedule.
+									This will mean these slots are ready for booking. You can
+									pause them later if you want.
 								</p>
 
 								<div className='flex mt-12 gap-3'>
 									<button
 										onClick={() => {
-											handleDelete();
+											handleMakeLive();
 										}}
-										className='hover:bg-red-800 bg-red-700 rounded-full flex transition-colors duration-300 ease-in-out justify-center items-center'
+										className='hover:bg-green-950 bg-green-800 rounded-full flex transition-colors duration-300 ease-in-out justify-center items-center'
 									>
 										<div className='flex justify-center items-center px-6 py-2 font-mona text-[16px] tracking-wide transition-colors duration-300 ease-in-out text-white/90 hover:text-white hover:'>
 											<p>
-												{isChecking === false &&
-													isCleaning === false &&
-													"Confirm & delete"}
-												{isChecking === true && "Checking for bookings"}
-												{isCleaning === true && "Deleting schedule"}
+												{isMakingLive === false && "Make live"}
+												{isMakingLive === true && "Making live"}
 											</p>
 											<AnimatePresence>
-												{(isChecking === true || isCleaning === true) && (
+												{isMakingLive === true && (
 													<motion.div
 														initial={{ width: 0, opacity: 0 }}
 														animate={{ width: "auto", opacity: 1 }}

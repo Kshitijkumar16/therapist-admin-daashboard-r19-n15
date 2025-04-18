@@ -674,5 +674,63 @@ const app = new Hono()
 				});
 			}
 		}
+	)
+	.post(
+		"/makeschedulelive",
+		zValidator("json", cleanScheduleByDateSchema),
+		sessionMiddleware,
+		async (c) => {
+			const databases = c.get("databases");
+
+			const { dates } = c.req.valid("json");
+
+			if (dates.length < 1)
+				return c.json({ message: "Live dates array is empty" });
+
+			try {
+				const fetchPromises = dates
+					.filter((date) => date.length !== 0)
+					.map((date) =>
+						databases.listDocuments(DATABASE_ID, SCHEDULE_CID, [
+							Query.equal("schedule_date", date),
+							Query.notEqual("slot_status", "booked"),
+							Query.equal("isLive", false),
+						])
+					);
+
+				const results = await Promise.all(fetchPromises);
+
+				const documentIds = results.flatMap(
+					(result) => result.documents?.map((doc) => doc.$id) || []
+				);
+
+				if (documentIds.length === 0) {
+					return c.json({
+						success: true,
+						message: "Nothing to make live",
+					});
+				}
+
+				const makeLivePromises = documentIds.map(async (id) => {
+					await databases.updateDocument(DATABASE_ID, SCHEDULE_CID, id, {
+						isLive: true,
+					});
+				});
+
+				const makeLiveResults = await Promise.all(makeLivePromises);
+
+				return c.json({
+					success: true,
+					message: "Cleaned successfully",
+					deleteCount: makeLiveResults.length,
+				});
+			} catch (error: any) {
+				console.error("Error making schedule live:", error);
+				return c.json({
+					error: error.message || "Failed to make schedule live",
+					status: error.status,
+				});
+			}
+		}
 	);
 export default app;
