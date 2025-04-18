@@ -180,6 +180,11 @@ const app = new Hono()
 								(weekLive.value === undefined || weekLive.value === false)
 							) {
 								weekLive.value = true;
+							} else if (
+								slot.isLive === false &&
+								weekLive.value === undefined
+							) {
+								weekLive.value = false;
 							}
 
 							if (
