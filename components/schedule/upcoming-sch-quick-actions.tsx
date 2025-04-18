@@ -108,6 +108,10 @@ const Modal = ({ workDates }: QuickActionsProps) => {
 	const { mutate: makeScheduleLive, isPending: isMakingLive } =
 		useMakeScheduleLive();
 
+	const callRefresh = () => {
+		window.location.reload();
+	};
+
 	const exit = () => {
 		setShowModal(null);
 	};
@@ -126,6 +130,7 @@ const Modal = ({ workDates }: QuickActionsProps) => {
 									toast.success("Schedule has been deleted successfully!.", {
 										richColors: true,
 									});
+									callRefresh();
 								},
 								onError: (error: any) => {
 									toast.error("Something went wrong while deleting schedule.", {
@@ -166,6 +171,7 @@ const Modal = ({ workDates }: QuickActionsProps) => {
 					toast.success("Schedule has been paused.", {
 						richColors: true,
 					});
+					callRefresh();
 				},
 				onError: (error: any) => {
 					toast.error("Something went wrong.", {
@@ -185,6 +191,7 @@ const Modal = ({ workDates }: QuickActionsProps) => {
 					toast.success("Schedule is now live.", {
 						richColors: true,
 					});
+					callRefresh();
 				},
 				onError: (error: any) => {
 					toast.error("Something went wrong.", {
