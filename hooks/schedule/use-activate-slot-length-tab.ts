@@ -1,4 +1,3 @@
-import { UpcomingScheduleSubTab } from "@/types";
 import { create } from "zustand";
 
 type Props = {

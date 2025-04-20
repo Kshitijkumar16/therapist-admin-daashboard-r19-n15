@@ -9,6 +9,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Circle, GhostIcon, MoreHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import DayDropdownMenu from "./day-dropdown-menu";
+import { useIdClicked } from "@/hooks/schedule/use-cell-clicked";
 
 interface CellProps {
 	isPending: boolean;
@@ -52,11 +54,13 @@ const WeekScheduleDataCell = ({
 		<div
 			className={cn(
 				"flex justify-between pl-7 gap-7 py-6",
+				"transition-opacity duration-300 ease-in-out",
 				isToday && "bg-zinc-950/60"
 			)}
 		>
 			{/* left hand box */}
 			<div className='min-w-[232px] flex flex-col justify-between pb-4'>
+				{/* status & date */}
 				<div>
 					{/* status */}
 					<div className='flex items-center gap-2'>
@@ -131,20 +135,9 @@ const WeekScheduleDataCell = ({
 
 				{/* schedule button */}
 				<div className='flex'>
-					{isPast ? (
-						<div
-							className={cn(
-								"flex items-center gap-2 border border-zinc-800 hover:border-zinc-300 py-2 pl-3 pr-4 rounded-[8px]",
-								"transition-colors duration-200 ease-in-out"
-							)}
-						>
-							<p className='text-zinc-700 b-text whitespace-nowrap'>
-								Day has past
-							</p>
-						</div>
-					) : userPending === true ||
-					  isPending === true ||
-					  schedule === undefined ? (
+					{userPending === true ||
+					isPending === true ||
+					schedule === undefined ? (
 						<Skeleton className='h-[42px] w-[182px] rounded-[8px] mb-3' />
 					) : schedule !== undefined && schedule?.slots.length === 0 ? (
 						<CustomLink
@@ -159,14 +152,22 @@ const WeekScheduleDataCell = ({
 						schedule !== undefined &&
 						schedule?.slots.length > 0 && (
 							<div className={cn("")}>
-								<CustomLink
-									href={`/schedule/create-modify/${user?.$id}/${schedule.date}`}
-									scheduleDrawerType='modify'
-								>
-									<p className='text-white b-text whitespace-nowrap'>
-										Modify schedule
-									</p>
-								</CustomLink>
+								<div className='flex items-center gap-5'>
+									<CustomLink
+										href={`/schedule/create-modify/${user?.$id}/${schedule.date}`}
+										scheduleDrawerType='modify'
+									>
+										<p className='text-white b-text whitespace-nowrap'>
+											Modify schedule
+										</p>
+									</CustomLink>
+									<DayDropdownMenu
+										date={schedule.date}
+										dayLive={schedule.dayLive}
+										schLength={schedule.slots.length}
+										href={`/schedule/create-modify/${user?.$id}/${schedule.date}?type=modify`}
+									/>
+								</div>
 							</div>
 						)
 					)}

@@ -1,4 +1,4 @@
-import { MeridiemEnum } from "@/constants/dashboard-index";
+import { MeridiemEnum, monthNames } from "@/constants/dashboard-index";
 import {
 	ShortDayType,
 	ShortMonthType,
@@ -155,27 +155,21 @@ export const getDateString = (date: Date): string => {
 
 //
 export const getTextDate = (date: string): string => {
-	const months = [
-		"January",
-		"February",
-		"March",
-		"April",
-		"May",
-		"June",
-		"July",
-		"August",
-		"September",
-		"October",
-		"November",
-		"December",
-	];
-
 	const appwriteDate = new Date(date);
-	const month = months[appwriteDate.getMonth()];
+	const month = monthNames[appwriteDate.getMonth()];
 	const day = String(appwriteDate.getDate()).padStart(2, "0");
 	const year = appwriteDate.getFullYear();
 
 	return `${month} ${day}, ${year}`;
+};
+
+export const getDropdownDate = (date: string) => {
+	const appwriteDate = new Date(date);
+	const month = monthNames[appwriteDate.getMonth()];
+	const dayNumber = String(appwriteDate.getDate()).padStart(2, "0");
+	const day = getLongDayName(appwriteDate.getDay());
+
+	return `${day}, ${month} ${dayNumber}`;
 };
 
 // used in schedule generation
