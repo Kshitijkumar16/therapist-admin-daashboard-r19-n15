@@ -12,7 +12,7 @@ const DashboardPage = async () => {
 
 	return (
 		<div>
-			<DashboardTopBar name={user?.name} />
+			<DashboardTopBar />
 			<div className='h-[220svh] '></div>
 		</div>
 	);

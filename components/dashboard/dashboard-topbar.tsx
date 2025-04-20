@@ -8,12 +8,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
+import { Skeleton } from "../ui/skeleton";
 
-interface Props {
-	name: string;
-}
-
-const DashboardTopbar = ({ name }: Props) => {
+const DashboardTopbar = () => {
 	const pathName = usePathname();
 
 	const [isHidden, setIsHidden] = useState(false);
@@ -30,21 +27,17 @@ const DashboardTopbar = ({ name }: Props) => {
 	});
 
 	const [timeString, setTimeString] = useState("");
-	const [dateString, setDateString] = useState("");
 
 	useEffect(() => {
 		const interval = setInterval(() => {
 			const currentDate = new Date();
 			setTimeString(getTimeString(currentDate));
-			setDateString(getDateString(currentDate));
 		}, 1000);
 
 		return () => clearInterval(interval);
 	}, []);
 
 	const { collapse, toggleCollapse } = useCollapseSidebar();
-
-	const { data: user } = useCurrent();
 
 	return (
 		<motion.div
@@ -69,11 +62,15 @@ const DashboardTopbar = ({ name }: Props) => {
 					</div>
 
 					<div className='h-full flex items-center gap-[20px]'>
-						<div className='bg-zinc-950 px-7 flex justify-center items-center h-full rounded-full'>
-							<p className='b-text text-white whitespace-nowrap'>
-								{timeString}
-							</p>
-						</div>
+						{timeString.length < 1 ? (
+							<Skeleton className='h-[52px] w-[120px] rounded-full' />
+						) : (
+							<div className='bg-zinc-950 px-7 flex justify-center items-center h-full rounded-full'>
+								<p className='b-text text-white whitespace-nowrap'>
+									{timeString}
+								</p>
+							</div>
+						)}
 						<div className=''>
 							<Link href={"/profile"}>
 								<Image
