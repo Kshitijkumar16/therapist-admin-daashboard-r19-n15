@@ -13,7 +13,8 @@ const DashboardPage = async () => {
 	return (
 		<div>
 			<DashboardTopBar />
-			<div className='h-[220svh] '></div>
+			<div className='h-[20px]' />
+			<div className='h-screen'></div>
 		</div>
 	);
 };

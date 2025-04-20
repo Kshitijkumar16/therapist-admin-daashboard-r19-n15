@@ -112,14 +112,6 @@ const UpcomingSchedule = () => {
 
 	return (
 		<div className='dc-container group bg-zinc-950'>
-			{/* top line */}
-			{/* <div className='dc-header w-full'>
-				<div className='dc-icon-div'>
-					<CalendarCheck2 className='dc-icon' />
-					<p className='dc-title'>Set upcoming schedule </p>
-				</div>
-			</div> */}
-
 			{/* is live? */}
 			<div className='dc-content-div'>
 				<div className='flex'>

@@ -28,7 +28,7 @@ const ScheduleTopbar = () => {
 			<div className='flex items-center h-[60px] w-full'>
 				<div className='h-[52px] w-full flex justify-between items-center'>
 					<div className='flex h-full gap-[20px]'>
-						<div className='flex justify-center items-center bg-zinc-950 h-full gap-3 pr-9 pl-7 rounded-full'>
+						<div className='flex justify-center items-center bg-zinc-950 h-full gap-3 pr-9 pl-6 rounded-full'>
 							<Image
 								src={icons.calendar}
 								alt=''
