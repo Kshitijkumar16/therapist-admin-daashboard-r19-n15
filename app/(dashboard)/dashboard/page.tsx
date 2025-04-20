@@ -1,4 +1,4 @@
-import { getCurrent } from "@/app/actions";
+import { getCurrent } from "@/server-actions/getCurrent";
 import DashboardTopBar from "@/components/dashboard/dashboard-topbar";
 import TimeTracker from "@/components/dashboard/time-tracker";
 import TodaysAppointments from "@/components/dashboard/todays-schedule";

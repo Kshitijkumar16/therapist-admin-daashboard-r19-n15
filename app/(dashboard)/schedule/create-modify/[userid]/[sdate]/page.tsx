@@ -1,4 +1,4 @@
-import { getCurrent } from "@/app/actions";
+import { getCurrent } from "@/server-actions/getCurrent";
 import ModifySchedule from "@/components/schedule/modify-schedule";
 import ModifyScheduleDrawer from "@/components/schedule/modify-schedule-drawer";
 import { redirect } from "next/navigation";

@@ -279,8 +279,8 @@ const NavTabs = () => {
 				<AnimatePresence>
 					{!workshopsArr &&
 					showWorkshopTabs === true &&
-					workShopsPending === true &&
-					collapse === false ? (
+					collapse === false &&
+					workShopsPending === true ? (
 						<motion.div
 							initial={{ height: 0, opacity: 0 }}
 							animate={{ height: "auto", opacity: 1 }}
@@ -303,6 +303,10 @@ const NavTabs = () => {
 										</p> */}
 									</div>
 								))}
+							<div className='flex items-center ml-10 py-3'>
+								<Skeleton className='h-[20px] w-[20px] rounded-[8px]' />
+								<Skeleton className='ml-4 h-[16px] rounded-[4px] w-[100px]' />
+							</div>
 						</motion.div>
 					) : workshopsArr?.total === 0 &&
 					  workShopsPending === false &&
@@ -339,12 +343,13 @@ const NavTabs = () => {
 								transition={{ duration: 0.3, ease: "easeInOut" }}
 								className='overflow-hidden'
 							>
-								{workshopsArr.documents.map((workshop) => (
-									<div key={workshop.$id}>
+								{workshopsArr.documents.map((workshoptab) => (
+									<div key={workshoptab.$id}>
 										<div className='flex ml-[26px] items-center'>
 											<div className='h-[44px] -translate-y-[49%] min-w-[1px] bg-zinc-800' />
 
-											{wsTabClicked === true && wsClickedId === workshop.$id ? (
+											{wsTabClicked === true &&
+											wsClickedId === workshoptab.$id ? (
 												<Loader className='inline stroke-1 dc-icon animate-spin mr-1 ml-4' />
 											) : (
 												<div className='h-[1px] min-w-[24px] bg-zinc-800 ml-3'></div>
@@ -352,23 +357,23 @@ const NavTabs = () => {
 											<Link
 												onClick={() => {
 													setWSTabClicked(true);
-													setWSClickedId(workshop.$id);
+													setWSClickedId(workshoptab.$id);
 												}}
-												href={`/workshops/${user?.$id}/${workshop.$id}`}
+												href={`/workshops/${user?.$id}/${workshoptab.$id}`}
 												className={cn(
 													"w-full flex items-center ml-3",
-													pathName.includes(workshop.$id) && "cursor-default"
+													pathName.includes(workshoptab.$id) && "cursor-default"
 												)}
 											>
 												<p
 													className={cn(
 														" transition-colors duration-300 ease-in-out b-text  whitespace-nowrap truncate max-w-[148px]",
-														pathName.includes(workshop.$id)
+														pathName.includes(workshoptab.$id)
 															? "text-white"
 															: "text-zinc-500 hover:text-white"
 													)}
 												>
-													{workshop.workshop_tab_title}
+													{workshoptab.workshop_tab_title}
 												</p>
 											</Link>
 										</div>
