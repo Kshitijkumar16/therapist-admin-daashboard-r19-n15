@@ -30,7 +30,7 @@ const SettingsTopbar = () => {
 								alt=''
 								className='text-white/90 size-[22px]'
 							/>
-							<p className='b-text text-white rounded-full'>Setings</p>
+							<p className='b-text text-white rounded-full'>Settings</p>
 						</div>
 					</div>
 

@@ -23,8 +23,6 @@ export const DashboardTabs: {
 	{ title: "Clients", icon: icons.clients, href: "/clients" },
 	{ title: "Revenue", icon: icons.revenue, href: "/revenue" },
 	{ title: "Team", icon: icons.team, href: "/team" },
-	{ title: "Workshops", icon: icons.events, href: "/workshops" },
-	{ title: "Settings", icon: icons.settings, href: "/settings" },
 ];
 
 export const Features: {
