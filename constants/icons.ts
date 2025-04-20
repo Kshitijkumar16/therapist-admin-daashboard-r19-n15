@@ -16,6 +16,7 @@ import settings from "@/public/icons/settings.svg";
 import events from "@/public/icons/events.svg";
 import sofa from "@/public/icons/sofa.svg";
 import bookmark from "@/public/icons/bookmark.svg";
+import work from "@/public/icons/work.svg";
 
 export default {
 	google,
@@ -33,5 +34,7 @@ export default {
 	team,
 	settings,
 	events,
-	sofa,bookmark
+	sofa,
+	bookmark,
+	work,
 };

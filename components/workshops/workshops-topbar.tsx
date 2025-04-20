@@ -26,7 +26,7 @@ const WorkshopsTopbar = () => {
 					<div className='flex h-full gap-[20px]'>
 						<div className='flex justify-center items-center bg-zinc-950 h-full gap-3 pr-9 pl-6 rounded-full'>
 							<Image
-								src={icons.events}
+								src={icons.work}
 								alt=''
 								className='text-white/90 size-[24px]'
 							/>

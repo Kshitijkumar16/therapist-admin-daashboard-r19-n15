@@ -175,7 +175,7 @@ const NavTabs = () => {
 						<Loader className='inline stroke-1 dc-icon animate-spin mr-1' />
 					) : (
 						<Image
-							src={icons.events}
+							src={icons.work}
 							alt=''
 							className={cn(
 								"object-cover object-center size-[24px] -translate-x-[1px]",

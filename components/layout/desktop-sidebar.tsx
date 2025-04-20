@@ -44,7 +44,11 @@ const DesktopSidebar = () => {
 						"flex items-center h-[52px] bg-zinc-950 rounded-[40px] origin-left"
 					)}
 				>
-					<div className='flex justify-center items-center'>
+					<motion.div
+						animate={{ x: collapse === true ? 0 : 8 }}
+						transition={{ duration: 0.3, ease: "easeInOut" }}
+						className='flex justify-center items-center'
+					>
 						<AnimatePresence>
 							{collapse === true ? (
 								<motion.div
@@ -64,9 +68,7 @@ const DesktopSidebar = () => {
 									transition={{ duration: 0.3, ease: "easeInOut" }}
 									className='flex origin-left items-center'
 								>
-									<div className='select-none border-[1px] border-white/70 h-[24px] w-[24px] rounded-full flex justify-center items-center origin-left'>
-										<p className='text-white font-branch text-[10px]'>Mt</p>
-									</div>
+									<p className='font-branch text-white text-[16px]'>Mt.</p>
 									<AnimatePresence>
 										{collapse === false && (
 											<motion.p
@@ -87,7 +89,7 @@ const DesktopSidebar = () => {
 								</motion.div>
 							)}
 						</AnimatePresence>
-					</div>
+					</motion.div>
 				</motion.div>
 
 				{/* tabs */}
