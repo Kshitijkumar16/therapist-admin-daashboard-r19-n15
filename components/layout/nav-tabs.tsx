@@ -1,17 +1,22 @@
 "use client";
-import { icons, images } from "@/constants";
+import { icons } from "@/constants";
 import { DashboardTabs } from "@/constants/dashboard-index";
 import { useCollapseSidebar } from "@/hooks/layout/use-collapse-sidebar";
 import { cn } from "@/lib/utils";
+import { useLoadActiveWorkshops } from "@/mutations/layout/use-load-active-workshops";
 import { NavTabsTitles } from "@/types";
 import { motion, AnimatePresence } from "framer-motion";
-import { Loader } from "lucide-react";
+import { ChevronDown, Loader, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { Skeleton } from "../ui/skeleton";
+import { useCurrent } from "@/mutations/auth-feature/use-current-user";
 
 const NavTabs = () => {
+	const { data: user } = useCurrent();
+
 	const pathName = usePathname();
 
 	const { collapse } = useCollapseSidebar();
@@ -19,9 +24,25 @@ const NavTabs = () => {
 	const [isCLicked, setIsClicked] = useState<boolean>(false);
 	const [cLickedTitle, setClickedTitle] = useState<NavTabsTitles | null>(null);
 
+	const [showChevron, setShowChevron] = useState<boolean>(false);
+	const [showWorkshopTabs, setShowWorkshopTabs] = useState<boolean>(false);
+
 	useEffect(() => {
 		setIsClicked(false);
+		if (pathName.includes("/workshops")) {
+			setShowWorkshopTabs(true);
+		}
 	}, [pathName]);
+
+	// useEffect(() => {
+	// 	if (collapse === true) {
+	// 		setShowWorkshopTabs(false);
+	// 		setShowChevron(false);
+	// 	}
+	// }, [collapse]);
+
+	const { data: workshopsArr, isPending: workShopsPending } =
+		useLoadActiveWorkshops();
 
 	return (
 		<motion.div
@@ -37,7 +58,7 @@ const NavTabs = () => {
 				},
 			}}
 			className={cn(
-				"flex flex-col bg-zinc-950 overflow-y-scroll hide-scrollbar py-[8px] w-full"
+				"flex flex-col bg-zinc-950 overflow-y-scroll hide-scrollbar py-[8px] w-full max-h-[680px]"
 			)}
 		>
 			<Link
@@ -154,21 +175,37 @@ const NavTabs = () => {
 					</motion.div>
 				</Link>
 			))}
-			<Link
-				key={"Workshops"}
-				href={"/workshops"}
-				onClick={() => {
-					setIsClicked(true);
-					setClickedTitle("Workshops");
+
+			{/* workshops */}
+			<div
+				onPointerEnter={() => {
+					setShowChevron(true);
 				}}
+				onPointerLeave={() => {
+					if (showWorkshopTabs === true) {
+						return;
+					} else {
+						setShowChevron(false);
+					}
+				}}
+				key={"Workshops"}
 				className={cn(
-					"flex items-center group w-full rounded-full",
+					"flex justify-between items-center w-full rounded-full",
 					"transition-all duration-200 ease-in-out",
-					"pl-4 py-4",
-					pathName.includes("/workshops") && "cursor-default"
+					"pl-4 py-4"
 				)}
 			>
-				<div className='flex items-center'>
+				<Link
+					href={"/workshops"}
+					onClick={() => {
+						setIsClicked(true);
+						setClickedTitle("Workshops");
+					}}
+					className={cn(
+						"flex items-center group",
+						pathName.includes("/workshops") && "cursor-default"
+					)}
+				>
 					{isCLicked === true &&
 					cLickedTitle === "Home" &&
 					!pathName.includes("/workshops") ? (
@@ -205,8 +242,131 @@ const NavTabs = () => {
 							</motion.p>
 						)}
 					</AnimatePresence>
-				</div>
-			</Link>
+				</Link>
+				<AnimatePresence>
+					{showChevron === true && collapse === false && (
+						<motion.div
+							initial={{ scale: 0, opacity: 0 }}
+							animate={{ scale: 1, opacity: 1 }}
+							exit={{ scale: 0, opacity: 0 }}
+							transition={{ duration: 0.2, ease: "easeInOut" }}
+							className='h-full flex justify-center items-center mr-3'
+						>
+							<button
+								onClick={() => {
+									setShowWorkshopTabs((prev) => (prev = !prev));
+								}}
+							>
+								<ChevronDown
+									className={cn(
+										"hover:text-white text-zinc-500 size-[16px]",
+										"transition-all duration-300 ease-in-out",
+										showWorkshopTabs === true && "rotate-180"
+									)}
+								/>
+							</button>
+						</motion.div>
+					)}
+				</AnimatePresence>
+			</div>
+
+			{/* workshop tabs */}
+			<div className='overflow-hidden'>
+				<AnimatePresence>
+					{!workshopsArr &&
+					showWorkshopTabs === true &&
+					workShopsPending === true &&
+					collapse === false ? (
+						<motion.div
+							initial={{ height: 0, opacity: 0 }}
+							animate={{ height: "auto", opacity: 1 }}
+							exit={{ height: 0, opacity: 0 }}
+							transition={{ duration: 0.3, ease: "easeInOut" }}
+							className='overflow-hidden'
+						>
+							{Array(3)
+								.fill(null)
+								.map((_, index) => (
+									<div
+										key={index}
+										className='flex ml-[26px] items-center'
+									>
+										<div className='h-[44px] -translate-y-[49%] w-[1px] bg-zinc-800' />
+										<div className='h-[1px] w-[24px] bg-zinc-800 ml-3'></div>
+										<Skeleton className='h-[16px] rounded-[4px] w-[100px] ml-3' />
+										{/* <p className='b-text text-zinc-500 ml-3'>
+											
+										</p> */}
+									</div>
+								))}
+						</motion.div>
+					) : workshopsArr?.total === 0 &&
+					  workShopsPending === false &&
+					  showWorkshopTabs === true &&
+					  collapse === false ? (
+						<motion.div
+							initial={{ height: 0, opacity: 0 }}
+							animate={{ height: "auto", opacity: 1 }}
+							exit={{ height: 0, opacity: 0 }}
+							transition={{ duration: 0.3, ease: "easeInOut" }}
+							className='overflow-hidden'
+						>
+							{/* workshop adder button */}
+							<Link
+								href={"/workshops/create"}
+								className='group/addw flex items-center ml-10 py-3'
+							>
+								<Plus className='group-hover/addw:text-white text-zinc-600 size-[20px] stroke-1 transition-colors duration-300 ease-in-out' />
+								<p className='b-text text-zinc-600 ml-3 group-hover/addw:text-white transition-colors duration-300 ease-in-out whitespace-nowrap'>
+									New workshop
+								</p>
+							</Link>
+						</motion.div>
+					) : (
+						collapse === false &&
+						workshopsArr &&
+						showWorkshopTabs === true &&
+						workshopsArr?.total > 0 &&
+						workShopsPending === false && (
+							<motion.div
+								initial={{ height: 0, opacity: 0 }}
+								animate={{ height: "auto", opacity: 1 }}
+								exit={{ height: 0, opacity: 0 }}
+								transition={{ duration: 0.3, ease: "easeInOut" }}
+								className='overflow-hidden'
+							>
+								{workshopsArr.documents.map((workshop) => (
+									<div key={workshop.$id}>
+										<div className='flex ml-[26px] items-center'>
+											<div className='h-[44px] -translate-y-[49%] min-w-[1px] bg-zinc-800' />
+											<div className='h-[1px] min-w-[24px] bg-zinc-800 ml-3'></div>
+											<Link
+												href={`/workshops/${user?.$id}/${workshop.$id}`}
+												className='w-full'
+											>
+												<p className='hover:text-white transition-colors duration-300 ease-in-out b-text text-zinc-500 ml-3 whitespace-nowrap'>
+													{workshop.workshop_tab_title}
+												</p>
+											</Link>
+										</div>
+									</div>
+								))}
+
+								{/* workshop adder button */}
+								<Link
+									href={"/workshops/create"}
+									className='group/addw flex items-center ml-10 py-3'
+								>
+									<Plus className='group-hover/addw:text-white text-zinc-600 size-[20px] stroke-1 transition-colors duration-300 ease-in-out' />
+									<p className='b-text text-zinc-600 ml-3 group-hover/addw:text-white transition-colors duration-300 ease-in-out whitespace-nowrap'>
+										New workshop
+									</p>
+								</Link>
+							</motion.div>
+						)
+					)}
+				</AnimatePresence>
+			</div>
 
 			{/* settings */}
 			<Link
