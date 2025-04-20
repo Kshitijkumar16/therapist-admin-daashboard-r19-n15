@@ -24,11 +24,15 @@ const NavTabs = () => {
 	const [isCLicked, setIsClicked] = useState<boolean>(false);
 	const [cLickedTitle, setClickedTitle] = useState<NavTabsTitles | null>(null);
 
+	const [wsTabClicked, setWSTabClicked] = useState<boolean>(false);
+	const [wsClickedId, setWSClickedId] = useState<string | null>(null);
+
 	const [showChevron, setShowChevron] = useState<boolean>(false);
 	const [showWorkshopTabs, setShowWorkshopTabs] = useState<boolean>(false);
 
 	useEffect(() => {
 		setIsClicked(false);
+		setWSTabClicked(false);
 		if (pathName.includes("/workshops")) {
 			setShowWorkshopTabs(true);
 		}
@@ -339,12 +343,31 @@ const NavTabs = () => {
 									<div key={workshop.$id}>
 										<div className='flex ml-[26px] items-center'>
 											<div className='h-[44px] -translate-y-[49%] min-w-[1px] bg-zinc-800' />
-											<div className='h-[1px] min-w-[24px] bg-zinc-800 ml-3'></div>
+
+											{wsTabClicked === true && wsClickedId === workshop.$id ? (
+												<Loader className='inline stroke-1 dc-icon animate-spin mr-1 ml-4' />
+											) : (
+												<div className='h-[1px] min-w-[24px] bg-zinc-800 ml-3'></div>
+											)}
 											<Link
+												onClick={() => {
+													setWSTabClicked(true);
+													setWSClickedId(workshop.$id);
+												}}
 												href={`/workshops/${user?.$id}/${workshop.$id}`}
-												className='w-full'
+												className={cn(
+													"w-full flex items-center ml-3",
+													pathName.includes(workshop.$id) && "cursor-default"
+												)}
 											>
-												<p className='hover:text-white transition-colors duration-300 ease-in-out b-text text-zinc-500 ml-3 whitespace-nowrap'>
+												<p
+													className={cn(
+														" transition-colors duration-300 ease-in-out b-text  whitespace-nowrap truncate max-w-[148px]",
+														pathName.includes(workshop.$id)
+															? "text-white"
+															: "text-zinc-500 hover:text-white"
+													)}
+												>
 													{workshop.workshop_tab_title}
 												</p>
 											</Link>

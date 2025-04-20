@@ -1,7 +1,12 @@
+import { getCurrent } from "@/app/actions";
 import WorkshopsTopbar from "@/components/workshops/workshops-topbar";
+import { redirect } from "next/navigation";
 import React from "react";
 
-const WorkshopsPage = () => {
+const WorkshopsPage = async () => {
+	const user = getCurrent();
+	if (!user) redirect("/login");
+
 	return (
 		<div>
 			<WorkshopsTopbar />
