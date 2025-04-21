@@ -321,10 +321,18 @@ const NavTabs = () => {
 						>
 							{/* workshop adder button */}
 							<Link
+								onClick={() => {
+									setWSTabClicked(true);
+									setWSClickedId("addbutton");
+								}}
 								href={"/workshops/create"}
 								className='group/addw flex items-center ml-10 py-3'
 							>
-								<Plus className='group-hover/addw:text-white text-zinc-600 size-[20px] stroke-1 transition-colors duration-300 ease-in-out' />
+								{wsTabClicked === true && wsClickedId === "addbutton" ? (
+									<Loader className='inline stroke-1 size-[20px] animate-spin text-zinc-600 group-hover/addw:text-white' />
+								) : (
+									<Plus className='group-hover/addw:text-white text-zinc-600 size-[20px] stroke-1 transition-colors duration-300 ease-in-out' />
+								)}
 								<p className='b-text text-zinc-600 ml-3 group-hover/addw:text-white transition-colors duration-300 ease-in-out whitespace-nowrap'>
 									New workshop
 								</p>
@@ -350,7 +358,7 @@ const NavTabs = () => {
 
 											{wsTabClicked === true &&
 											wsClickedId === workshoptab.$id ? (
-												<Loader className='inline stroke-1 dc-icon animate-spin mr-1 ml-4' />
+												<Loader className='inline stroke-1 dc-icon animate-spin ml-4' />
 											) : (
 												<div className='h-[1px] min-w-[24px] bg-zinc-800 ml-3'></div>
 											)}
@@ -384,10 +392,18 @@ const NavTabs = () => {
 
 								{/* workshop adder button */}
 								<Link
+									onClick={() => {
+										setWSTabClicked(true);
+										setWSClickedId("addbutton");
+									}}
 									href={"/workshops/create"}
 									className='group/addw flex items-center ml-10 py-3'
 								>
-									<Plus className='group-hover/addw:text-white text-zinc-600 size-[20px] stroke-1 transition-colors duration-300 ease-in-out' />
+									{wsTabClicked === true && wsClickedId === "addbutton" ? (
+										<Loader className='inline stroke-1 size-[20px] animate-spin mr-1 text-zinc-600 group-hover/addw:text-white' />
+									) : (
+										<Plus className='group-hover/addw:text-white text-zinc-600 size-[20px] stroke-1 transition-colors duration-300 ease-in-out' />
+									)}
 									<p className='b-text text-zinc-600 ml-3 group-hover/addw:text-white transition-colors duration-300 ease-in-out whitespace-nowrap'>
 										New workshop
 									</p>
