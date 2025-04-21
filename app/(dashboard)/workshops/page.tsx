@@ -1,4 +1,4 @@
-import { getCurrent } from "@/server-queries/getCurrent";
+import { getCurrent } from "@/server-queries/getCurrentUser";
 import WorkshopsTopbar from "@/components/workshops/workshops-topbar";
 import { redirect } from "next/navigation";
 import React from "react";

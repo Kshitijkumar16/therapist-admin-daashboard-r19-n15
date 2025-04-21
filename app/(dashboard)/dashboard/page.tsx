@@ -1,4 +1,4 @@
-import { getCurrent } from "@/server-queries/getCurrent";
+import { getCurrent } from "@/server-queries/getCurrentUser";
 import DashboardTopBar from "@/components/dashboard/dashboard-topbar";
 import { redirect } from "next/navigation";
 

@@ -1,6 +1,6 @@
 import Greeting from "@/components/landing-screen/greeting";
 import React from "react";
-import { getCurrent } from "../server-queries/getCurrent";
+import { getCurrent } from "../server-queries/getCurrentUser";
 import { TargetType } from "@/types";
 
 const LandingPage = async () => {

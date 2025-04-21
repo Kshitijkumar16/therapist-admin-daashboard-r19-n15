@@ -1,8 +1,9 @@
-import { getCurrent } from "@/server-queries/getCurrent";
+import { getCurrent } from "@/server-queries/getCurrentUser";
 import IndividualWorkshopTopbar from "@/components/workshops/individual-workshop-topbar";
 
 import { redirect } from "next/navigation";
 import React from "react";
+import { getWorkshopDetails } from "@/server-queries/getWorkShopDetails";
 
 const IndividualWorkshopPage = async ({
 	params,
@@ -12,6 +13,10 @@ const IndividualWorkshopPage = async ({
 	const { userid, workshopid } = await params;
 
 	const user = await getCurrent();
+
+	const workshopDetails = await getWorkshopDetails({ workshopid });
+
+	if (!workshopDetails || workshopDetails.total === 0) redirect("/workshops");
 
 	if (!user || user?.$id !== userid) {
 		redirect("/dashboard");
