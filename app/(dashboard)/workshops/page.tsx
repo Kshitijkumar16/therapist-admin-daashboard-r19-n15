@@ -1,10 +1,10 @@
-import { getCurrent } from "@/server-queries/getCurrentUser";
+import { getCurrentUser } from "@/server-queries/getCurrentUser";
 import WorkshopsTopbar from "@/components/workshops/workshops-topbar";
 import { redirect } from "next/navigation";
 import React from "react";
 
 const WorkshopsPage = async () => {
-	const user = getCurrent();
+	const user = getCurrentUser();
 	if (!user) redirect("/login");
 
 	return (

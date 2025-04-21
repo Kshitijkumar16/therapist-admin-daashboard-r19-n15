@@ -1,4 +1,4 @@
-import { getCurrent } from "@/server-queries/getCurrentUser";
+import { getCurrentUser } from "@/server-queries/getCurrentUser";
 import ModifySchedule from "@/components/schedule/modify-schedule";
 import ModifyScheduleDrawer from "@/components/schedule/modify-schedule-drawer";
 import { redirect } from "next/navigation";
@@ -10,7 +10,7 @@ const CreateModifySchedulePage = async ({
 }) => {
 	const { userid, sdate } = await params;
 
-	const user = await getCurrent();
+	const user = await getCurrentUser();
 
 	if (!user || userid !== user?.$id) {
 		redirect("/");

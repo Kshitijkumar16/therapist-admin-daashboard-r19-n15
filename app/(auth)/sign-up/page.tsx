@@ -1,10 +1,10 @@
-import { getCurrent } from "@/server-queries/getCurrentUser";
+import { getCurrentUser } from "@/server-queries/getCurrentUser";
 import SignUpForm from "@/components/forms/sign-up-form";
 import { redirect } from "next/navigation";
 import React from "react";
 
 const SignUpPage = async () => {
-	const user = await getCurrent();
+	const user = await getCurrentUser();
 
 	if (user) {
 		if (user.phoneVerification === true) {

@@ -1,11 +1,11 @@
 import DesktopSidebar from "@/components/layout/desktop-sidebar";
 import React from "react";
-import { getCurrent } from "../../server-queries/getCurrentUser";
+import { getCurrentUser } from "../../server-queries/getCurrentUser";
 import { redirect } from "next/navigation";
 import SidebarPadding from "@/components/layout/sidebar-padding";
 
 const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
-	const user = await getCurrent();
+	const user = await getCurrentUser();
 
 	if (!user) redirect("/login");
 

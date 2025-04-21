@@ -1,9 +1,9 @@
-import { getCurrent } from "@/server-queries/getCurrentUser";
+import { getCurrentUser } from "@/server-queries/getCurrentUser";
 import DashboardTopBar from "@/components/dashboard/dashboard-topbar";
 import { redirect } from "next/navigation";
 
 const DashboardPage = async () => {
-	const user = await getCurrent();
+	const user = await getCurrentUser();
 
 	if (!user) redirect("/login");
 

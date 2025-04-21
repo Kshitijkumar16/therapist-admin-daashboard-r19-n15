@@ -1,4 +1,4 @@
-import { getCurrent } from "@/server-queries/getCurrentUser";
+import { getCurrentUser } from "@/server-queries/getCurrentUser";
 import RestDays from "@/components/schedule/rest-days-setter";
 import RestDaysModal from "@/components/schedule/rest-days-modal";
 import { redirect } from "next/navigation";
@@ -10,7 +10,7 @@ const RestDaysPage = async ({
 	params: Promise<{ userid: string }>;
 }) => {
 	const { userid } = await params;
-	const user = await getCurrent();
+	const user = await getCurrentUser();
 
 	if (!user || userid !== user?.$id) {
 		redirect("/");

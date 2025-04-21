@@ -1,4 +1,4 @@
-import { getCurrent } from "@/server-queries/getCurrentUser";
+import { getCurrentUser } from "@/server-queries/getCurrentUser";
 import IndividualWorkshopTopbar from "@/components/workshops/individual-workshop-topbar";
 
 import { redirect } from "next/navigation";
@@ -12,7 +12,7 @@ const IndividualWorkshopPage = async ({
 }) => {
 	const { userid, workshopid } = await params;
 
-	const user = await getCurrent();
+	const user = await getCurrentUser();
 
 	const workshopDetails = await getWorkshopDetails({ workshopid });
 
