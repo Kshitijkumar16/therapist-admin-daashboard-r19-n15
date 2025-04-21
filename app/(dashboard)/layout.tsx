@@ -1,6 +1,6 @@
 import DesktopSidebar from "@/components/layout/desktop-sidebar";
 import React from "react";
-import { getCurrent } from "../../server-actions/getCurrent";
+import { getCurrent } from "../../server-queries/getCurrent";
 import { redirect } from "next/navigation";
 import SidebarPadding from "@/components/layout/sidebar-padding";
 

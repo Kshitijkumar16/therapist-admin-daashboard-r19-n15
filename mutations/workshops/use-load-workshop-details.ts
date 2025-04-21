@@ -2,15 +2,15 @@ import { useQuery } from "@tanstack/react-query";
 import { client } from "@/lib/rpc";
 
 interface Props {
-	workshoptabid: string;
+	workshopid: string;
 }
 
-export const useLoadWorkshopDetails = ({ workshoptabid }: Props) => {
+export const useLoadWorkshopDetails = ({ workshopid }: Props) => {
 	return useQuery({
-		queryKey: ["loadworkshopdetails", workshoptabid],
+		queryKey: ["loadworkshopdetails", workshopid],
 		queryFn: async () => {
 			const response = await client.api.workshops.loadworkshopdetails.$post({
-				json: { tabId: workshoptabid },
+				json: { workshopid: workshopid },
 			});
 
 			if (!response.ok) {

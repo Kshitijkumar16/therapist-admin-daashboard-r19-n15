@@ -1,8 +1,5 @@
-import { getCurrent } from "@/server-actions/getCurrent";
+import { getCurrent } from "@/server-queries/getCurrent";
 import DashboardTopBar from "@/components/dashboard/dashboard-topbar";
-import TimeTracker from "@/components/dashboard/time-tracker";
-import TodaysAppointments from "@/components/dashboard/todays-schedule";
-import { List } from "lucide-react";
 import { redirect } from "next/navigation";
 
 const DashboardPage = async () => {

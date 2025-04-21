@@ -9,12 +9,12 @@ import { Skeleton } from "../ui/skeleton";
 import { useLoadWorkshopDetails } from "@/mutations/workshops/use-load-workshop-details";
 
 interface Props {
-	workshoptabid: string;
+	workshopid: string;
 }
 
-const IndividualWorkshopTopbar = ({ workshoptabid }: Props) => {
+const IndividualWorkshopTopbar = ({ workshopid }: Props) => {
 	const { data: workshopData, isPending: detailsPending } =
-		useLoadWorkshopDetails({ workshoptabid });
+		useLoadWorkshopDetails({ workshopid });
 
 	const [timeString, setTimeString] = useState("");
 

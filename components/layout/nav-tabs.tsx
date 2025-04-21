@@ -373,7 +373,9 @@ const NavTabs = () => {
 															: "text-zinc-500 hover:text-white"
 													)}
 												>
-													{workshoptab.workshop_tab_title}
+													{workshoptab.workshop_nickname
+														? workshoptab.workshop_nickname
+														: workshoptab.workshop_name}
 												</p>
 											</Link>
 										</div>

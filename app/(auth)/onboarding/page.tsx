@@ -1,4 +1,4 @@
-import { getCurrent } from "@/server-actions/getCurrent";
+import { getCurrent } from "@/server-queries/getCurrent";
 import { redirect } from "next/navigation";
 
 import OnboardingForm from "@/components/forms/onboarding-form";

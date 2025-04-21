@@ -1,4 +1,4 @@
-import { getCurrent } from "@/server-actions/getCurrent";
+import { getCurrent } from "@/server-queries/getCurrent";
 import RestDays from "@/components/schedule/rest-days-setter";
 import RestDaysModal from "@/components/schedule/rest-days-modal";
 import { redirect } from "next/navigation";

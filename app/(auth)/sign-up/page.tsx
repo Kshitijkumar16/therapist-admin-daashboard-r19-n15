@@ -1,4 +1,4 @@
-import { getCurrent } from "@/server-actions/getCurrent";
+import { getCurrent } from "@/server-queries/getCurrent";
 import SignUpForm from "@/components/forms/sign-up-form";
 import { redirect } from "next/navigation";
 import React from "react";

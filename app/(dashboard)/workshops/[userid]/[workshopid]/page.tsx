@@ -1,4 +1,4 @@
-import { getCurrent } from "@/server-actions/getCurrent";
+import { getCurrent } from "@/server-queries/getCurrent";
 import IndividualWorkshopTopbar from "@/components/workshops/individual-workshop-topbar";
 
 import { redirect } from "next/navigation";
@@ -7,9 +7,9 @@ import React from "react";
 const IndividualWorkshopPage = async ({
 	params,
 }: {
-	params: Promise<{ userid: string; workshoptabid: string }>;
+	params: Promise<{ userid: string; workshopid: string }>;
 }) => {
-	const { userid, workshoptabid } = await params;
+	const { userid, workshopid } = await params;
 
 	const user = await getCurrent();
 
@@ -19,10 +19,10 @@ const IndividualWorkshopPage = async ({
 
 	return (
 		<div className=''>
-			<IndividualWorkshopTopbar workshoptabid={workshoptabid} />
+			<IndividualWorkshopTopbar workshopid={workshopid} />
 			<div className='h-[20px]'></div>
 			<div className='h-screen text-white'>
-				Individual workshop id: {workshoptabid}
+				Individual workshop id: {workshopid}
 			</div>
 		</div>
 	);
