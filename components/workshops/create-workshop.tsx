@@ -21,10 +21,10 @@ const CreateWorkshop = () => {
 		resolver: zodResolver(createWorkshopFormSchema),
 	});
 
-	const [moneyType, setMoneyType] = useState<"free" | "paid" | null>(null);
+	const [moneyType, setMoneyType] = useState<"free" | "paid">("free");
 
 	const handleSubmit = () => {
-		createWorkshop({ json: { moneyType: moneyType!, form: form } });
+		createWorkshop({ json: { form: form.getValues(), moneyType: moneyType } });
 	};
 
 	return (
@@ -96,7 +96,7 @@ const CreateWorkshop = () => {
 							<div className='mt-8'>
 								<p className='s-text'>Workshop description </p>
 								<Textarea
-									className='mt-3 bg-transparent min-h-[120px] px-3 py-2 leading-normal border border-zinc-800 placeholder:text-zinc-800 rounded-[8px]'
+									className='mt-3 text-white bg-transparent min-h-[120px] px-3 py-2 leading-normal border border-zinc-800 placeholder:text-zinc-800 rounded-[8px]'
 									placeholder='A workshop for ...'
 								/>
 							</div>
@@ -221,7 +221,7 @@ const CreateWorkshop = () => {
 							<div className='mt-8'>
 								<p className='s-text'>Workshop address</p>
 								<Textarea
-									className='mt-3 bg-transparent min-h-[120px] px-3 py-2 leading-normal border border-zinc-800 placeholder:text-zinc-800 rounded-[8px]'
+									className='mt-3 text-white bg-transparent min-h-[120px] px-3 py-2 leading-normal border border-zinc-800 placeholder:text-zinc-800 rounded-[8px]'
 									placeholder='Baker street, 123, nagpur'
 								/>
 							</div>
@@ -311,7 +311,7 @@ const CreateWorkshop = () => {
 
 							<FormField
 								control={form.control}
-								name='address_link'
+								name='workshop_fee'
 								render={({ field }) => (
 									<div className='w-full'>
 										<p className='s-text'>
@@ -328,6 +328,8 @@ const CreateWorkshop = () => {
 											value={field.value}
 											className='mt-3'
 										/>
+
+										<FormMessage className='mt-3' />
 									</div>
 								)}
 							/>
@@ -364,7 +366,10 @@ const CreateWorkshop = () => {
 
 						<div className='mt-20'>
 							<button
-								type='submit'
+								type='button'
+								onClick={() => {
+									handleSubmit();
+								}}
 								className='w-full bg-white h-[60px] rounded-full'
 							>
 								<div className='text-[16px] font-mona text-black font-medium '>

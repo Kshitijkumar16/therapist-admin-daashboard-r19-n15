@@ -18,10 +18,13 @@ export const useCreateWorkshop = () => {
 			const data = await response.json();
 
 			if (!response.ok) {
-				throw new Error("Creating workshop failed.");
+				throw new Error("Creating workshop failed");
 			}
 
 			return data;
+		},
+		onError: (e) => {
+			console.log(e);
 		},
 	});
 

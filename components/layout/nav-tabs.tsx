@@ -207,12 +207,12 @@ const NavTabs = () => {
 					}}
 					className={cn(
 						"flex items-center group",
-						pathName.includes("/workshops") && "cursor-default"
+						pathName.startsWith("/workshops") && "cursor-default"
 					)}
 				>
 					{isCLicked === true &&
-					cLickedTitle === "Home" &&
-					!pathName.includes("/workshops") ? (
+					cLickedTitle === "Workshops" &&
+					!pathName.startsWith("/workshops") ? (
 						<Loader className='inline stroke-1 dc-icon animate-spin mr-1' />
 					) : (
 						<Image
@@ -221,7 +221,7 @@ const NavTabs = () => {
 							className={cn(
 								"object-cover object-center size-[24px] -translate-x-[1px]",
 								"transition-all duration-200 ease-in-out",
-								pathName.includes("/workshops")
+								pathName.startsWith("/workshops")
 									? "opacity-100"
 									: "opacity-30 group-hover:opacity-100"
 							)}
@@ -237,7 +237,7 @@ const NavTabs = () => {
 								className={cn(
 									"tab-link-text",
 									"transition-all duration-200 ease-in-out ",
-									pathName.includes("/workshops")
+									pathName.startsWith("/workshops")
 										? "text-white"
 										: "text-zinc-500 group-hover:text-white"
 								)}
@@ -430,13 +430,13 @@ const NavTabs = () => {
 					"flex items-center group w-full rounded-full",
 					"transition-all duration-200 ease-in-out",
 					"pl-4 py-4",
-					pathName.includes("/settings") && "cursor-default"
+					pathName.startsWith("/settings") && "cursor-default"
 				)}
 			>
 				<div className='flex items-center'>
 					{isCLicked === true &&
-					cLickedTitle === "Home" &&
-					!pathName.includes("/settings") ? (
+					cLickedTitle === "Settings" &&
+					!pathName.startsWith("/settings") ? (
 						<Loader className='inline stroke-1 dc-icon animate-spin mr-1' />
 					) : (
 						<Image
@@ -445,7 +445,7 @@ const NavTabs = () => {
 							className={cn(
 								"object-cover object-center size-[24px] -translate-x-[1px]",
 								"transition-all duration-200 ease-in-out",
-								pathName.includes("/settings")
+								pathName.startsWith("/settings")
 									? "opacity-100"
 									: "opacity-30 group-hover:opacity-100"
 							)}
@@ -461,7 +461,7 @@ const NavTabs = () => {
 								className={cn(
 									"tab-link-text",
 									"transition-all duration-200 ease-in-out ",
-									pathName.includes("/settings")
+									pathName.startsWith("/settings")
 										? "text-white"
 										: "text-zinc-500 group-hover:text-white"
 								)}

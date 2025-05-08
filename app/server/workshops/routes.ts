@@ -29,9 +29,10 @@ const app = new Hono()
 		zValidator("json", createWorkshopAPIschema),
 		sessionMiddleware,
 		async (c) => {
-			const databases = c.get("databases");
-
 			const { form, moneyType } = c.req.valid("json");
+			console.log("form:", JSON.stringify(form));
+			console.log("moneyType:", JSON.stringify(moneyType));
+			const databases = c.get("databases");
 
 			const res = databases.createDocument(
 				DATABASE_ID,
