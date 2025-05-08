@@ -3,7 +3,6 @@ import {
 	calcStartandEndTime,
 	cn,
 	generateApplyWeek,
-	getLongDayName,
 	getShortDayName,
 	hourSlotInputValidation,
 	minuteSlotInputValidation,
@@ -26,7 +25,7 @@ import { useModifyScheduleTabs } from "@/hooks/schedule/use-modify-schedule-tabs
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { addSlotFormSchema } from "@/validators/schedule-schemas";
-import { SlotType, WorkDayType } from "@/types";
+import { SlotType } from "@/types";
 import {
 	localSlotIDEnum,
 	MeridiemEnum,
@@ -43,11 +42,7 @@ import { useGetSingleDaySchedule } from "@/mutations/schedule-feature/use-getSin
 import { useScheduleSetterIsDirty } from "@/hooks/schedule/use-schedule-setter-isdirty";
 import { toast } from "sonner";
 import { useUploadSchedule } from "@/mutations/schedule-feature/use-upload-schedule";
-import { useDeleteScheduleSlot } from "@/mutations/schedule-feature/use-delete-schedule-slot";
-import { useRouter } from "next/navigation";
-import { Span } from "next/dist/trace";
 import { useCleanScheduleByDate } from "@/mutations/schedule-feature/use-clean-schedule-by-date";
-import { json } from "stream/consumers";
 import { useGetOnlyOffdays } from "@/mutations/schedule-feature/use-getOnlyOffDays";
 
 interface ScheduleSetterProps {

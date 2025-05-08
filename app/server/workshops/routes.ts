@@ -5,22 +5,56 @@ import { sessionMiddleware } from "@/lib/session-middleware";
 
 import { z } from "zod";
 import { DATABASE_ID, WORKSHOPS_CID } from "@/config";
+import { createWorkshopAPIschema } from "@/validators/workshop-schemas";
 
-const app = new Hono().post(
-	"/loadworkshopdetails",
-	sessionMiddleware,
-	zValidator("json", z.object({ workshopid: z.string() })),
-	async (c) => {
-		const databases = c.get("databases");
+const app = new Hono()
+	.post(
+		"/loadworkshopdetails",
+		sessionMiddleware,
+		zValidator("json", z.object({ workshopid: z.string() })),
+		async (c) => {
+			const databases = c.get("databases");
 
-		const { workshopid } = c.req.valid("json");
+			const { workshopid } = c.req.valid("json");
 
-		const res = await databases.listDocuments(DATABASE_ID, WORKSHOPS_CID, [
-			Query.equal("$id", workshopid),
-		]);
+			const res = await databases.listDocuments(DATABASE_ID, WORKSHOPS_CID, [
+				Query.equal("$id", workshopid),
+			]);
 
-		return c.json({ data: res.documents[0] });
-	}
-);
+			return c.json({ data: res.documents[0] });
+		}
+	)
+	.post(
+		"/createworkshop",
+		zValidator("json", createWorkshopAPIschema),
+		sessionMiddleware,
+		async (c) => {
+			const databases = c.get("databases");
+
+			const { form, moneyType } = c.req.valid("json");
+
+			const res = databases.createDocument(
+				DATABASE_ID,
+				WORKSHOPS_CID,
+				ID.unique(),
+				{
+					workshop_name: form.workshop_name,
+					workshop_state: form.workshop_state,
+					workshop_nickname: form.workshop_nickname,
+					workshop_start_date: form.workshop_start_date,
+					workshop_end_date: form.workshop_end_date,
+					money_type: moneyType,
+					workshop_fee: form.workshop_fee,
+					workshop_description: form.workshop_description,
+					workshop_subtitle: form.workshop_subtitle,
+					total_seats: form.total_seats,
+					workshop_address: form.workshop_address,
+					address_url: form.address_link,
+				}
+			);
+
+			return c.json({ data: res });
+		}
+	);
 
 export default app;

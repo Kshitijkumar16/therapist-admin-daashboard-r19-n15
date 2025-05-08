@@ -10,7 +10,7 @@ export const getWorkshopDetails = async ({
 	workshopid,
 }: WorkshopDetailsProps) => {
 	try {
-		const { databases, account } = await createSessionClient();
+		const { databases } = await createSessionClient();
 
 		const workshopDetails = await databases.listDocuments(
 			DATABASE_ID,

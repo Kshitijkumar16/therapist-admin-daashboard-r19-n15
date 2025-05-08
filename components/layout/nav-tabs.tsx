@@ -364,8 +364,10 @@ const NavTabs = () => {
 											)}
 											<Link
 												onClick={() => {
-													setWSTabClicked(true);
-													setWSClickedId(workshoptab.$id);
+													if (!pathName.includes("/create")) {
+														setWSTabClicked(true);
+														setWSClickedId(workshoptab.$id);
+													}
 												}}
 												href={`/workshops/${user?.$id}/${workshoptab.$id}`}
 												className={cn(
@@ -393,8 +395,10 @@ const NavTabs = () => {
 								{/* workshop adder button */}
 								<Link
 									onClick={() => {
-										setWSTabClicked(true);
-										setWSClickedId("addbutton");
+										if (!pathName.includes("/create")) {
+											setWSTabClicked(true);
+											setWSClickedId("addbutton");
+										}
 									}}
 									href={"/workshops/create"}
 									className='group/addw flex items-center ml-10 py-3'
