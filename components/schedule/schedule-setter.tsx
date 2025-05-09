@@ -644,7 +644,7 @@ const ScheduleSetter = ({
 							}}
 							className={cn(
 								"flex group/button justify-between items-center",
-								"px-7 py-3 w-full b-text",
+								"px-7 py-3 w-full b-text cursor-pointer",
 								"transition-all duration-300 ease-in-out",
 								showAdder ? "rounded-b-none" : "rounded-b-[8px]",
 								"bg-zinc-950 hover:bg-zinc-950/60"
@@ -989,7 +989,7 @@ const ScheduleSetter = ({
 															variant={"dcOutline"}
 															className={cn(
 																"py-2 px-8",
-																"active:border-zinc-600 focus:ring-1 focus:ring-white"
+																"active:border-zinc-600 focus:ring-1 focus:ring-white cursor-pointer"
 															)}
 															onKeyDownCapture={(e) => {
 																if (
@@ -1025,7 +1025,7 @@ const ScheduleSetter = ({
 															setTab("Slot length");
 															setShowTab(true);
 														}}
-														className='flex'
+														className='flex cursor-pointer'
 													>
 														<p
 															className={cn(

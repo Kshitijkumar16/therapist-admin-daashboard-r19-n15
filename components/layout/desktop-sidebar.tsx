@@ -186,7 +186,7 @@ const DesktopSidebar = () => {
 					>
 						<ChevronsLeft
 							className={cn(
-								"text-zinc-600 stroke-1 size-[28px] hover:text-white",
+								"text-zinc-600 cursor-pointer stroke-1 size-[28px] hover:text-white",
 								collapse === true && "rotate-180",
 								"transition-all duration-300 ease-in-out"
 							)}

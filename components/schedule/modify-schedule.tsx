@@ -91,7 +91,7 @@ const ModifySchedule = ({ params }: ModifyScheduleProps) => {
 				</div>
 			</div>
 
-			<div className='dc-content-div h-[calc(100svh-72px)]'>
+			<div className='dc-content-div hide-scrollbar h-[calc(100svh-72px)]'>
 				{/* status */}
 				<div className='flex'>
 					<StatusBox
@@ -132,7 +132,7 @@ const ModifySchedule = ({ params }: ModifyScheduleProps) => {
 										}
 									}}
 									disabled={isPending === true}
-									className='disabled:cursor-not-allowed'
+									className='disabled:cursor-not-allowed cursor-pointer'
 								>
 									<p
 										className={cn(
@@ -162,6 +162,7 @@ const ModifySchedule = ({ params }: ModifyScheduleProps) => {
 									setShowTab(true);
 								}
 							}}
+							className='cursor-pointer'
 						>
 							<ChevronDown
 								className={cn(

@@ -29,7 +29,7 @@ const UpcomingScheduleQuickActions = ({ workDates }: QuickActionsProps) => {
 							onClick={() => {
 								setShowModal("pause");
 							}}
-							className='flex items-center text-zinc-500 hover:text-white gap-3 group/db'
+							className='flex items-center text-zinc-500 hover:text-white gap-3 cursor-pointer group/db'
 						>
 							<Circle className='size-[16px] translate-y-[1px] text-yellow-500' />
 							<p className='font-mona tracking-wide'>Pause this entire week</p>
@@ -42,7 +42,7 @@ const UpcomingScheduleQuickActions = ({ workDates }: QuickActionsProps) => {
 								onClick={() => {
 									setShowModal("live");
 								}}
-								className='flex items-center text-zinc-500 hover:text-white gap-3 group/db'
+								className='flex items-center text-zinc-500 hover:text-white gap-3 cursor-pointer group/db'
 							>
 								<Circle className='size-[16px] translate-y-[1px] text-green-600' />
 								<p className='font-mona tracking-wide'>
@@ -57,7 +57,7 @@ const UpcomingScheduleQuickActions = ({ workDates }: QuickActionsProps) => {
 						onClick={() => {
 							setShowModal("delete");
 						}}
-						className='flex items-center text-zinc-500 hover:text-white gap-3 group/db'
+						className='flex items-center text-zinc-500 hover:text-white gap-3 cursor-pointer group/db'
 					>
 						<Circle className='size-[16px] translate-y-[1px] text-red-500' />
 						<p className='font-mona tracking-wide'>Delete this entire week</p>

@@ -58,7 +58,7 @@ const SlotLengthSetter = () => {
 								onClick={() => {
 									setSelectedSlotValue(slot.value);
 								}}
-								className='flex items-center group'
+								className='flex items-center group cursor-pointer'
 							>
 								<div
 									className={cn(
@@ -96,7 +96,7 @@ const SlotLengthSetter = () => {
 						}}
 						disabled={data?.slotDoc.value === selectedSlotValue}
 						className={cn(
-							"disabled:opacity-40 border border-white bg-white h-[32px] px-3 py-1 rounded-[8px] flex items-center gap-2"
+							"disabled:opacity-40 border border-white bg-white h-[32px] px-3 py-1 rounded-[8px] flex items-center gap-2 disabled:cursor-default cursor-pointer"
 						)}
 					>
 						<p className='font-mona tracking-wide text-[16px] text-black'>

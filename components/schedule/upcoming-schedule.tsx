@@ -113,7 +113,7 @@ const UpcomingSchedule = () => {
 	return (
 		<div className='dc-container group bg-zinc-950'>
 			{/* is live? */}
-			<div className='dc-content-div'>
+			<div className='dc-content-div hide-scrollbar'>
 				<div className='flex'>
 					{workDaysArr.length > 0 ? (
 						<IsScheduleLive workDates={workDates} />
@@ -164,7 +164,7 @@ const UpcomingSchedule = () => {
 										}
 									}}
 									disabled={workDates.length === 0}
-									className='disabled:cursor-not-allowed '
+									className='disabled:cursor-not-allowed cursor-pointer'
 								>
 									<p
 										className={cn(
@@ -193,6 +193,7 @@ const UpcomingSchedule = () => {
 									setShowTab(true);
 								}
 							}}
+							className='cursor-pointer'
 						>
 							<ChevronDown
 								className={cn(
