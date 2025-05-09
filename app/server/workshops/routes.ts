@@ -25,7 +25,7 @@ const app = new Hono()
 		}
 	)
 	.post(
-		"/createworkshop",
+		"/createnewworkshop",
 		zValidator("json", createWorkshopAPIschema),
 		sessionMiddleware,
 		async (c) => {
@@ -40,15 +40,18 @@ const app = new Hono()
 				ID.unique(),
 				{
 					workshop_name: form.workshop_name,
-					workshop_state: form.workshop_state,
+					workshop_state:
+						new Date(form.workshop_start_date) > new Date()
+							? "upcoming"
+							: "active",
 					workshop_nickname: form.workshop_nickname,
 					workshop_start_date: form.workshop_start_date,
 					workshop_end_date: form.workshop_end_date,
 					money_type: moneyType,
-					workshop_fee: form.workshop_fee,
+					workshop_fee: Number(form.workshop_fee),
 					workshop_description: form.workshop_description,
 					workshop_subtitle: form.workshop_subtitle,
-					total_seats: form.total_seats,
+					total_seats: Number(form.total_seats),
 					workshop_address: form.workshop_address,
 					address_url: form.address_link,
 				}

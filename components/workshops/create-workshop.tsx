@@ -19,12 +19,31 @@ const CreateWorkshop = () => {
 
 	const form = useForm({
 		resolver: zodResolver(createWorkshopFormSchema),
+		defaultValues: {
+			workshop_name: "",
+			workshop_nickname: "",
+			workshop_address: "street",
+			workshop_description: "",
+			workshop_start_date: "",
+			workshop_end_date: "",
+			workshop_subtitle: "",
+			workshop_fee: "",
+			total_seats: "",
+			address_link: "",
+		},
 	});
 
 	const [moneyType, setMoneyType] = useState<"free" | "paid">("free");
 
 	const handleSubmit = () => {
-		createWorkshop({ json: { form: form.getValues(), moneyType: moneyType } });
+		createWorkshop(
+			{ json: { form: form.getValues(), moneyType: moneyType } },
+			{
+				onSuccess: () => {
+					queryClient.invalidateQueries({ queryKey: ["active-workshops"] });
+				},
+			}
+		);
 	};
 
 	return (
@@ -370,7 +389,7 @@ const CreateWorkshop = () => {
 								onClick={() => {
 									handleSubmit();
 								}}
-								className='w-full bg-white h-[60px] rounded-full'
+								className='cursor-pointer w-full bg-white h-[60px] rounded-full'
 							>
 								<div className='text-[16px] font-mona text-black font-medium '>
 									Save and create workshop{" "}

@@ -40,9 +40,14 @@ const SignUpForm = () => {
 	const { mutate: callsignUpAPI } = useSignup();
 
 	const handleSubmit = async (values: z.infer<typeof signUpformSchema>) => {
-		setProcessing(true);
-		callsignUpAPI({ json: values });
-		setProcessing(false);
+		callsignUpAPI(
+			{ json: values },
+			{
+				onSuccess: () => {
+					console.log("success");
+				},
+			}
+		);
 	};
 
 	return (
@@ -236,9 +241,9 @@ const SignUpForm = () => {
 									/>
 
 									<div className='md:mt-16 mt-12'>
-										<Button
+										<button
 											type='submit'
-											onClick={(e) => {
+											onClick={() => {
 												signUpForm.handleSubmit(handleSubmit)();
 											}}
 											disabled={processing === true}
@@ -249,7 +254,7 @@ const SignUpForm = () => {
 												textClasses='font-branch leading-none h-[60px] text-[24px] text-black'
 												divClasses='bg-white rounded-full w-full h-[60px] flex justify-center items-center p-0'
 											/>
-										</Button>
+										</button>
 									</div>
 								</div>
 

@@ -17,8 +17,8 @@ export const useLogout = () => {
 			return await response.json();
 		},
 		onSuccess: () => {
-			router.refresh();
 			queryclient.invalidateQueries({ queryKey: ["currentuser"] });
+			router.refresh();
 		},
 	});
 

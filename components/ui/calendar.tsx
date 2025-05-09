@@ -47,7 +47,7 @@ function Calendar({
 				day_range_start: "day-range-start",
 				day_range_end: "day-range-end",
 				day_selected: "bg-white text-black hover:bg-zinc-400 ",
-				day_today: "text-white border border-zinc-800",
+				day_today: "border border-zinc-800",
 				day_outside: "text-zinc-700",
 				day_disabled: "text-zinc-700 opacity-50",
 				day_range_middle:

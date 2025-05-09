@@ -6,11 +6,14 @@ import React from "react";
 const SignUpPage = async () => {
 	const user = await getCurrentUser();
 
+	console.log(user);
+
 	if (user) {
+		console.log("user: \n", user);
 		if (user.phoneVerification === true) {
 			redirect("/dashboard");
 		}
-		if (user.emailVerification === false) {
+		if (user.phoneVerification === false) {
 			redirect("/onboarding");
 		}
 	}

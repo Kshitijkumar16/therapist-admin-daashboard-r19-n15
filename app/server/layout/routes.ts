@@ -5,7 +5,7 @@ import { sessionMiddleware } from "@/lib/session-middleware";
 
 import { DATABASE_ID, WORKSHOPS_CID } from "@/config";
 
-const app = new Hono().get("/loadworkshops", sessionMiddleware, async (c) => {
+const app = new Hono().get("/loadactiveworkshops", sessionMiddleware, async (c) => {
 	const databases = c.get("databases");
 
 	const res = await databases.listDocuments(DATABASE_ID, WORKSHOPS_CID, [

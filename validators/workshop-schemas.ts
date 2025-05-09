@@ -13,10 +13,8 @@ export const createWorkshopFormSchema = z.object({
 		.string()
 		.max(100, "Nickname cannot be longer than 100 characters.")
 		.optional(),
-	workshop_state: z.enum(["active", "archived", "upcoming"]),
-	workshop_start_date: z.date(),
-	workshop_end_date: z.date(),
-	money_type: z.enum(["paid", "free"]),
+	workshop_start_date: z.string(),
+	workshop_end_date: z.string(),
 	workshop_fee: z.string().min(0, "Fee cannot be less than 0").optional(),
 	workshop_description: z
 		.string()
@@ -25,7 +23,6 @@ export const createWorkshopFormSchema = z.object({
 	total_seats: z.string().min(1, "Workshop should at least have one seat"),
 	workshop_address: z
 		.string()
-		.min(1, "Address cannot be empty.")
 		.max(300, "Address cannot be longer than 300 characters."),
 	address_link: z.string().optional(),
 });

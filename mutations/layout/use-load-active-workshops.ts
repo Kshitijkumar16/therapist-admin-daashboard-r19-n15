@@ -6,7 +6,7 @@ export const useLoadActiveWorkshops = () => {
 	const query = useQuery({
 		queryKey: ["active-workshops"],
 		queryFn: async () => {
-			const response = await client.api.layout.loadworkshops.$get();
+			const response = await client.api.layout.loadactiveworkshops.$get();
 
 			if (!response.ok) {
 				throw new Error("Failed to load active workshops");
