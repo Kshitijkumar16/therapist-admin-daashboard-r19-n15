@@ -43,14 +43,14 @@ const ScheduleTopbar = () => {
 							<button
 								onClick={goToPreviousWeek}
 								disabled={weekOffset === 0}
-								className='pr-7 pl-4 rounded-full bg-zinc-950 flex items-center h-[52px] gap-3 disabled:opacity-30'
+								className='pr-7 pl-4 rounded-full bg-zinc-950 flex items-center h-[52px] gap-3 disabled:opacity-30 disabled:cursor-default cursor-pointer'
 							>
 								<ChevronLeft className='dc-icon' />
 								<p className='b-text text-white font-light'>Prev week</p>
 							</button>
 							<button
 								onClick={goToNextWeek}
-								className='pr-4 pl-7 rounded-full bg-zinc-950 flex items-center h-[52px] gap-3'
+								className='pr-4 pl-7 rounded-full bg-zinc-950 flex items-center h-[52px] gap-3 cursor-pointer'
 							>
 								<p className='b-text text-white font-light'>Next week</p>
 								<ChevronRight className='dc-icon' />
